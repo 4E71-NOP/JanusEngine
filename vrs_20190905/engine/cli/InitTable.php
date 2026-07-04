@@ -200,18 +200,6 @@ self::$InitTable['decoration'] = function (&$a) {
 		"ft1" => "empty.png",		"ft2" => "empty.png",		"ft3" => "empty.png",
 		"ft1_x" => "16",			"ft3_x" => "16",			"ft_y" => "16",
 
-		"main_unit" =>	"mm",
-		"txt_font_unit" =>	"px",
-		"p_txt_indent" => 0,
-		"p_txt_align" => "justify",
-		"p_special" => "",
-
-		"txt_col" => "000000",
-		"txt_highlight_col" => "000000",
-		"txt_bg_col" => "transparent",
-		"txt_ok_col" => "000000",
-		"txt_fade_col" => "000000",
-
 		"txt_l_01_display" => "inline",
 		"txt_l_01_size" => 0,
 		"txt_l_01_weight" => "normal",
@@ -261,19 +249,6 @@ self::$InitTable['decoration'] = function (&$a) {
 		"txt_input2_td_fg_col" => "000000",
 		"txt_input2_td_bg_col" => "ffffff",
 
-		"code_font" => "",
-		"code_fg_col" => "000000",
-		"code_bg_col" => "ffffff",
-		"code_mrg_top" => 0,
-		"code_mrg_bottom" => 0,
-		"code_mrg_left" => 0,
-		"code_mrg_right" => 0,
-		"code_pad_top" => 0,
-		"code_pad_bottom" => 0,
-		"code_pad_left" => 0,
-		"code_pad_right" => 0,
-		"code_special" => "",
-
 		"ca_txt_col" => "000000",		"ca_txt_bg_col" => "transparent",		
 		"cb_txt_col" => "000000",		"cb_txt_bg_col" => "transparent",		
 		"cc_txt_col" => "000000",		"cc_txt_bg_col" => "transparent",
@@ -284,27 +259,10 @@ self::$InitTable['decoration'] = function (&$a) {
 		"csb_txt_col" => "000000",		"csb_txt_bg_col" => "transparent",
 		"co_txt_col" => "000000",		"co_txt_bg_col" => "transparent",
 
-
-		"s1_txt_col" => "000000",					"s2_txt_col" => "000000",					"s3_txt_col" => "000000",
-		"s1_txt_weight" => "normal",				"s2_txt_weight" => "normal",				"s3_txt_weight" => "normal",
-		"s1_txt_shadow" => "0 0 0px #000000",		"s2_txt_shadow" => "0 0 0px #000000",		"s3_txt_shadow" => "0 0 0px #000000",
-
-		"s1_txt_hover_col" => "000000",					"s2_txt_hover_col" => "000000",						"s3_txt_hover_col" => "000000",
-		"s1_txt_hover_weight" => "normal",				"s2_txt_hover_weight" => "normal",					"s3_txt_hover_weight" => "normal",
-		"s1_txt_hover_shadow" => "0 0 0px #000000",	"s2_txt_hover_shadow" => "0 0 0px #000000",	"s3_txt_hover_shadow" => "0 0 0px #000000",
-
-		"tab_up_txt_col" => "000000",		"tab_up_txt_bg_col" => "000000",		"tab_up_txt_weight" => "normal",		"tab_up_txt_shadow" => "0 0 0px #000000",
-		"tab_down_txt_col" => "000000",		"tab_down_txt_bg_col" => "000000",		"tab_down_txt_weight" => "normal",		"tab_down_txt_shadow" => "0 0 0px #000000",
-		"tab_hover_txt_col" => "000000",	"tab_hover_txt_bg_col" => "000000",		"tab_hover_txt_weight" => "normal",		"tab_hover_txt_shadow" => "0 0 0px #000000",
-
 		"tab_a" => 	"",		"tab_b" => 	"",		"tab_c" => 	"",
 		"tab_offset_x" => 	"",
 		"tab_offset_y" => 	"",
 
-		"p_mrg_top" => 0,		"p_mrg_bottom" => 0,
-		"p_mrg_left" => 0,		"p_mrg_right" => 0,
-		"p_pad_top" => 0,		"p_pad_bottom" => 5,
-		"p_pad_left" => 0,		"p_pad_right" => 0,
 
 		// ***************************************************************************
 		// New style
@@ -380,7 +338,7 @@ self::$InitTable['decoration'] = function (&$a) {
 
 		"s1_txt_col" => 	"",				"s2_txt_col" => 	"",				"s3_txt_col" => 	"",
 		"s1_txt_weight" => 	"",				"s2_txt_weight" => 	"",				"s3_txt_weight" => 	"",
-		"s1_txt_special" => 	"",			"s2_txt_special" => 	"",			"s2_txt_special" => 	"",
+		"s1_txt_special" => 	"",			"s2_txt_special" => 	"",			"s3_txt_special" => 	"",
 		"s1_txt_hover_col" => 	"",			"s2_txt_hover_col" => 	"",			"s3_txt_hover_col" => 	"",
 		"s1_txt_hover_weight" => 	"",		"s2_txt_hover_weight" => 	"",		"s3_txt_hover_weight" => 	"",
 		"s1_txt_hover_special" => 	"",		"s2_txt_hover_special" => 	"",		"s3_txt_hover_special" => 	"",
