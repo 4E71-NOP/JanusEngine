@@ -45,7 +45,7 @@ class InstallMonitor {
 		$T['ContentInfos']['TabBehavior']	= 1;
 		$T['ContentInfos']['RenderMode']	= 1;
 		$T['ContentInfos']['HighLightType']	= 0; // 1:ligne, 2:cellule
-		$T['ContentInfos']['Height']		= 380;
+		$T['ContentInfos']['Height']		= 0;
 		// $T['ContentInfos']['Width']			= $ThemeDataObj->getDefinitionValue('module_internal_width') -24;  
 		$T['ContentInfos']['GroupName']		= "inst1";
 		$T['ContentInfos']['CellName']		= "frame01";
@@ -87,7 +87,7 @@ class InstallMonitor {
 			$lt++;
 
 
-			$T['ContentCfg']['tabs'][$CurrentTab]['NbrOfLines'] = $lt;	$T['ContentCfg']['tabs'][$CurrentTab]['NbrOfCells'] = 2;	$T['ContentCfg']['tabs'][$CurrentTab]['TableCaptionPos'] = 1;
+			$T['ContentCfg']['tabs'][$CurrentTab]['NbrOfLines'] = $lt -1;	$T['ContentCfg']['tabs'][$CurrentTab]['NbrOfCells'] = 2;	$T['ContentCfg']['tabs'][$CurrentTab]['TableCaptionPos'] = 1;
 			
 			$Content .= $bts->RenderTablesObj->render($infos, $T);
 			

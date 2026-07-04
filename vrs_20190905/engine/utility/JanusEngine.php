@@ -686,20 +686,39 @@ class JanusEngine
 					SELECT * 
 					FROM "
 					. $CurrentSetObj->SqlTableListObj->getSQLTableName('menu') . " mnu, "
-					. $CurrentSetObj->SqlTableListObj->getSQLTableName('article') . " art
-					WHERE mnu.fk_ws_id IN ('" . $WebSiteObj->getWebSiteEntry('ws_id') . "')
-					AND mnu.fk_lang_id = '" . $CurrentSetObj->getDataEntry('language_id') . "' 
-					AND mnu.fk_perm_id " . $UserObj->getUserEntry('clause_in_perm') . " 
-					AND mnu.menu_state = '1'
-					AND mnu.fk_arti_ref = art.arti_ref
-					AND art.arti_slug = '" . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'target') . "'
-					AND art.arti_page = '" . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'page') . "';
-					;";
+					. $CurrentSetObj->SqlTableListObj->getSQLTableName('article') . " art "
+					. "WHERE mnu.fk_ws_id IN (" . $WebSiteObj->getWebSiteEntry('ws_id') . ") "
+					. "AND mnu.fk_lang_id = " . $CurrentSetObj->getDataEntry('language_id') . " "
+					. "AND mnu.fk_perm_id " . $UserObj->getUserEntry('clause_in_perm') . "  "
+					. "AND mnu.menu_state = 1 "
+					. "AND mnu.fk_arti_ref = art.arti_ref "
+					. "AND art.arti_slug = '" . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'target') . "' "
+					. "AND art.arti_page = " . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'page') 
+					. "; ";
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " `" . $bts->StringFormatObj->formatToLog($sqlQuery) . "`."));
 				$dbquery = $bts->SDDMObj->query($sqlQuery);
 			}
 			if ($bts->SDDMObj->num_row_sql($dbquery) > 0) {
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : We got SQL rows for `" . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'target') . "`."));
+			} else {
+				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : No SQL rows for `" . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'target'). "`. Setting up 'article not found' article."));
+				// Aticle not found must exists ! We don't check if it exists.
+				$sqlQuery = "SELECT * "
+					. "FROM "
+					. $CurrentSetObj->SqlTableListObj->getSQLTableName('menu') . " mnu, "
+					. $CurrentSetObj->SqlTableListObj->getSQLTableName('article') . " art "
+					. "WHERE mnu.fk_ws_id IN (" . $WebSiteObj->getWebSiteEntry('ws_id') . ") "
+					. "AND mnu.fk_lang_id = " . $CurrentSetObj->getDataEntry('language_id') . " "
+					. "AND mnu.fk_perm_id " . $UserObj->getUserEntry('clause_in_perm') . " "
+					. "AND mnu.menu_state = 1 "
+					. "AND mnu.fk_arti_ref = art.arti_ref "
+					. "AND art.arti_slug = '" . _ARTICLE_NOT_FOUND_SLUG_ . "' "
+					. "AND art.arti_page = 1 "
+					. ";";
+				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " `" . $bts->StringFormatObj->formatToLog($sqlQuery) . "`."));
+				$dbquery = $bts->SDDMObj->query($sqlQuery);
+				}
+				
 				while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
 					$CurrentSetObj->setDataSubEntry('article', 'menu_id', $dbp['menu_id']);
 					$CurrentSetObj->setDataSubEntry('article', 'arti_id', $dbp['arti_id']);
@@ -707,16 +726,8 @@ class JanusEngine
 					$CurrentSetObj->setDataSubEntry('article', 'arti_slug', $dbp['arti_slug']);
 					$CurrentSetObj->setDataSubEntry('article', 'arti_page', $dbp['arti_page']);
 				}
-			} else {
-				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : No SQL rows for " . $bts->SMObj->getSession3rdLvlEntry($currentWs, 'currentRoute', 'target')));
-				$CurrentSetObj->setDataSubEntry('article', 'menu_id', "");
-				$CurrentSetObj->setDataSubEntry('article', 'arti_id', "");
-				$CurrentSetObj->setDataSubEntry('article', 'arti_ref', $CurrentSetObj->getDataEntry('language') . "_" . 'article_not_found');
-				$CurrentSetObj->setDataSubEntry('article', 'arti_slug', 'article_not_found');
-				$bts->RequestDataObj->setRequestDataEntry('arti_ref', $CurrentSetObj->getDataEntry('language') . "_" . 'article_not_found');		//deprecated remove when ready
-				$bts->RequestDataObj->setRequestDataEntry('arti_page', 1);
-				$CurrentSetObj->setDataSubEntry('article', 'arti_page', $bts->RequestDataObj->getRequestDataEntry('arti_page'));
-			}
+
+
 		}
 
 		$ClassLoaderObj->provisionClass('Article');

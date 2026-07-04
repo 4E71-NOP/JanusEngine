@@ -80,7 +80,7 @@ define("_TOKEN_COMMAND_EXPIRATION_TIME_", 5);
 // --------------------------------------------------------------------------------------------
 // URL elements
 define("_JNSENGLINKURLTAG_", "JnsEngLink");
-
+define("_ARTICLE_NOT_FOUND_SLUG_", "article-not-found");
 // --------------------------------------------------------------------------------------------
 // Option menu arrays 
 // The fields have dynamic name in case we use combo box that require different entry names etc...

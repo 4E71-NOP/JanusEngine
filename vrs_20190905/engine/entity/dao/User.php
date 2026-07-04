@@ -326,7 +326,7 @@ class User extends Entity
 			$strGrp = "";
 			// 			foreach ( $groupList00 as $A ) { $strGrp .= "'" . $A . "', "; }
 			foreach ($this->User['group'] as $A => $B) {
-				$strGrp .= "'" . $A . "', ";
+				$strGrp .= $A . ", ";
 			}
 			$this->User['clause_in_group'] = " IN ( " . substr($strGrp, 0, -2) . " ) ";
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_DEBUG_LVL0, 'msg' => __METHOD__ . " : user = " . $bts->StringFormatObj->arrayToString($this->User)));
@@ -365,7 +365,7 @@ class User extends Entity
 		$strPerm = "";
 		reset($this->User['permissionList']);
 		foreach ($this->User['permissionList'] as $A) {
-			$strPerm .= "'" . $A['perm_id'] . "', ";
+			$strPerm .= $A['perm_id'] . ", ";
 		}
 		$this->User['clause_in_perm'] = " IN ( " . substr($strPerm, 0, -2) . " ) ";
 

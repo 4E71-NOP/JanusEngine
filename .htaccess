@@ -13,7 +13,7 @@ ErrorDocument 401 /401-auth-required
 # Custom 403 errors
 ErrorDocument 403 /403-forbidden
 # Custom 404 errors
-ErrorDocument 404 /article_not_found
+ErrorDocument 404 /article-not-found
 # Custom 500 errors
 ErrorDocument 500 /500-internal-server-error
 
