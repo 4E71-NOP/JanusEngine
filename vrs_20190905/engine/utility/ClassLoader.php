@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -42,6 +42,7 @@ class ClassLoader
 		"MiscTools"					=> _UTILITY_DIRECTORY_ . "MiscTools.php",
 		"RenderAdmDashboard"		=> _UTILITY_DIRECTORY_ . "RenderAdmDashboard.php",
 		"RenderForm"				=> _UTILITY_DIRECTORY_ . "RenderForm.php",
+		"RenderDeco"				=> _UTILITY_DIRECTORY_ . "RenderDeco.php",
 		"RenderDeco10Menu"			=> _UTILITY_DIRECTORY_ . "RenderDeco10Menu.php",
 		"RenderDeco20Caligraph"		=> _UTILITY_DIRECTORY_ . "RenderDeco20Caligraph.php",
 		"RenderDeco301Div"			=> _UTILITY_DIRECTORY_ . "RenderDeco301Div.php",
@@ -90,6 +91,7 @@ class ClassLoader
 		"Article"					=> _ENTITY_DIRECTORY_ . "dao/Article.php",
 		"ArticleTag"				=> _ENTITY_DIRECTORY_ . "dao/ArticleTag.php",
 		"DeadLine"					=> _ENTITY_DIRECTORY_ . "dao/DeadLine.php",
+		"Deco"						=> _ENTITY_DIRECTORY_ . "dao/Deco.php",
 		"Deco10_Menu"				=> _ENTITY_DIRECTORY_ . "dao/Deco10_Menu.php",
 		"Deco20_Caligraph"			=> _ENTITY_DIRECTORY_ . "dao/Deco20_Caligraph.php",
 		"Deco30_1Div"				=> _ENTITY_DIRECTORY_ . "dao/Deco30_1Div.php",
@@ -161,7 +163,15 @@ class ClassLoader
 	{
 		$ret = "OK";
 		if (isset($this->classTab[$ClassName])) {
-			if (!class_exists($ClassName)) {
+			$exist = 0;
+			if (interface_exists($ClassName)) {
+				$exist++;
+			}
+			if (class_exists($ClassName)) {
+				$exist++;
+			}
+
+			if ($exist == 0) {
 				if (file_exists($this->classTab[$ClassName])) {
 					// error_log("ClassLoader::provisionClass : including " . $this->classTab[$ClassName]);
 					include($this->classTab[$ClassName]);

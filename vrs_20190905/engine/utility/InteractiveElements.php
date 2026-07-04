@@ -1,5 +1,5 @@
 <?php
- // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -206,27 +206,27 @@ class InteractiveElements {
 		// 			<span class='".$Block."_lien ".$Block."_t3' Onclick=\"SDFTabRepCourant ( ".$i['table']." , ".$i['table']." , 'selecteur_de_fichier_dynamique' ); elm.FillScreenDiv('selecteur_de_fichier_FondNoir', 1 ); elm.SwitchDisplayCenter('selecteur_de_fichier_cadre')\">\r
 		if ( !isset($i['update']) ) { $i['update'] = 0;} //default
 		
-		$contenu_A = "
+		$content_A = "
 			<input type='text' readonly name='".$i['formTargetId']."' id='".$i['formTargetId']."' size='".$i['formInputSize']."' maxlength='255' value='".$i['formInputVal']."' style='text-align:right;' >\r
 			<span Onclick=\"fs.getDirectoryContent(".$i['array'].", '".$i['path']."', 0); elm.FillScreenDiv('FileSelectorDarkFade', 1 ); elm.SwitchDisplayCenter('FileSelectorFrame')\">\r
 			<img src='".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/".$ThemeDataObj->getDefinitionValue('directory')."/".$ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_directory') . "' width='".$X."' height='".$Y."' border='0'>
 			</span>
 			";
 		
-		$contenu_B = "
+		$content_B = "
 			<span Onclick=\"document.forms['".$i['formName']."'].elements['".$i['formTargetId']."'].value = '';\">
 			<img src='".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/".$ThemeDataObj->getDefinitionValue('directory')."/".$ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_erase') . "' width='".$X."' height='".$Y."' border='0'>
 			</span>\r
 			";
 		
-		$contenu_R = "";
+		$content_R = "";
 		switch ( $i['case'] ) {
-			case 1 :	$contenu_R = $contenu_A; 				break;
-			case 2 :	$contenu_R = $contenu_B; 				break;
-			case 3 :	$contenu_R = $contenu_A . $contenu_B;	break;
+			case 1 :	$content_R = $content_A; 				break;
+			case 2 :	$content_R = $content_B; 				break;
+			case 3 :	$content_R = $content_A . $content_B;	break;
 		}
 		unset($ThemeDataObj);
-		return $contenu_R;
+		return $content_R;
 	}
 	
 	// --------------------------------------------------------------------------------------------
@@ -240,7 +240,7 @@ class InteractiveElements {
 	 * @param String $ForgeFormElement
 	 * @param String $ForgeFormElementX
 	 * @param String $ForgeFormElementY
-	 * @param String $FormRepertoire
+	 * @param String $FormDirectory
 	 * @param String $InputVal
 	 * @param String $DivCible
 	 * @param String $JavascriptRoutine
@@ -248,7 +248,7 @@ class InteractiveElements {
 	 * @param String $infos
 	 * @return string
 	 */
-	public function renderIconSelectImage ( $cas , $FormNom , $ForgeFormElement, $ForgeFormElementX, $ForgeFormElementY, $FormRepertoire , $InputVal , $DivCible , $JavascriptRoutine , $ModType , $infos) {
+	public function renderIconSelectImage ( $cas , $FormNom , $ForgeFormElement, $ForgeFormElementX, $ForgeFormElementY, $FormDirectory , $InputVal , $DivCible , $JavascriptRoutine , $ModType , $infos) {
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ThemeDataObj = $CurrentSetObj->ThemeDataObj;
 
@@ -256,10 +256,10 @@ class InteractiveElements {
 		$Y = $ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_height');
 		
 		$CurrentSetObj = CurrentSet::getInstance();
-		$contenu_A = "
+		$content_A = "
 	<input type='text' name='".$ForgeFormElement."' id='".$ForgeFormElement."' size='20' maxlength='255' value='".$InputVal."' 
 	onChange=\"
-	var NewU = 'url(\'".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/' + document.forms['".$FormNom."'].elements['".$FormRepertoire."'].value + '/'+ this.value + '\')';
+	var NewU = 'url(\'".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/' + document.forms['".$FormNom."'].elements['".$FormDirectory."'].value + '/'+ this.value + '\')';
 	elm.Gebi('".$DivCible."').style.backgroundImage = NewU;\r
 	\">\r
 			
@@ -268,11 +268,11 @@ class InteractiveElements {
 	CDMExec.ModType = '".$ModType."';
 	CDMExec.NomModule = '".$DivCible."';
 	CDMExec.FormCible = '".$FormNom."';
-	RenderFSJS('".$FormNom."','".$ForgeFormElement."', '".$ForgeFormElementX."', '".$ForgeFormElementY."', document.forms['".$FormNom."'].elements['".$FormRepertoire."'].value , 'FSJavaScript' , 'FSJS_C_' , '".$JavascriptRoutine."' )\">
+	RenderFSJS('".$FormNom."','".$ForgeFormElement."', '".$ForgeFormElementX."', '".$ForgeFormElementY."', document.forms['".$FormNom."'].elements['".$FormDirectory."'].value , 'FSJavaScript' , 'FSJS_C_' , '".$JavascriptRoutine."' )\">
 	<img src='".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/" . $ThemeDataObj->getDefinitionValue('directory') . "/" . $ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_directory') . "' width='".$X."' height='".$Y."' border='0'></span>\r
 	";
 		
-		$contenu_B = "
+		$content_B = "
 	<span Onclick=\"document.forms['".$FormNom."'].elements['".$ForgeFormElement."'].value = '';
 	CDMExec.ModType = '".$ModType."';
 	CDMExec.NomModule = '".$DivCible."';
@@ -281,12 +281,12 @@ class InteractiveElements {
 	<img src='".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/" . $ThemeDataObj->getDefinitionValue('directory') . "/" . $ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_erase') . "' width='".$X."' height='".$Y."' border='0' alt=''></span>\r
 	";
 		
-		$contenu_R = "";
+		$content_R = "";
 		switch ( $cas ) {
-			case 1 :	$contenu_R = $contenu_A; 				break;
-			case 2 :	$contenu_R = $contenu_B; 				break;
-			case 3 :	$contenu_R = $contenu_A . $contenu_B;	break;
+			case 1 :	$content_R = $content_A; 				break;
+			case 2 :	$content_R = $content_B; 				break;
+			case 3 :	$content_R = $content_A . $content_B;	break;
 		}
-		return $contenu_R;
+		return $content_R;
 	}
 }

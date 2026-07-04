@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -769,6 +769,7 @@ class JanusEngine
 		$bts->mapSegmentLocation(__METHOD__, "initializeTheme");
 
 		// Those are ENTITIES(DAO), they're not UTILITY classes.
+		$ClassLoaderObj->provisionClass('Deco');
 		$ClassLoaderObj->provisionClass('Deco10_Menu');
 		$ClassLoaderObj->provisionClass('Deco20_Caligraph');
 		$ClassLoaderObj->provisionClass('Deco30_1Div');

@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -35,6 +35,7 @@ class ModuleOffLineMessage
 		$ClassLoaderObj->provisionClass('WebSite');
 		$ClassLoaderObj->provisionClass('ThemeData');
 		$ClassLoaderObj->provisionClass('GeneratedScript');
+		$ClassLoaderObj->provisionClass('RenderDeco');
 		$ClassLoaderObj->provisionClass('RenderDeco40Elegance');
 
 		$bts->mapSegmentLocation(__METHOD__, "ModuleOffLineMessage");

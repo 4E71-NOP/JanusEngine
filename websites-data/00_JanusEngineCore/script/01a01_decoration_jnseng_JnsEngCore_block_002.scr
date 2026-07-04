@@ -1,0 +1,24 @@
+add decoration		
+name 'JnsEngCore_block_002'		
+type 'exquisite'		
+directory 'JnsEngCore'		
+		
+ex11 'JnsEngCore_B02_ex11.png'	ex11_x '64'	ex11_y '64'
+ex12 'JnsEngCore_B02_ex12.png'	ex12_x '64'	ex12_y '64'
+ex13 'JnsEngCore_B02_ex13.png'	ex13_x '256'	ex13_y '64'
+ex14 'JnsEngCore_B02_ex14.png'	ex14_x '64'	ex14_y '64'
+ex15 'JnsEngCore_B02_ex15.png'	ex15_x '64'	ex15_y '64'
+ex21 'JnsEngCore_B02_ex21.png'	ex21_x '64'	ex21_y '64'
+ex22 'JnsEngCore_B02_ex22.png'	ex22_x '384'	ex22_y '384'
+ex25 'JnsEngCore_B02_ex25.png'	ex25_x '64'	ex25_y '64'
+ex31 'JnsEngCore_B02_ex31.png'	ex31_x '64'	ex31_y '256'
+ex35 'JnsEngCore_B02_ex35.png'	ex35_x '64'	ex35_y '256'
+ex41 'JnsEngCore_B02_ex41.png'	ex41_x '64'	ex41_y '64'
+ex45 'JnsEngCore_B02_ex45.png'	ex45_x '64'	ex45_y '64'
+ex51 'JnsEngCore_B02_ex51.png'	ex51_x '64'	ex51_y '64'
+ex52 'JnsEngCore_B02_ex52.png'	ex52_x '64'	ex52_y '64'
+ex53 'JnsEngCore_B02_ex53.png'	ex53_x '256'	ex53_y '64'
+ex54 'JnsEngCore_B02_ex54.png'	ex54_x '64'	ex54_y '64'
+ex55 'JnsEngCore_B02_ex55.png'	ex55_x '64'	ex55_y '64'
+
+;

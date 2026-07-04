@@ -1,0 +1,31 @@
+add	decoration
+name	JnsEngCore_menu_001
+deco_graphique	JnsEngCore_block_001
+deco_texte	JnsEngCore_texte_002
+type	menu
+directory	JnsEngCore
+	
+genre	2
+animation	ftghsdlsth
+	
+div_width	128
+div_height	
+	
+dock_smenu	
+dock_cible	Bottom-right
+dock_decal_x	0
+dock_decal_y	0
+	
+affiche_icones	NON
+icone_taille_x	16
+icone_taille_y	16
+icone_repertoire_01	
+icone_repertoire_02	
+icone_fichier_01	
+icone_fichier_02	
+icone_special_01	
+icone_special_02	
+	
+a_line_height	20
+
+;

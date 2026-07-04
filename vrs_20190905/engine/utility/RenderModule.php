@@ -1,5 +1,5 @@
 <?php
- // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -153,6 +153,7 @@ class RenderModule {
 		
 		$err = FALSE;
 		$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Type '".$infos['deco_type']."' selected"));
+		$ClassLoaderObj->provisionClass("RenderDeco");
 		switch ( $infos['deco_type'] ) {
 			case 30:	
 			case "1_div":

@@ -1,0 +1,16 @@
+add decoration		
+name 'JnsEngCore_block_001'		
+type 'elegance'		
+directory 'JnsEngCore'		
+		
+ex11 'JnsEngCore_B01_ex11.png'	ex11_x '64'	ex11_y '64'
+ex12 'JnsEngCore_B01_ex12.png'	ex12_x '384'	ex12_y '64'
+ex13 'JnsEngCore_B01_ex13.png'	ex13_x '64'	ex13_y '64'
+ex21 'JnsEngCore_B01_ex21.png'	ex21_x '64'	ex21_y '384'
+ex22 'JnsEngCore_B01_ex22.png'	ex22_x '384'	ex22_y '384'
+ex23 'JnsEngCore_B01_ex23.png'	ex23_x '64'	ex23_y '384'
+ex31 'JnsEngCore_B01_ex31.png'	ex31_x '64'	ex31_y '64'
+ex32 'JnsEngCore_B01_ex32.png'	ex32_x '384'	ex32_y '64'
+ex33 'JnsEngCore_B01_ex33.png'	ex33_x '64'	ex33_y '64'
+
+;

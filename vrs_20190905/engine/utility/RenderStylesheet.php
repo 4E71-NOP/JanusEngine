@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -500,7 +500,6 @@ html { width:100%; height:100%;}\r\r
 
 		$Content = "";
 		$dir = $this->ThemeDataObj->getDefinitionValue("directory");
-		if ( strlen($p['repertoire'] ?? '') != 0 ) { $dir = $p['repertoire']; }
 		if ( $p['a_line_height'] > 0 ) { $supLH = "; line-height: ". $p['a_line_height']."px;"; }
 	
 		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex11", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex11'].");	background-position:".str_replace('-', ' ', $p['ex11_bgp']).";	vertical-align: bottom;	width: ".$p['ex11_x']."px;	height: ".$p['ex11_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
@@ -524,7 +523,6 @@ html { width:100%; height:100%;}\r\r
 
 		$Content = "";
 		$dir = $this->ThemeDataObj->getDefinitionValue("directory");
-		if ( strlen($p['repertoire'] ?? '') != 0 ) { $dir = $p['repertoire']; }
 		if ( $p['a_line_height'] > 0 ) { $supLH = "; line-height: ". $p['a_line_height']."px;"; }
 		
 		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex11", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex11'].");	background-position:".str_replace('-', ' ', $p['ex11_bgp']).";	vertical-align: bottom;	width: ".$p['ex11_x']."px;	height: ".$p['ex11_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
@@ -556,7 +554,6 @@ html { width:100%; height:100%;}\r\r
 
 		$Content = "";
 		$dir = $this->ThemeDataObj->getDefinitionValue("directory");
-		if ( strlen($p['repertoire'] ?? '') != 0 ) { $dir = $p['repertoire']; }
 		if ( $p['a_line_height'] > 0 ) { $supLH = "; line-height: ". $p['a_line_height']."px;"; }
 		
 		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex11", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex11'].");	background-position:".str_replace('-', ' ', $p['ex11_bgp']).";	vertical-align: bottom;	width: ".$p['ex11_x']."px;	height: ".$p['ex11_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");

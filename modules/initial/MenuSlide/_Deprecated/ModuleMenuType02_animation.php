@@ -1,5 +1,5 @@
 <?php
- // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -269,7 +269,8 @@ class ModuleMenuType02 {
 				$infos['module_z_index'] = $A['niv'] + 100;
 				
 				$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Processing ".$infos['module']['module_name']." with mode " . $infos['module_display_mode'] . " and deco type is ". $Ab['deco_type']));
-				
+
+				$ClassLoaderObj->provisionClass('RenderDeco');
 				switch ( $Ab['deco_type'] ) {
 					case 30:
 					case "1_div":

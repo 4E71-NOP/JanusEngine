@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -97,7 +97,7 @@ class ThemeData
 				if (!isset($cbal)) {
 					$cbal = $BlockG;
 					switch ($CurrentBlock['deco_type']) {
-						case 30:
+						case _DECO_1DIV_:
 						case "1_div":
 							$DecoTmpObj = new Deco30_1Div();
 							$DecoTmpObj->getDeco30_1DivDataFromDB($CurrentBlock['deco_id']);
@@ -106,7 +106,7 @@ class ThemeData
 							unset($DecoTmpObj);
 							$this->colorToHtmlFormat($this->ThemeData[$BlockG]);
 							break;
-						case 40:
+						case _DECO_ELEGANCE_:
 						case "elegance":
 							$DecoTmpObj = new Deco40_Elegance();
 							$DecoTmpObj->getDeco40_EleganceDataFromDB($CurrentBlock['deco_id']);
@@ -114,7 +114,7 @@ class ThemeData
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;
-						case 50:
+						case _DECO_EXQUISITE_:
 						case "exquise":
 							$DecoTmpObj = new Deco50_Exquisite();
 							$DecoTmpObj->getDeco50_ExquisiteDataFromDB($CurrentBlock['deco_id']);
@@ -122,7 +122,7 @@ class ThemeData
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;
-						case 60:
+						case _DECO_ELYSION_:
 						case "elysion":
 							$DecoTmpObj = new Deco60_Elysion();
 							$DecoTmpObj->getDeco60_ElysionDataFromDB($CurrentBlock['deco_id']);
@@ -250,7 +250,7 @@ class ThemeData
 
 					// 					echo ("<!-- \$p['deco_type']=".$p ['deco_type']."-->\r");
 					switch ($CurrentBlock['deco_type']) {
-						case 30:
+						case _DECO_1DIV_:
 						case "1_div":
 							$DecoTmpObj = new Deco30_1Div();
 							$DecoTmpObj->getDeco30_1DivDataFromDB($CurrentBlock['deco_id']);
@@ -259,7 +259,7 @@ class ThemeData
 							unset($DecoTmpObj);
 							// CDS_traitement_couleurs();
 							break;
-						case 40:
+						case _DECO_ELEGANCE_:
 						case "elegance":
 							$DecoTmpObj = new Deco40_Elegance();
 							$DecoTmpObj->getDeco40_EleganceDataFromDB($CurrentBlock['deco_id']);
@@ -267,7 +267,7 @@ class ThemeData
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;
-						case 50:
+						case _DECO_EXQUISITE_:
 						case "exquisite":
 							$DecoTmpObj = new Deco50_Exquisite();
 							$DecoTmpObj->getDeco50_ExquisiteDataFromDB($CurrentBlock['deco_id']);
@@ -275,7 +275,7 @@ class ThemeData
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;
-						case 60:
+						case _DECO_ELYSION_:
 						case "elysion":
 							$DecoTmpObj = new Deco60_Elysion();
 							$DecoTmpObj->getDeco60_ElysionDataFromDB($CurrentBlock['deco_id']);

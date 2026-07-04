@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -45,34 +45,37 @@ class RenderAdmDashboard
 
 		$Content = "";
 
-		$dbquery = $bts->SDDMObj->query("
-			SELECT *
-			FROM " . $CurrentSetObj->SqlTableListObj->getSQLTableName('module') . " a, " . $CurrentSetObj->SqlTableListObj->getSQLTableName('module_website') . " b
-			WHERE b.fk_ws_id = '" . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . "'
-			AND a.module_id = b.fk_module_id
-			AND b.module_state = '1'
-			AND a.fk_perm_id " . $CurrentSetObj->UserObj->getUserEntry('clause_in_perm') . "
-			AND a.module_adm_control > '0'
-			;");
+		$dbquery = $bts->SDDMObj->query("SELECT * "
+			. "FROM " . $CurrentSetObj->SqlTableListObj->getSQLTableName('module') . " a, " . $CurrentSetObj->SqlTableListObj->getSQLTableName('module_website') . " b "
+			. "WHERE b.fk_ws_id = '" . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . "' "
+			. "AND a.module_id = b.fk_module_id "
+			. "AND b.module_state = '1' "
+			. "AND a.fk_perm_id " . $CurrentSetObj->UserObj->getUserEntry('clause_in_perm') . " "
+			. "AND a.module_adm_control > '0' "
+			. ";");
+
+		$modulePositionTab = array(
+			"administration" => 0,
+			"debug" => 1,
+		);
 
 		if ($bts->SDDMObj->num_row_sql($dbquery) != 0) {
 			$module_tab_adm_ = array();
-			$i = 1;
 			while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
-				$module_tab_adm_[$i]['module_id']					= $dbp['module_id'];
-				$module_tab_adm_[$i]['module_deco']					= $dbp['module_deco'];
-				$module_tab_adm_[$i]['module_deco_nbr']				= $dbp['module_deco_nbr'];
-				$module_tab_adm_[$i]['module_deco_default_text']	= $dbp['module_deco_default_text'];
-				$module_tab_adm_[$i]['module_name']					= $dbp['module_name'];
-				$module_tab_adm_[$i]['module_container_name']		= $dbp['module_container_name'];
-				$module_tab_adm_[$i]['module_classname']			= $dbp['module_classname'];
-				$module_tab_adm_[$i]['module_title']				= $dbp['module_title'];
-				$module_tab_adm_[$i]['module_directory']			= $dbp['module_directory'];
-				$module_tab_adm_[$i]['module_file']					= $dbp['module_file'];
-				$module_tab_adm_[$i]['module_desc']					= $dbp['module_desc'];
-				$module_tab_adm_[$i]['fk_perm_id']					= $dbp['fk_perm_id'];
-				$module_tab_adm_[$i]['module_adm_control']			= $dbp['module_adm_control'];
-				$i++;
+				$idx = $modulePositionTab[$dbp['module_name']];
+				$module_tab_adm_[$idx]['module_id']						= $dbp['module_id'];
+				$module_tab_adm_[$idx]['module_deco']					= $dbp['module_deco'];
+				$module_tab_adm_[$idx]['module_deco_nbr']				= $dbp['module_deco_nbr'];
+				$module_tab_adm_[$idx]['module_deco_default_text']		= $dbp['module_deco_default_text'];
+				$module_tab_adm_[$idx]['module_name']					= $dbp['module_name'];
+				$module_tab_adm_[$idx]['module_container_name']			= $dbp['module_container_name'];
+				$module_tab_adm_[$idx]['module_classname']				= $dbp['module_classname'];
+				$module_tab_adm_[$idx]['module_title']					= $dbp['module_title'];
+				$module_tab_adm_[$idx]['module_directory']				= $dbp['module_directory'];
+				$module_tab_adm_[$idx]['module_file']					= $dbp['module_file'];
+				$module_tab_adm_[$idx]['module_desc']					= $dbp['module_desc'];
+				$module_tab_adm_[$idx]['fk_perm_id']					= $dbp['fk_perm_id'];
+				$module_tab_adm_[$idx]['module_adm_control']			= $dbp['module_adm_control'];
 			}
 
 			// Default value in case of.
@@ -94,30 +97,26 @@ class RenderAdmDashboard
 			);
 
 			$infos['module_z_index'] = 1000;
-			$Content .= "
-			<div id='AdminControlSwitch'
-			class ='" . $ThemeDataObj->getThemeName() . "div_AdminControlSwitch'
-			style='visibility:visible; z-index:" . $infos['module_z_index'] . ";'
-			onClick=\"gr.switchDisplay('AdminControlBG','AdmDashboard', TabsData_AdmGrcd);\">
-			</div>\r
-			
-			<div id='AdminControlBG'
-			class ='" . $ThemeDataObj->getThemeName() . "FileSelectorContainer'
-			style='display:none; visibility:hidden; z-index:" . ($infos['module_z_index'] + 1) . "; 
-			width:100%; height:100%;
-			top:0px; left:0px;' 
-			onClick=\"gr.switchDisplay('AdminControlBG','AdmDashboard', TabsData_AdmGrcd);\">
-			</div>
-
-			<div id='AdmDashboard'
-			class ='" . $ThemeDataObj->getThemeName() . "div_AdminControlPanel'
-			style='display:none; visibility:hidden; overflow:hidden; z-index:" . ($infos['module_z_index'] + 2) . ";
-			width:80%; height:80%;
-			top:0px; left:0px;
-			margin:0 auto; padding:10px;
-			background-color:#" . $ThemeDataObj->getDefinitionValue('bg_color') . ";' 
-			>\r
-			";
+			$Content .= "<div id='AdminControlSwitch' "
+				. "class ='" . $ThemeDataObj->getThemeName() . "div_AdminControlSwitch' "
+				. "style='visibility:visible; z-index:" . $infos['module_z_index'] . ";' "
+				. "onClick=\"gr.switchDisplay('AdminControlBG','AdmDashboard', TabsData_AdmGrcd);\"> "
+				. "</div>\r "
+				. "<div id='AdminControlBG' "
+				. "class ='" . $ThemeDataObj->getThemeName() . "FileSelectorContainer' "
+				. "style='display:none; visibility:hidden; z-index:" . ($infos['module_z_index'] + 1) . ";  "
+				. "width:100%; height:100%; "
+				. "top:0px; left:0px;'  "
+				. "onClick=\"gr.switchDisplay('AdminControlBG','AdmDashboard', TabsData_AdmGrcd);\"> "
+				. "</div> "
+				. "<div id='AdmDashboard' "
+				. "class ='" . $ThemeDataObj->getThemeName() . "div_AdminControlPanel' "
+				. "style='display:none; visibility:hidden; overflow:hidden; z-index:" . ($infos['module_z_index'] + 2) . "; "
+				. "width:80%; height:80%; "
+				. "top:0px; left:0px; "
+				. "margin:0 auto; padding:10px; "
+				. "background-color:#" . $ThemeDataObj->getDefinitionValue('bg_color') . ";'  "
+				. ">\r ";
 			$infos['module_z_index'] += 4;
 
 			// Position:
@@ -126,7 +125,7 @@ class RenderAdmDashboard
 			// 1	9	5
 			$numPos = $ThemeDataObj->getDefinitionValue('admctrl_position');
 			// is_numeric() sux
-			if (preg_match('/^[0-9]+/i', $numPos) == 1 ) {
+			if (preg_match('/^[0-9]+/i', $numPos) == 1) {
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_WARNING, 'msg' => __METHOD__ . " admctrl_position is a number (" . $numPos . ")."));
 			} else {
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_WARNING, 'msg' => __METHOD__ . " admctrl_position isn't a number (" . $numPos . ")."));
@@ -141,10 +140,11 @@ class RenderAdmDashboard
 			);
 
 			$n = 1;
-			$Content .= "<table style='width:100%; height:100%; border-spacing:0px; border-collapse:collapse;'>\r
-		<tr style=' padding:0px 0px 5px 0px;'>\r";
+			$Content .= "<table style='width:100%; height:100%; border-spacing:0px; border-collapse:collapse;'>\r"
+				. "<tr style=' padding:0px 0px 5px 0px;'>\r";
 
-			foreach ($module_tab_adm_ as $m) {
+			for ($idx = 0; $idx <= 1; $idx++) {
+				$m = $module_tab_adm_[$idx];
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,  'msg' => _LOG_STRING_FRAME_TOP_));
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,  'msg' => $bts->StringFormatObj->makeFixedLengthLine("|", $m['module_name'], "|", _LOG_STRING_FRAME_LENGTH_)));
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => _LOG_STRING_FRAME_TOP_));
@@ -152,10 +152,8 @@ class RenderAdmDashboard
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,  'msg' => __METHOD__ . " " . $bts->StringFormatObj->arrayToString($m)));
 
 				$infos['module_name'] = $mn = &$m['module_name'];
-				$Content .= "
-			<!-- _______________________________________ Start " . $mn . " _______________________________________ -->\r
-			<td style='width:" . $cellList[$n]['width'] . "; height:" . $cellList[$n]['height'] . "; min-width:" . $cellList[$n]['minWidth'] . "; min-height:" . $cellList[$n]['minHeight'] . ";'>
-			";
+				$Content .= "<!-- _______________________________________ Start " . $mn . " _______________________________________ -->\r"
+					. "<td style='width:" . $cellList[$n]['width'] . "; height:" . $cellList[$n]['height'] . "; min-width:" . $cellList[$n]['minWidth'] . "; min-height:" . $cellList[$n]['minHeight'] . ";'>";
 
 				if ($CurrentSetObj->UserObj->hasPermission("admin_default_write_permission") == true) {
 					if ($m['module_deco'] == 1) {
@@ -190,21 +188,19 @@ class RenderAdmDashboard
 					$Content .= $bts->RenderModuleObj->selectDecoration($infos);
 					$Content .= $ModuleRenderer->render($infos);
 
-					$Content .= "
-				</div>\r
-				</div>\r
-				<!-- _______________________________________ Fin du module " . $mn . " _______________________________________ -->\r
-				\r\r";
+					$Content .=
+						"</div>\r"
+						. "</div>\r"
+						. "<!-- _______________________________________ Fin du module " . $mn . " _______________________________________ -->\r"
+						. "\r\r";
 
 					$n++;
 				}
 				$Content .= "</td>\r";
 			}
-			$Content .= "
-		</tr>\r
-		</table>\r
-		</div>\r";
-
+			$Content .= "</tr>\r"
+				. "</table>\r"
+				. "</div>\r";
 
 			$bts->segmentEnding(__METHOD__);
 			return $Content;

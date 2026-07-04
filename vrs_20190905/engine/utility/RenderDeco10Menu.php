@@ -1,5 +1,5 @@
 <?php
- // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -19,7 +19,7 @@
 
 
 
-class RenderDeco10Menu {
+class RenderDeco10Menu implements RenderDeco {
 	private static $Instance = null;
 	
 	private function __construct(){}

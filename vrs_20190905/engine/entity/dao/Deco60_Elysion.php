@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -18,7 +18,7 @@
 // @JanusEngine:license-end
 
 
-class Deco60_Elysion {
+class Deco60_Elysion implements Deco {
 	private $Deco60_Elysion = array ();
 	public function __construct() {
 	}
@@ -57,9 +57,19 @@ class Deco60_Elysion {
 	}
 
 	public function setDeco60_Elysion($Deco60_Elysion) { $this->Deco60_Elysion = $Deco60_Elysion; }
+	// --------------------------------------------------------------------------------------------
+	// Interface contract
+	public function getDecoDataFromDB($id){
+		return $this->getDeco60_ElysionDataFromDB($id);
+	}
+	
+	public function getDecoEntry ($data) { return $this->Deco50_Exquœisite[$data]; }
+	public function getDeco() { return $this->Deco60_Elysion; }
+	public function setDecoEntry ($entry, $data) { 
+		if ( isset($this->Deco60_Elysion[$entry])) { $this->Deco60_Elysion[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
+	}
+	public function setDeco($Deco60_Elysion) { $this->Deco60_Elysion = $Deco60_Elysion; }
+
 	//@formatter:off
-
 }
-
-
 ?>

@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -18,7 +18,7 @@
 // @JanusEngine:license-end
 
 
-class Deco20_Caligraph {
+class Deco20_Caligraph implements Deco {
 	private $Deco20_Caligraph = array (
 			"txt_font_dl_name" => null,
 		);
@@ -53,15 +53,24 @@ class Deco20_Caligraph {
 	//@formatter:off
 	public function getDeco20_CaligraphEntry ($data) { return $this->Deco20_Caligraph[$data]; }
 	public function getDeco20_Caligraph() { return $this->Deco20_Caligraph; }
-	
 	public function setDeco20_CaligraphEntry ($entry, $data) { 
 		if ( isset($this->Deco20_Caligraph[$entry])) { $this->Deco20_Caligraph[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
 	}
-
 	public function setDeco20_Caligraph($Deco20_Caligraph) { $this->Deco20_Caligraph = $Deco20_Caligraph; }
+
+	// --------------------------------------------------------------------------------------------
+	// Interface contract
+	public function getDecoDataFromDB($id){
+		return $this->getDeco20_Caligraph($id);
+	}
+
+	public function getDecoEntry ($data) { return $this->Deco20_Caligraph[$data]; }
+	public function getDeco() { return $this->Deco20_Caligraph; }
+	public function setDecoEntry ($entry, $data) { 
+		if ( isset($this->Deco20_Caligraph[$entry])) { $this->Deco20_Caligraph[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
+	}
+	public function setDeco($Deco20_Caligraph) { $this->Deco20_Caligraph = $Deco20_Caligraph; }
+
 	//@formatter:off
-
 }
-
-
 ?>

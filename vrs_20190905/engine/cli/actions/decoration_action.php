@@ -23,12 +23,12 @@
 self::$ActionTable['add']['decoration']			= function (&$a) {
 	switch ($a['params']['type']) {
 		//@formatter:off
-		case 10:		$targetTable = "deco_10_menu";			$idv = "10_id";			break;
-		case 20:		$targetTable = "deco_20_caligraph";		$idv = "20_id";			break;
-		case 30:		$targetTable = "deco_30_1_div";			$idv = "30_id";			break;
-		case 40:		$targetTable = "deco_40_elegance";		$idv = "40_id";			break;
-		case 50:		$targetTable = "deco_50_exquisite";		$idv = "50_id";			break;
-		case 60:		$targetTable = "deco_60_elysion";		$idv = "60_id";			break;
+		case _DECO_MENU_ :		$targetTable = "deco_10_menu";			$idv = "10_id";			break;
+		case _DECO_CALIGRAPH_:	$targetTable = "deco_20_caligraph";		$idv = "20_id";			break;
+		case _DECO_1DIV_:		$targetTable = "deco_30_1_div";			$idv = "30_id";			break;
+		case _DECO_ELEGANCE_:	$targetTable = "deco_40_elegance";		$idv = "40_id";			break;
+		case _DECO_EXQUISITE_:	$targetTable = "deco_50_exquisite";		$idv = "50_id";			break;
+		case _DECO_ELYSION_:	$targetTable = "deco_60_elysion";		$idv = "60_id";			break;
 		//@formatter:on
 	}
 

@@ -1,5 +1,5 @@
 <?php
-// // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -516,6 +516,7 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		";
 
 		// Brutal... But efficient!!!
+		$ClassLoaderObj->provisionClass('RenderDeco');
 		$ClassLoaderObj->provisionClass('RenderDeco301Div');
 		$ClassLoaderObj->provisionClass('RenderDeco40Elegance');
 		$ClassLoaderObj->provisionClass('RenderDeco50Exquisite');

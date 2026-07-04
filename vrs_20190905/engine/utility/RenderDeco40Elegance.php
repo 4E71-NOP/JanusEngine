@@ -1,5 +1,5 @@
 <?php
- // // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -19,7 +19,7 @@
 
 
 
-class RenderDeco40Elegance {
+class RenderDeco40Elegance implements RenderDeco {
 	private static $Instance = null;
 	
 	private function __construct(){}
@@ -34,6 +34,7 @@ class RenderDeco40Elegance {
 		}
 		return self::$Instance;
 	}
+	
 	
 	public function render ( $infos ){
 		$bts = BaseToolSet::getInstance();

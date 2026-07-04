@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -68,6 +68,9 @@ class JnsEngInstall
 		$ClassLoaderObj->provisionClass('ServerInfos');
 		$ClassLoaderObj->provisionClass('CurrentSet');
 		$ClassLoaderObj->provisionClass('WebSite');
+		$ClassLoaderObj->provisionClass('Deco');
+		$ClassLoaderObj->provisionClass('RenderDeco');
+
 
 		$CurrentSetObj = CurrentSet::getInstance();
 		$CurrentSetObj->setServerInfosObj(new ServerInfos());

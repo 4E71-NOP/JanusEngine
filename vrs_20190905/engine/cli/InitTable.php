@@ -486,7 +486,6 @@ self::$InitTable['decoration'] = function (&$a) {
 			"icons_width",			"icons_height"
 		),
 		"20" => array(
-			// "repertoire",
 			"directory",	
 			"txt_font",				"txt_font_size_min",		"txt_font_size_max",	"txt_font_size",			"txt_font_dl_name",		"txt_font_dl_url",	"p_txt_indent",	"p_txt_align",	"p_special",
 			"main_unit",	
@@ -678,7 +677,6 @@ self::$InitTable['decoration'] = function (&$a) {
 			"margin_all"
 		),
 		"40" => array(
-			// "repertoire",
 			"directory",
 			"ex11", "ex12", "ex13", 
 			"ex21", "ex22", "ex23", 
@@ -694,7 +692,6 @@ self::$InitTable['decoration'] = function (&$a) {
 			"ex33_x",	"ex33_y",	"ex33_bgp"
 		),
 		"50" => array(
-			// "repertoire",
 			"directory",
 			"ex11",	"ex12",	"ex13",	"ex14",	"ex15",
 			"ex21",	"ex22",					"ex25",
@@ -721,7 +718,6 @@ self::$InitTable['decoration'] = function (&$a) {
 			
 		),
 		"60" => array(
-			// "repertoire",
 			"directory",
 			"ex11",	"ex12",	"ex13",	"ex14",	"ex15",	
 			"ex21",	"ex22",					"ex25",	

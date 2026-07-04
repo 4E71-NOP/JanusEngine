@@ -54,7 +54,7 @@ define("_ENTITY_DIRECTORY_", "current/engine/entity/");
 
 // --------------------------------------------------------------------------------------------
 // Object Db mode
-define("_RANDOM_INT_", 1);
+define("_RANDOM_INT_", 1); // Random positive bigint up to '9 223 372 036 854 775 807'
 define("_MICROTIME_RAND_", 2); // Last digits of micro timestamp + random int 10 decimal digit
 
 define("_ID_CREATION_METHOD_", _RANDOM_INT_); 
@@ -137,6 +137,16 @@ define("_CLASS_ADM_CTRL_SWITCH_",			"div_AdminControlSwitch");
 define("_CLASS_ADM_CTRL_PANEL_",			"div_AdminControlPanel");
 define("_CLASS_FILE_SELECTOR_CONTAINER_",	"FileSelectorContainer");
 define("_CLASS_FILE_SELECTOR_",				"FileSelector");
+
+// --------------------------------------------------------------------------------------------
+// Decoration tag
+define("_DECO_MENU_", 10);
+define("_DECO_CALIGRAPH_", 20);
+define("_DECO_1DIV_", 30);
+define("_DECO_ELEGANCE_", 40);
+define("_DECO_EXQUISITE_", 50);
+define("_DECO_ELYSION_", 60);
+
 
 // --------------------------------------------------------------------------------------------
 // Behavior

@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -18,7 +18,7 @@
 // @JanusEngine:license-end
 
 
-class Deco30_1Div {
+class Deco30_1Div implements Deco {
 	private $Deco30_1Div = array ();
 	public function __construct() {
 	}
@@ -51,15 +51,24 @@ class Deco30_1Div {
 	//@formatter:off
 	public function getDeco30_1DivEntry ($data) { return $this->Deco30_1Div[$data]; }
 	public function getDeco30_1Div() { return $this->Deco30_1Div; }
-	
 	public function setDeco30_1DivEntry ($entry, $data) { 
 		if ( isset($this->Deco30_1Div[$entry])) { $this->Deco30_1Div[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
 	}
-
 	public function setDeco30_1Div($Deco30_1Div) { $this->Deco30_1Div = $Deco30_1Div; }
+
+	// --------------------------------------------------------------------------------------------
+	// Interface contract
+	public function getDecoDataFromDB($id){
+		return $this->getDeco30_1DivDataFromDB($id);
+	}
+	
+	public function getDecoEntry ($data) { return $this->Deco30_1Div[$data]; }
+	public function getDeco() { return $this->Deco30_1Div; }
+	public function setDecoEntry ($entry, $data) { 
+		if ( isset($this->Deco30_1Div[$entry])) { $this->Deco30_1Div[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
+	}
+	public function setDeco($Deco30_1Div) { $this->Deco30_1Div = $Deco30_1Div; }
+
 	//@formatter:off
-
 }
-
-
 ?>

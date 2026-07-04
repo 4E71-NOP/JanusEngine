@@ -1,5 +1,5 @@
 <?php
-// // @JanusEngine:license-start
+// @JanusEngine:license-start
 // --------------------------------------------------------------------------------------------
 // Janus Engine 
 //
@@ -18,7 +18,7 @@
 // @JanusEngine:license-end
 
 
-class Deco10_Menu {
+class Deco10_Menu implements Deco {
 	private $Deco10_Menu = array ();
 	public function __construct() {
 	}
@@ -51,15 +51,24 @@ class Deco10_Menu {
 	//@formatter:off
 	public function getDeco10_MenuEntry ($data) { return $this->Deco10_Menu[$data]; }
 	public function getDeco10_Menu() { return $this->Deco10_Menu; }
-	
 	public function setDeco10_MenuEntry ($entry, $data) { 
 		if ( isset($this->Deco10_Menu[$entry])) { $this->Deco10_Menu[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
 	}
-
 	public function setDeco10_Menu($Deco10_Menu) { $this->Deco10_Menu = $Deco10_Menu; }
+
+	// --------------------------------------------------------------------------------------------
+	// Interface contract
+	public function getDecoDataFromDB($id){
+		return $this->getDeco10_MenuDataFromDB($id);
+	}
+	
+	public function getDecoEntry ($data) { return $this->Deco10_Menu[$data]; }
+	public function getDeco() { return $this->Deco10_Menu; }
+	public function setDecoEntry ($entry, $data) { 
+		if ( isset($this->Deco10_Menu[$entry])) { $this->Deco10_Menu[$entry] = $data; }	//DB Entity objects do NOT accept new columns!  
+	}
+	public function setDeco($Deco10_Menu) { $this->Deco10_Menu = $Deco10_Menu; }
+
 	//@formatter:off
-
 }
-
-
 ?>
