@@ -263,7 +263,7 @@ class CommandConsole
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Start"));
 
 		// $SDDMObj = DalFacade::getInstance()->getDALInstance();
-		$af  = self::$InitTable[$CCL['init']['entity']];
+		$af = self::$InitTable[$CCL['init']['entity']];
 		$af($CCL);
 
 		switch (strtolower($CCL['init']['cmd'])) {
@@ -481,6 +481,15 @@ class CommandConsole
 				// If $CCL['command'] is a 'show' we execute the query and save results in RequestDataObj.
 				switch (strtolower($CCL['init']['cmd'])) {
 					case "show":
+						$bts->LMObj->setVectorSqlLog(true);
+						$bts->LMObj->msgLog(array(
+							'level' => LOGLEVEL_STATEMENT, 
+							'msg' => $CCL['CommandString'],
+							'origin' => 'Command console',
+							'signal' => 3,
+							), true);
+						$bts->LMObj->setVectorSqlLog(false);
+
 						$showFound = true;
 						$dbquery = $bts->SDDMObj->query($Q);
 						if ($bts->SDDMObj->getErrno() == 0) {

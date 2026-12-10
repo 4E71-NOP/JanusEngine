@@ -593,7 +593,7 @@ class ModuleGlobalReport
 			$Content[$i]['6']['cont'] = $dbp['log_msgid'];
 			$Content[$i]['6']['tc'] = 1;
 			$Content[$i]['6']['style'] = "text-align: center;";
-			$Content[$i]['7']['cont'] = $dbp['log_contenu'];
+			$Content[$i]['7']['cont'] = $dbp['log_content'];
 			$Content[$i]['7']['tc'] = 1;
 			$i++;
 		}

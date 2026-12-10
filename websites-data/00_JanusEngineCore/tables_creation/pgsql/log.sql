@@ -13,7 +13,7 @@ log_initiator	VARCHAR(255),
 log_action		TEXT,
 log_signal		INTEGER,
 log_msgid		VARCHAR(255),
-log_contenu		TEXT,
+log_content		TEXT,
 
 PRIMARY KEY (log_id)
 

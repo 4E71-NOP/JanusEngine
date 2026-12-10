@@ -13,7 +13,7 @@ log_initiator	VARCHAR(255),
 log_action		BLOB,
 log_signal		INTEGER,
 log_msgid		VARCHAR(255),
-log_contenu		BLOB,
+log_content		BLOB,
 
 PRIMARY KEY (log_id),
 KEY idx_!IdxNom!_ws_id (fk_ws_id)

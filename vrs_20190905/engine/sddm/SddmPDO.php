@@ -121,7 +121,6 @@ class SddmPDO extends SddmCore
 
 		$SQL_temps_depart = $bts->TimeObj->getMicrotime();
 		$bts->LMObj->increaseSqlQueryNumber();
-
 		if ($log > 0) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$q:" . $bts->StringFormatObj->formatToLog($q)));
 		}
@@ -134,7 +133,7 @@ class SddmPDO extends SddmCore
 		$SQLlogEntry['err_msg'] = $this->DBInstance->errorInfo();
 		$SQLlogEntry['signal'] = "OK";
 
-		if ($this->DBInstance->errorCode() != 0) {
+		if ($this->DBInstance->errorCode() != 0 && $log > 0) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " : " . $this->DBInstance->errorCode() . " " . $this->DBInstance->errorInfo() . " Query : `" . $bts->StringFormatObj->formatToLog($q) . "`."));
 			$SQLlogEntry['signal'] = "ERR";
 		}

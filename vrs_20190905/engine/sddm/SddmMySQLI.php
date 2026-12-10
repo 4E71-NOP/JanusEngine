@@ -119,7 +119,7 @@ class SddmMySQLI extends SddmCore
 			"signal"		=> "OK",
 		);
 
-		if ($this->DBInstance->errno != 0) {
+		if ($this->DBInstance->errno != 0 && $log > 0) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " : " . $this->DBInstance->errno . " " . $this->DBInstance->error . " Query : `" . $bts->StringFormatObj->formatToLog($q) . "`."));
 			$SQLlogEntry['signal'] = "ERR";
 			return false;

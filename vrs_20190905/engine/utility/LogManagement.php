@@ -31,6 +31,11 @@ class LogManagement {
 	private $msgLogIdx = 0;
 	private $msgLog = array ();
 
+	private $vectorSqlLog			= false;
+	private $vectorSqlLogLevel		= INTERNAL_LOG_LEVEL;
+	private $vectorSqlLogLevelSave	= INTERNAL_LOG_LEVEL;
+
+
 	private $StoreStatisticsState = true;
 	private $StatisticsIndex = -1;
 	private $StatisticsLog = array ();
@@ -80,18 +85,35 @@ class LogManagement {
 		
 		$data = array (
 				"nbr" => $this->msgLogIdx,
-				"origin" => ( $origin === false ) ? "": $originStr,
+				"origin" => ( $origin === false ) ? "-": $originStr,
 				"message" => ($msgFlag == 1) ? $log['msg']: "EMPTY LOG !!!!",
 		);
 
 		if ( $this->vectorInternal == true && $logLevel <= $this->vectorInternalLevel ) {
-			$this->msgLog [$this->msgLogIdx] = $data;
+			$this->msgLog[$this->msgLogIdx] = $data;
 			$this->msgLogIdx ++;
 		}
 		if ($this->vectorSystemLog == true && $logLevel <= $this->vectorSystemLogLevel) {
 			// error_log ( $log['level']."<=".$this->vectorInternalLevel."; " . _LOG_ENGINE_TITLE_ . " " . $data['nbr'] . "; " . $data['message'] . "; " . $data['origin'] ); // Debug
 			error_log(_LOG_ENGINE_TITLE_ . " " . str_pad($data['nbr'], 6, '0', STR_PAD_LEFT) . " | " . $data['message'] . ((strlen($data['origin']) > 0) ? "; " . $data['origin'] : ""));
 			$this->msgLogIdx++;
+		}
+		if ($this->vectorSqlLog == true && $logLevel <= $this->vectorSqlLogLevel){
+			$bts = BaseToolSet::getInstance();
+			$CurrentSetObj = CurrentSet::getInstance();
+
+			$q = "INSERT INTO " . $CurrentSetObj->SqlTableListObj->getSQLTableName('log') . " (log_id, fk_ws_id, log_date, log_initiator, log_action, log_signal, log_msgid, log_content) VALUES ("
+			. $bts->SDDMObj->createUniqueId() . ", "
+			. $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . ", "
+			. $bts->TimeObj->getMicrotime () . ", "
+			. "'" . $log['origin'] . "', "
+			. "'" . $log['msg'] . "', "
+			. "'" . $log['signal'] . "', "
+			. "0, "
+			. "''"
+			. ")";
+			$bts->SDDMObj->query($q, 0);
+
 		}
 		error_reporting(DEFAULT_ERROR_REPORTING);
 	}
@@ -108,13 +130,13 @@ class LogManagement {
 // 			error_log ("inserting ".$bts->MapperObj->getWhereWeAreAt() . " at position :" . $this->StatisticsIndex);
 			$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : inserting ".$bts->MapperObj->getWhereWeAreAt() . " at position :" . $this->StatisticsIndex));
 			
-			$this->StatisticsLog [$this->StatisticsIndex] ['position'] = $this->StatisticsIndex;
-			$this->StatisticsLog [$this->StatisticsIndex] ['context'] = $bts->MapperObj->getWhereWeAreAt ();
-			$this->StatisticsLog [$this->StatisticsIndex] ['routine'] = $routine;
-			$this->StatisticsLog [$this->StatisticsIndex] ['time'] = $bts->TimeObj->getMicrotime ();
-			$this->StatisticsLog [$this->StatisticsIndex] ['memory'] = memory_get_usage ();
-			$this->StatisticsLog [$this->StatisticsIndex] ['SQL_err'] = 0;
-			$this->StatisticsLog [$this->StatisticsIndex] ['SQL_queries'] = 0;
+			$this->StatisticsLog[$this->StatisticsIndex]['position'] = $this->StatisticsIndex;
+			$this->StatisticsLog[$this->StatisticsIndex]['context'] = $bts->MapperObj->getWhereWeAreAt ();
+			$this->StatisticsLog[$this->StatisticsIndex]['routine'] = $routine;
+			$this->StatisticsLog[$this->StatisticsIndex]['time'] = $bts->TimeObj->getMicrotime ();
+			$this->StatisticsLog[$this->StatisticsIndex]['memory'] = memory_get_usage ();
+			$this->StatisticsLog[$this->StatisticsIndex]['SQL_err'] = 0;
+			$this->StatisticsLog[$this->StatisticsIndex]['SQL_queries'] = 0;
 		}
 	}
 	
@@ -122,28 +144,28 @@ class LogManagement {
 	 * Returns an entry from the StatisticsLog table
 	 */
 	public function getStatisticsEntry($data) {
-		return $this->StatisticsLog [$data];
+		return $this->StatisticsLog[$data];
 	}
 	
 	/**
 	 * Increase number of SQL queries in the log array
 	 */
 	public function IncreaseSqlQueries() {
-		$this->StatisticsLog [$this->StatisticsIndex] ['SQL_queries'] ++;
+		$this->StatisticsLog[$this->StatisticsIndex]['SQL_queries'] ++;
 	}
 	
 	/**
 	 * Inserts an entry in the SqlQueryLog array
 	 */
 	public function logSQLDetails($data) {
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['temps_debut'] = $data [0];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['nbr'] = $data [1];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['nom'] = $data [2];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['signal'] = $data [3];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['requete'] = $data [4];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['err_no'] = $data [5];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['err_msg'] = $data [6];
-		$this->SqlQueryLog [$this->SlmSqlIdx] ['temps_fin'] = $data [7];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['temps_debut'] = $data[0];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['nbr'] = $data[1];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['nom'] = $data[2];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['signal'] = $data[3];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['requete'] = $data[4];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['err_no'] = $data[5];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['err_msg'] = $data[6];
+		$this->SqlQueryLog[$this->SlmSqlIdx]['temps_fin'] = $data[7];
 		$this->SlmSqlIdx ++;
 	}
 	
@@ -153,13 +175,13 @@ class LogManagement {
 	public function logSQLMoreDetailsOnLast($data) {
 		$idx = $this->SlmSqlIdx - 1;
 		
-		$this->SqlQueryLog [$idx] ['signal'] = $data [3];
-		$this->SqlQueryLog [$idx] ['err_no'] = $data [5];
-		$this->SqlQueryLog [$idx] ['err_msg'] = ". " . $data [6];
+		$this->SqlQueryLog[$idx]['signal'] = $data[3];
+		$this->SqlQueryLog[$idx]['err_no'] = $data[5];
+		$this->SqlQueryLog[$idx]['err_msg'] = ". " . $data[6];
 	}
 	
 	public function getLastSQLDetails() {
-		return $this->SqlQueryLog [($this->SlmSqlIdx - 1)];
+		return $this->SqlQueryLog[($this->SlmSqlIdx - 1)];
 	}
 	
 	public function increaseSqlQueryNumber() {
@@ -167,7 +189,7 @@ class LogManagement {
 	}
 	
 	public function getSqlQueryLogEntry($data) {
-		return $this->SqlQueryLog [$data];
+		return $this->SqlQueryLog[$data];
 	}
 	
 	/**
@@ -185,11 +207,11 @@ class LogManagement {
 				$bts->MapperObj = Mapper::getInstance ();
 				$dbgString = "";
 				foreach ( $dbg as $A ) {
-					$dbgString .= $A ['function'] . "() from " . substr ( $A ['file'], strrpos ( $A ['file'], "/" ) + 1 ) . "<br>\r";
+					$dbgString .= $A['function'] . "() from " . substr ( $A['file'], strrpos ( $A['file'], "/" ) + 1 ) . "<br>\r";
 				}
 				
-				$this->DebugLog [$this->DebugLogIdx] ['name'] = str_replace ( "->", "<br>->\r", $name ) . "<br>\r" . $bts->MapperObj->getWhereWeAreAt() . "<br>\r" . $dbgString;
-				$this->DebugLog [$this->DebugLogIdx] ['data'] = $data;
+				$this->DebugLog[$this->DebugLogIdx]['name'] = str_replace ( "->", "<br>->\r", $name ) . "<br>\r" . $bts->MapperObj->getWhereWeAreAt() . "<br>\r" . $dbgString;
+				$this->DebugLog[$this->DebugLogIdx]['data'] = $data;
 				$this->DebugLogIdx ++;
 				break;
 			case "installation" :
@@ -219,6 +241,8 @@ class LogManagement {
 	//--------------------------------------------------------------------------------
 	public function setVectorSystemLog		($data) { $this->vectorSystemLog = $data;}
 	public function setVectorSystemLogLevel	($data) { $this->vectorSystemLogLevel = $data;}
+	public function setVectorSqlLog		($data) { $this->vectorSqlLog = $data;}
+	public function setVectorSqlLogLevel	($data) { $this->vectorSqlLogLevel = $data;}
 	public function setVectorInternal		($data) { $this->vectorInternal = $data;}
 	public function setVectorInternalLevel	($data) { $this->vectorInternalLevel = $data;}
 

@@ -239,6 +239,15 @@ class JanusEngine
 			$CommonWebsiteToolsObj = CommonWebsiteTools::getInstance();
 			$CommonWebsiteToolsObj->languageSelection();
 
+			// Form Management for commandLine interface
+			// Do we have a user submitting from the auth form ?
+			// if ($bts->RequestDataObj->getRequestDataSubEntry ( 'formGenericData', 'modification' ) == 'on' || $bts->RequestDataObj->getRequestDataSubEntry ( 'formGenericData', 'deletion' ) == 'on' && $UserObj->getUserEntry ( 'user_login' ) != 'anonymous') {
+			if ($bts->RequestDataObj->getRequestDataEntry('formSubmitted') == 1) {
+				$this->formManagement();
+			} else {
+				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : No form posted apparently."));
+			}
+
 			// Router : What was called ? (slug/form etc..) and storing information in the session
 			$bts->Router->manageNavigation();
 
@@ -256,16 +265,6 @@ class JanusEngine
 
 			// theme and layout
 			$this->initializeTheme();
-
-			// Form Management for commandLine interface
-			// Do we have a user submitting from the auth form ?
-			// if ($bts->RequestDataObj->getRequestDataSubEntry ( 'formGenericData', 'modification' ) == 'on' || $bts->RequestDataObj->getRequestDataSubEntry ( 'formGenericData', 'deletion' ) == 'on' && $UserObj->getUserEntry ( 'user_login' ) != 'anonymous') {
-			if ($bts->RequestDataObj->getRequestDataEntry('formSubmitted') == 1) {
-				$this->formManagement();
-			} else {
-				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : No form posted apparently."));
-			}
-
 
 			// Initialize Layout
 			$this->initializeLayout();

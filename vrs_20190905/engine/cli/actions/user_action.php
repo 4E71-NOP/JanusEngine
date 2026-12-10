@@ -37,24 +37,6 @@ self::$ActionTable['add']['user'] = function (&$a) {
 
 self::$ActionTable['update']['user'] = function (&$a) {
 	$queries[] = "UPDATE " . $a['sqlTables']['user'] . " SET " . $a['equalities'] . " WHERE user_id = '" . $a['params']['user_id'] . "';";
-
-	$bts = BaseToolSet::getInstance();
-	$bts->InitClass('MiscTools');
-
-	$tab = $bts->MiscTools->makeInfosConfigList('user', 'adr_', '');
-	foreach ($tab as $IC) {
-		if (strlen($a['params'][$IC['info_field']] ?? '') > 0) {
-			$queries[] = "UPDATE " . $a['sqlTables']['infos'] . " "
-				. "SET "
-				. "info_string = '" . $a['params'][$IC['info_field']] . "', "
-				. "info_number = " . $a['params'][$IC['info_field']] . " "
-				. "WHERE fk_infcfg_section = 'user' "
-				. "AND info_ref_obj = " . $a['params']['user_id'] . " "
-				. "AND info_field = " . $IC['info_field']
-				. ";";
-		}
-	}
-
 	return $queries;
 };
 
@@ -78,7 +60,8 @@ self::$ActionTable['show']['users'] = function (&$a) {
 		"SELECT "
 		. "usr.user_name AS 'Name', "
 		. "usr.user_login AS 'Login', "
-		. "FROM_UNIXTIME(usr.user_subscription_date) AS 'Subscription', "
+		// . "FROM_UNIXTIME(usr.user_subscription_date) AS 'Subscription', "
+		. "IF (usr.user_last_visit = 0, '-', FROM_UNIXTIME(usr.user_last_visit)) AS 'Last visit', "
 		. "usr.user_status AS 'Status', "
 		. "usr.user_name AS 'Name', "
 		. "FROM_UNIXTIME(usr.user_last_visit) AS 'Last visit', "

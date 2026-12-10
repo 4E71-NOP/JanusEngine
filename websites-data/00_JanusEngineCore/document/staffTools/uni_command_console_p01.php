@@ -112,7 +112,7 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 	$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "**************************************************************"));
 	$bts->LMObj->msgLog(array(
 		'level' => LOGLEVEL_BREAKPOINT,
-		'msg' => __METHOD__ . " : CLiContentResult " .
+		'msg' => "CLiContentResult " .
 			$bts->StringFormatObj->arrayToString(
 				$bts->RequestDataObj->getRequestDataSubEntry('formConsole', 'CLiContentResult')
 			)
@@ -146,6 +146,12 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 			}
 			$strResult .= "</table>\r<br>\r<hr>\r<br>\r";
 		}
+	}
+	else {
+			$bts->LMObj->msgLog(array(
+				'level' => LOGLEVEL_BREAKPOINT, 
+				'msg' => "It seems resultData is empty."
+			));
 	}
 
 	// --------------------------------------------------------------------------------------------
@@ -281,13 +287,13 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 				$dbp['log_action'] = substr($dbp['log_action'], 0, 59) . " [...] " . substr($dbp['log_action'], ($log_action_longeur - 64), $log_action_longeur);
 				break;
 		}
-		$T['Content'][$Tab][$l]['1']['cont'] = $dbp['log_id'];
-		$T['Content'][$Tab][$l]['2']['cont'] = date("Y m d H:i:s", $dbp['log_date']);
-		$T['Content'][$Tab][$l]['3']['cont'] = $dbp['log_initiator'];
-		$T['Content'][$Tab][$l]['4']['cont'] = $dbp['log_action'];
-		$T['Content'][$Tab][$l]['5']['cont'] = $tab[$dbp['log_signal']];
-		$T['Content'][$Tab][$l]['6']['cont'] = $dbp['log_msgid'];
-		$T['Content'][$Tab][$l]['7']['cont'] = $dbp['log_contenu'];
+		$T['Content'][$Tab][$l]['1']['cont'] = date("Y m d H:i:s", $dbp['log_date']);
+		$T['Content'][$Tab][$l]['2']['cont'] = $dbp['log_initiator'];
+		$T['Content'][$Tab][$l]['3']['cont'] = $dbp['log_action'];
+		$T['Content'][$Tab][$l]['4']['cont'] = $tab[$dbp['log_signal']];
+		// $T['Content'][$Tab][$l]['5']['cont'] = $dbp['log_id'];
+		// $T['Content'][$Tab][$l]['6']['cont'] = $dbp['log_msgid'];
+		// $T['Content'][$Tab][$l]['7']['cont'] = $dbp['log_content'];
 
 		$l++;
 	}
@@ -306,11 +312,11 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 
 
 	// --------------------------------------------------------------------------------------------
-	$T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 15, 3);
+	$T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 0, 3);
 
 	$T['ContentCfg']['tabs'] = array(
 		1 => $bts->RenderTablesObj->getDefaultTableConfig(6, 1, 1),
-		2 => $bts->RenderTablesObj->getDefaultTableConfig(10, 7, 1),
+		2 => $bts->RenderTablesObj->getDefaultTableConfig(10, 4, 1),
 		3 => $bts->RenderTablesObj->getDefaultTableConfig(1, 1, 0),
 	);
 	$Content .= $bts->RenderTablesObj->render($infos, $T);

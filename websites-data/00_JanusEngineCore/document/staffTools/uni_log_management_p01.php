@@ -312,16 +312,16 @@ if ($bts->SDDMObj->num_row_sql($dbquery) == 0) {
 	$T['Content'][$Tab][$lt]['7']['cont'] = $bts->I18nTransObj->getI18nTransEntry('col_7_txt');
 
 	while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
-		$pv['log_action_longeur'] = strlen($dbp['log_contenu'] ?? '');
+		$pv['log_action_longeur'] = strlen($dbp['log_content'] ?? '');
 		switch (TRUE) {
 			case ($pv['log_action_longeur'] < 128 && $pv['log_action_longeur'] > 64):
-				$dbp['log_contenu2'] = substr($dbp['log_contenu'], 0, 59) . " [...] ";
+				$dbp['log_content2'] = substr($dbp['log_content'], 0, 59) . " [...] ";
 				break;
 			case ($pv['log_action_longeur'] > 128):
-				$dbp['log_contenu2'] = substr($dbp['log_contenu'], 0, 59) . " [...] " . substr($dbp['log_contenu'], ($pv['log_action_longeur'] - 64), $pv['log_action_longeur']);
+				$dbp['log_content2'] = substr($dbp['log_content'], 0, 59) . " [...] " . substr($dbp['log_content'], ($pv['log_action_longeur'] - 64), $pv['log_action_longeur']);
 				break;
 			case ($pv['log_action_longeur'] < 64):
-				$dbp['log_contenu2'] = $dbp['log_contenu'];
+				$dbp['log_content2'] = $dbp['log_content'];
 				break;
 		}
 
@@ -335,8 +335,8 @@ if ($bts->SDDMObj->num_row_sql($dbquery) == 0) {
 		$T['Content'][$Tab][$lt]['6']['cont'] = $dbp['log_action'];
 		$T['Content'][$Tab][$lt]['7']['cont'] = "<span
 		onMouseOver=\"t.ToolTip('" .
-			$bts->SDDMObj->escapeString(htmlentities($dbp['log_contenu'])) . "', 'logMgmt');\"
-		onMouseOut=\"t.ToolTip('', 'logMgmt');\">\r" . $dbp['log_contenu2'] . "</span>\r";
+			$bts->SDDMObj->escapeString(htmlentities($dbp['log_content'])) . "', 'logMgmt');\"
+		onMouseOut=\"t.ToolTip('', 'logMgmt');\">\r" . $dbp['log_content2'] . "</span>\r";
 
 		$T['Content'][$Tab][$lt]['1']['tc'] = 1;
 		$T['Content'][$Tab][$lt]['2']['tc'] = 1;
