@@ -129,17 +129,27 @@ class ModuleDocumentDisplay
 			$Content = "";
 			$Block = $ThemeDataObj->getThemeName() . $infos['block'];
 
-			$Content .= "
-			<table class='" . $Block . "_ft'>\r
-			<tr>\r
-			<td class='" . $Block . "_ft1'></td>\r
-			<td class='" . $Block . "_ft2'>" . $DocumentDataObj->getDocumentDataEntry('arti_title') . "</td>\r
-			<td class='" . $Block . "_ft3'></td>\r
-			</tr>\r
-			</table>\r
-			<h2>" . $DocumentDataObj->getDocumentDataEntry('arti_subtitle') . "</h2>
-				<div id='document_contenu' class='" . $Block . "_div_std'>
-			";
+			$Content .= "<div id='grid_content' "
+			. "style='"
+			. "display:grid; "
+			. "grid-template-rows: max-content auto max-content;"
+			. "height:inherit;"
+			."'>\r"
+
+			. "<div id='title_segement'>\r"
+			. "<table class='" . $Block . "_ft'>\r"
+			. "<tr>\r"
+			. "<td class='" . $Block . "_ft1'></td>\r"
+			. "<td class='" . $Block . "_ft2'>" . $DocumentDataObj->getDocumentDataEntry('arti_title') . "</td>\r"
+			. "<td class='" . $Block . "_ft3'></td>\r"
+			. "</tr>\r"
+			. "</table>\r"
+			. "<h2>" . $DocumentDataObj->getDocumentDataEntry('arti_subtitle') . "</h2>\r"
+			. "</div>\r"
+
+			. "<div id='document_content' " 
+			. "class='" . $Block . "_div_std' "
+			. ">\r";
 
 			// --------------------------------------------------------------------------------------------
 			//	Create the menu if needed
@@ -406,8 +416,7 @@ class ModuleDocumentDisplay
 
 				$Content .= "
 				<br>\r
-				</div>\r
-				<div id='document_footer' style='width:100%;'>\r
+				<div id='document_page_selector' style='width:100%;'>\r
 				<p>";
 
 				$currentRouteSlug = $CurrentSetObj->getDataSubEntry('article', 'arti_slug');
@@ -450,15 +459,18 @@ class ModuleDocumentDisplay
 					$ADP_users[$dbp['user_id']] = $dbp['user_name'];
 				}
 
-				$Content .= "<div id='document_infos' "
-					. " class='" . $Block . _CLASS_TXT_FADE_ . "'"
-					. " style='font-size:" . (floor($ThemeDataObj->getThemeBlockEntry($infos['block'] . "T", "txt_font_size") * 0.75)) . "px;"
-					. " width:100%;"
-					. " position:absolute;' 
-				>\r
-				<hr>\r
-				";
-
+				$Content .= 
+					"</div>\r"
+					. "<footer id='document_infos' "
+					. "class='" . $Block . _CLASS_TXT_FADE_ . "' "
+					. "style='"
+						. "margin-top: auto; "
+						. "font-size:" . (floor($ThemeDataObj->getThemeBlockEntry($infos['block'] . "T", "txt_font_size") * 0.75)) . "px; "
+					. "' "
+					. ">\r"
+					. "<hr>\r"
+					. "<p>\r"
+					;
 				$pv['LD_1er'] = 1;
 				foreach ($document_list as $A) {
 					if ($pv['LD_1er'] == 1) {
@@ -473,9 +485,10 @@ class ModuleDocumentDisplay
 					}
 					$Content .= $pv['C'];
 				}
-				$Content .= "
-				</div>\r
-				";
+				$Content .= "</p>\r"
+				. "</footer>\r"
+				. "</div>\r"
+				;
 			}
 
 			// --------------------------------------------------------------------------------------------

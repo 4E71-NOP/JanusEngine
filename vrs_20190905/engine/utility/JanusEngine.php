@@ -957,7 +957,7 @@ class JanusEngine
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyBg_color') ?? '') > 0) {
 			$Content .= "background-color:#" . $this->ThemeDataObj->getDefinitionValue('bodyBg_color') . "; ";
 		}
-		$Content .= "'\r";
+		$Content .= "margin:0px;'\r";
 
 		if (strlen($this->ThemeDataObj->getThemeBlockEntry('B01T', 'txt_col') ?? '') > 0) {
 			$Content .= "text='" . $this->ThemeDataObj->getThemeBlockEntry('B01T', 'txt_col') .
