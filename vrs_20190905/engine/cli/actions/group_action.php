@@ -46,4 +46,20 @@ self::$ActionTable['show']['groups']	= function (&$a) { return array(
 	); 
 };
 
+self::$ActionTable['show']['group']	= function (&$a) { return array(
+		"SELECT "
+			. "grp.group_name AS 'Name', "
+			. "grp.group_title 'Title', "
+			. "grp.group_desc 'Description' "
+			. "FROM "
+			. $a['sqlTables']['group'] . " grp, "
+			. $a['sqlTables']['group_website'] . " wg "
+			. "WHERE wg.fk_ws_id = '" . $a['Context']['ws_id'] . "' "
+			. "AND grp.group_id = wg.fk_group_id "
+			. "AND grp.group_name != 'Server_owner' "
+			. "AND grp.group_name = '" . $a['params']['name'] . "' "
+			. "ORDER BY grp.group_name;"
+	); 
+};
+
 ?>

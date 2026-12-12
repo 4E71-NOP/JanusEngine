@@ -50,4 +50,24 @@ self::$ActionTable['show']['modules']	= function (&$a) { return array(
 	); 
 };
 
+self::$ActionTable['show']['module']	= function (&$a) { return array(
+		"SELECT "
+			. "m.module_name AS 'Name', "
+			. "m.module_title AS 'Title', "
+			. "m.module_directory AS 'Dir', "
+			. "m.module_file AS 'File', "
+			. "m.module_desc AS 'Desc', "
+			. "p.perm_name AS 'Permission'"
+			. "FROM "
+			. $a['sqlTables']['module'] . " m , "
+			. $a['sqlTables']['module_website'] . " mw, "
+			. $a['sqlTables']['permission'] . " p "
+			. "WHERE mw.fk_ws_id = '" . $a['Context']['ws_id'] . "' "
+			. "AND m.module_id = mw.fk_module_id "
+			. "AND m.fk_perm_id = p.perm_id "
+			. "AND m.module_name = '" . $a['params']['name'] . "' "
+			. "ORDER BY m.module_name;"
+	); 
+};
+
 ?>

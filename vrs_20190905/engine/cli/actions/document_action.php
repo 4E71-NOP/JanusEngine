@@ -98,8 +98,8 @@ self::$ActionTable['show']['documents']	= function (&$a) { return array(
 			. "doc.docu_type AS 'Type', "
 			. "ws.ws_name AS 'Origin', "
 			. "shr.share_modification 'Modifiable', "
-			. "(SELECT u1.user_name FROM Ht_user u1 WHERE u1.user_id = doc.docu_creator) AS 'Creator', "
-			. "(SELECT u2.user_name FROM Ht_user u2 WHERE u2.user_id = doc.docu_validator) AS 'Validator' "
+			. "(SELECT u1.user_name FROM " . $a['sqlTables']['user'] . " u1 WHERE u1.user_id = doc.docu_creator) AS 'Creator', "
+			. "(SELECT u2.user_name FROM " . $a['sqlTables']['user'] . " u2 WHERE u2.user_id = doc.docu_validator) AS 'Validator' "
 			. "FROM "
 			. $a['sqlTables']['document'] . " doc, "
 			. $a['sqlTables']['document_share'] . " shr, "
@@ -111,6 +111,29 @@ self::$ActionTable['show']['documents']	= function (&$a) { return array(
 			. "ORDER BY doc.docu_name"
 	); 
 };
+
+
+self::$ActionTable['show']['document']	= function (&$a) { return array(
+		"SELECT "
+			. "doc.docu_name AS 'Name', "
+			. "doc.docu_type AS 'Type', "
+			. "ws.ws_name AS 'Origin', "
+			. "shr.share_modification 'Modifiable', "
+			. "(SELECT u1.user_name FROM " . $a['sqlTables']['user'] . " u1 WHERE u1.user_id = doc.docu_creator) AS 'Creator', "
+			. "(SELECT u2.user_name FROM " . $a['sqlTables']['user'] . " u2 WHERE u2.user_id = doc.docu_validator) AS 'Validator' "
+			. "FROM "
+			. $a['sqlTables']['document'] . " doc, "
+			. $a['sqlTables']['document_share'] . " shr, "
+			. $a['sqlTables']['website'] . " ws "
+			. "WHERE shr.fk_ws_id = '" . $a['Context']['ws_id'] . "' "
+			. "AND ws.ws_id = '" . $a['Context']['ws_id'] . "' "
+			. "AND shr.fk_docu_id = doc.docu_id "
+			. "AND doc.docu_origin = '" . $a['Context']['ws_id'] . "' "
+			. "AND doc.docu_name = '" . $a['params']['name'] . "' "
+			. "ORDER BY doc.docu_name"
+	); 
+};
+
 
 self::$ActionTable['share']['document']		= function (&$a) { return array("INSERT INTO " . $a['sqlTables']['document_share'] . " (" . $a['columns'] . ") VALUES (" . $a['values'] . ");"); };
 

@@ -36,19 +36,33 @@ self::$ActionTable['update']['website'] = function (&$a) {
 };
 
 self::$ActionTable['disable']['website'] = function (&$a) {
-	return array("UPDATE " . $a['sqlTables']['website'] . " SET ws_state=0			WHERE ws_id = '" . $a['params']['id'] . "';"); };
+	return array("UPDATE " . $a['sqlTables']['website'] . " SET ws_state=0			WHERE ws_id = '" . $a['params']['id'] . "';");
+};
 
 self::$ActionTable['delete']['website'] = function (&$a) {
-	return array("UPDATE " . $a['sqlTables']['website'] . " SET ws_state=2			WHERE ws_id = '" . $a['params']['id'] . "';"); };
+	return array("UPDATE " . $a['sqlTables']['website'] . " SET ws_state=2			WHERE ws_id = '" . $a['params']['id'] . "';");
+};
 
 self::$ActionTable['show']['websites'] = function (&$a) {
 	return array(
 		"SELECT " .
-		"ws_name AS 'Name', "
-		. "ws_directory AS 'Directory' "
-		. "FROM "
-		. $a['sqlTables']['website'] . " "
-		. "ORDER BY ws_id;"
+			"ws_name AS 'Name', "
+			. "ws_directory AS 'Directory' "
+			. "FROM "
+			. $a['sqlTables']['website'] . " "
+			. "ORDER BY ws_id;"
+	);
+};
+
+self::$ActionTable['show']['website'] = function (&$a) {
+	return array(
+		"SELECT " .
+			"ws_name AS 'Name', "
+			. "ws_directory AS 'Directory' "
+			. "FROM "
+			. $a['sqlTables']['website'] . " "
+			. "WHERE ws_name = '" . $a['params']['name'] . "' "
+			. "ORDER BY ws_id;"
 	);
 };
 
@@ -58,4 +72,3 @@ self::$ActionTable['website']['context'] = function (&$a) {
 	$CurrentSetObj->WebSiteContextObj->changeWebSiteContext($a['params']['ws_id']);
 	return 0;
 };
-

@@ -104,7 +104,6 @@ class SddmMySQLI extends SddmCore
 	{
 		$bts = BaseToolSet::getInstance();
 		$timeBegin = $bts->TimeObj->getMicrotime();
-
 		$bts->LMObj->increaseSqlQueryNumber();
 
 		if ($log > 0) {

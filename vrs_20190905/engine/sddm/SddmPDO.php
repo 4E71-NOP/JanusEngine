@@ -110,7 +110,7 @@ class SddmPDO extends SddmCore
 	}
 
 	/**
-	 * 
+	 * Sends a query to the database and manage errors
 	 * @param String $q
 	 * @return PDOStatement
 	 */
@@ -118,20 +118,19 @@ class SddmPDO extends SddmCore
 	{
 		$bts = BaseToolSet::getInstance();
 		$timeBegin = $bts->TimeObj->getMicrotime();
-
-		$SQL_temps_depart = $bts->TimeObj->getMicrotime();
 		$bts->LMObj->increaseSqlQueryNumber();
+
 		if ($log > 0) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$q:" . $bts->StringFormatObj->formatToLog($q)));
 		}
 
 		$db_result = $this->DBInstance->query($q);
-
-		$SQLlogEntry = array();
-		$SQLlogEntry['err_no'] = $this->DBInstance->errorCode();
-		$SQLlogEntry['err_no_expr'] = "PHP PDO Err : " . $SQLlogEntry['err_no'];
-		$SQLlogEntry['err_msg'] = $this->DBInstance->errorInfo();
-		$SQLlogEntry['signal'] = "OK";
+		$SQLlogEntry = array(
+			"err_no"		=> $this->DBInstance->errorCode(),
+			"err_no_expr"	=> "PHP PDO Err : " . $this->DBInstance->errorCode(),
+			"err_msg"		=> $this->DBInstance->errorInfo(),
+			"signal"		=> "OK"
+		);
 
 		if ($this->DBInstance->errorCode() != 0 && $log > 0) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " : " . $this->DBInstance->errorCode() . " " . $this->DBInstance->errorInfo() . " Query : `" . $bts->StringFormatObj->formatToLog($q) . "`."));
@@ -141,7 +140,7 @@ class SddmPDO extends SddmCore
 		if ($bts->CMObj->getConfigurationEntry('InsertStatistics') == 1) {
 			$bts->LMObj->IncreaseSqlQueries();
 		}
-		$bts->LMObj->logSQLDetails(array($SQL_temps_depart, $bts->LMObj->getSqlQueryNumber(), $bts->MapperObj->getSqlApplicant(), $SQLlogEntry['signal'], $q, $SQLlogEntry['err_no_expr'], $SQLlogEntry['err_msg'], $bts->TimeObj->getMicrotime()));
+		$bts->LMObj->logSQLDetails(array($timeBegin, $bts->LMObj->getSqlQueryNumber(), $bts->MapperObj->getSqlApplicant(), $SQLlogEntry['signal'], $q, $SQLlogEntry['err_no_expr'], $SQLlogEntry['err_msg'], $bts->TimeObj->getMicrotime()));
 
 		switch ($bts->CMObj->getConfigurationEntry('execution_context')) {
 			case "installation":
