@@ -193,9 +193,6 @@ class FormManagement
 		}
 
 		$bts->segmentEnding(__METHOD__);
-
-
-
 		return (true);
 	}
 

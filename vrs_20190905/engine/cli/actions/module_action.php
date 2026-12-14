@@ -31,13 +31,19 @@ self::$ActionTable['update']['module']				= function (&$a) { return array("UPDAT
 //self::$ActionTable['delete']['module']					= function (&$a) { return array ("UPDATE ".$a['sqlTables']['module']					." SET module_state=2		WHERE module_id = '"		.$a['params']['id']."';"); };
 //@formatter:on
 
-self::$ActionTable['show']['modules']	= function (&$a) { return array(
+self::$ActionTable['show']['modules']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"Type" => "moduleType",
+	);
+	return array(
 		"SELECT "
 			. "m.module_name AS 'Name', "
 			. "m.module_title AS 'Title', "
 			. "m.module_directory AS 'Dir', "
 			. "m.module_file AS 'File', "
 			. "m.module_desc AS 'Desc', "
+			. "m.module_type AS 'Type', "             
 			. "p.perm_name AS 'Permission'"
 			. "FROM "
 			. $a['sqlTables']['module'] . " m , "
@@ -50,14 +56,30 @@ self::$ActionTable['show']['modules']	= function (&$a) { return array(
 	); 
 };
 
-self::$ActionTable['show']['module']	= function (&$a) { return array(
+self::$ActionTable['show']['module']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+			"Type" => "moduleType",
+			"Decoration" => "yesNo",
+			"Adm Control" => "yesNo",
+			"Execution" => "yesNo",
+	);
+	return array(
 		"SELECT "
 			. "m.module_name AS 'Name', "
 			. "m.module_title AS 'Title', "
 			. "m.module_directory AS 'Dir', "
 			. "m.module_file AS 'File', "
+			. "m.module_deco AS 'Decoration', "
 			. "m.module_desc AS 'Desc', "
-			. "p.perm_name AS 'Permission'"
+			. "m.module_deco_default_text AS 'Default deco', "
+			. "m.module_classname AS 'ClassName', "        
+			. "m.module_type AS 'Type', "             
+			. "m.module_container_name AS 'Container', "   
+			. "m.module_container_style AS 'Cont. style', "  
+			. "m.module_adm_control AS 'Adm Control', "      
+			. "m.module_execution AS 'Execution', "        
+			. "p.perm_name AS 'Permission' "
 			. "FROM "
 			. $a['sqlTables']['module'] . " m , "
 			. $a['sqlTables']['module_website'] . " mw, "

@@ -44,8 +44,11 @@ self::$ActionTable['delete']['website'] = function (&$a) {
 };
 
 self::$ActionTable['show']['websites'] = function (&$a) {
-	return array(
-		"SELECT " .
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+		"Name" => "text",
+	);
+	return array("SELECT " .
 			"ws_name AS 'Name', "
 			. "ws_directory AS 'Directory' "
 			. "FROM "
@@ -55,10 +58,28 @@ self::$ActionTable['show']['websites'] = function (&$a) {
 };
 
 self::$ActionTable['show']['website'] = function (&$a) {
-	return array(
-		"SELECT " .
-			"ws_name AS 'Name', "
-			. "ws_directory AS 'Directory' "
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+		"Name" => "text",
+		"State" => "online",
+		"Lang_select" => "yesNo",
+		"Stylesheet" => "yesNo",
+	);
+	return array("SELECT " 
+			. "ws_id AS 'Id', "
+			. "ws_state AS 'State', "
+			. "ws_name AS 'Name', "
+			. "ws_title AS 'Title', "
+			. "ws_short AS 'Short', "
+			. "ws_home AS 'Home', "
+			. "fk_theme_id AS 'Theme_id', "
+			. "(SELECT t1.theme_name FROM " . $a['sqlTables']['theme_descriptor'] . " t1 WHERE t1.theme_id = fk_theme_id) AS 'Theme', "
+			. "fk_lang_id AS 'Language', "
+			. "(SELECT l1.lang_original_name FROM " . $a['sqlTables']['language'] . " l1 WHERE l1.lang_id = fk_lang_id) AS 'Language', "
+			. "ws_lang_select AS 'Lang_select', "
+			. "ws_directory AS 'Directory', "
+			. "ws_info_debug AS 'Info_debug', "
+			. "ws_stylesheet AS 'Stylesheet' "
 			. "FROM "
 			. $a['sqlTables']['website'] . " "
 			. "WHERE ws_name = '" . $a['params']['name'] . "' "

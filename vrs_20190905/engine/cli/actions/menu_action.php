@@ -27,7 +27,13 @@ self::$ActionTable['disable']['menu']	= function (&$a) { return array("UPDATE " 
 self::$ActionTable['delete']['menu']	= function (&$a) { return array("UPDATE " . $a['sqlTables']['menu']			. " SET menu_state=2		WHERE menu_id = '"			. $a['params']['id'] . "';"); };
 //@formatter:on
 
-self::$ActionTable['show']['menus']	= function (&$a) { return array(
+self::$ActionTable['show']['menus']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"Name" => "text",
+			"Visibility" => "yesNo",
+	);
+	return array(
 		"SELECT "
 			. "m.menu_name AS 'Name', "
 			. "m.menu_title AS 'Title', "
@@ -36,10 +42,7 @@ self::$ActionTable['show']['menus']	= function (&$a) { return array(
 			. "(SELECT m1.menu_name FROM " . $a['sqlTables']['menu'] . " m1 WHERE m1.menu_id = m.menu_parent) AS 'Parent', "
 			. "m.menu_position AS 'Pos', "
 			. "m.menu_visibility AS 'Visibility', "
-			. "perm.perm_name AS 'Permission', "
-			. "m.fk_arti_slug AS 'Slug', "
-			. "m.fk_arti_ref AS 'Ref article', "
-			. "CONCAT(lang.lang_original_name, ' (', lang.lang_639_3, ')') AS 'Language' "
+			. "perm.perm_name AS 'Permission' "
 			. "FROM "
 			. $a['sqlTables']['menu'] . " m, "
 			. $a['sqlTables']['language_website'] . " lw, "
@@ -58,7 +61,13 @@ self::$ActionTable['show']['menus']	= function (&$a) { return array(
 	); 
 };
 
-self::$ActionTable['show']['menu']	= function (&$a) { return array(
+self::$ActionTable['show']['menu']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+			"Name" => "text",
+			"Visibility" => "yesNo",
+	);
+	return array(
 		"SELECT "
 			. "m.menu_name AS 'Name', "
 			. "m.menu_title AS 'Title', "

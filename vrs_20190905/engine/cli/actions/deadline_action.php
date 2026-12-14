@@ -27,13 +27,20 @@ self::$ActionTable['disable']['deadline']	= function (&$a) { return array("UPDAT
 self::$ActionTable['delete']['deadline']	= function (&$a) { return array("UPDATE "		. $a['sqlTables']['deadline']	. " SET deadline_state=2 	WHERE deadline_id = '"		. $a['params']['id'] . "';"); };
 //@formatter:on
 
-self::$ActionTable['show']['deadlines']	= function (&$a) { return array(
+self::$ActionTable['show']['deadlines']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+		"State" => "online",
+		"Creation date" => "timestamp",
+		"End" => "timestamp",
+	);
+	return array(
 		"SELECT "
 			. "deadline_name AS 'Name', "
 			. "deadline_title AS 'Title', "
 			. "deadline_state AS 'State', "
-			. "FROM_UNIXTIME(deadline_creation_date) AS 'Creation', "
-			. "FROM_UNIXTIME(deadline_end_date) AS 'End' "
+			. "deadline_creation_date AS 'Creation date', "
+			. "deadline_end_date AS 'End' "
 			. "FROM "
 			. $a['sqlTables']['deadline'] . " dl "
 			. "WHERE dl.fk_ws_id = '" . $a['Context']['ws_id'] . "' "
@@ -41,16 +48,25 @@ self::$ActionTable['show']['deadlines']	= function (&$a) { return array(
 	); 
 };
 
-self::$ActionTable['show']['deadline']	= function (&$a) { return array(
+self::$ActionTable['show']['deadline']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+		"State" => "online",
+		"Creation date" => "timestamp",
+		"End" => "timestamp",
+	);
+	return array(
 		"SELECT "
 			. "deadline_name AS 'Name', "
 			. "deadline_title AS 'Title', "
 			. "deadline_state AS 'State', "
-			. "FROM_UNIXTIME(deadline_creation_date) AS 'Creation', "
-			. "FROM_UNIXTIME(deadline_end_date) AS 'End' "
+			. "deadline_creation_date AS 'Creation date', "
+			. "deadline_end_date AS 'End' "
 			. "FROM "
-			. $a['sqlTables']['deadline'] . " dl "
+			. $a['sqlTables']['deadline'] . " dl, "
+			. $a['sqlTables']['website'] . " ws "
 			. "WHERE dl.fk_ws_id = '" . $a['Context']['ws_id'] . "' "
+			. "AND dl.fk_ws_id = ws.ws_id "
 			. (strlen($a['params']['name'] > 0) ? "AND dl.deadline_name = '" . $a['params']['name'] . "' " : "")
 			. (strlen($a['params']['title'] > 0) ? "AND dl.deadline_title = '" . $a['params']['title'] . "' " : "")
 			. "ORDER BY dl.deadline_name;"

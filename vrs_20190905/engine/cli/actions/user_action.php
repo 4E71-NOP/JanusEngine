@@ -56,15 +56,19 @@ self::$ActionTable['assign']['user'] = function (&$a) {
 };
 
 self::$ActionTable['show']['users'] = function (&$a) {
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"Status" => "state",
+			"Last visit" => "timestamp",
+	);
 	return array(
 		"SELECT "
 		. "usr.user_name AS 'Name', "
 		. "usr.user_login AS 'Login', "
 		// . "FROM_UNIXTIME(usr.user_subscription_date) AS 'Subscription', "
-		. "IF (usr.user_last_visit = 0, '-', FROM_UNIXTIME(usr.user_last_visit)) AS 'Last visit', "
+		// . "IF (usr.user_last_visit = 0, '-', FROM_UNIXTIME(usr.user_last_visit)) AS 'Last visit', "
 		. "usr.user_status AS 'Status', "
-		. "usr.user_name AS 'Name', "
-		. "FROM_UNIXTIME(usr.user_last_visit) AS 'Last visit', "
+		. "usr.user_last_visit AS 'Last visit', "
 		. "usr.user_last_ip AS 'Last IP' "
 		. "FROM "
 		. $a['sqlTables']['user'] . " usr,"
@@ -78,11 +82,30 @@ self::$ActionTable['show']['users'] = function (&$a) {
 };
 
 self::$ActionTable['show']['user'] = function (&$a) {
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+		"Subscription" => "timestamp",
+		"Status" => "state",
+		"Role" => "userRole",
+		"Last visit" => "timestamp",
+	);
 	return array(
 		"SELECT "
-		. "usr.user_id, usr.user_name, usr.user_login, usr.user_mail, usr.user_subscription_date, "
-		. "usr.user_status, usr.user_role_function, usr.user_pref_theme, usr.user_lang, usr.user_avatar_image, "
-		. "usr.user_admin_comment, usr.user_last_visit, usr.user_last_ip, usr.user_timezone "
+		. "usr.user_id AS 'Id', "
+		. "usr.user_name AS 'Name', "
+		. "usr.user_login AS 'Login', "
+		. "usr.user_mail AS 'Email', "
+		. "usr.user_subscription_date AS 'Subscription', "
+		. "usr.user_status AS 'Status', "
+		. "usr.user_role_function AS 'Role', "
+		. "(SELECT t1.theme_name FROM " . $a['sqlTables']['theme_descriptor'] . " t1 WHERE t1.theme_id = usr.user_pref_theme) AS 'Theme', "
+		// . "usr.user_lang AS 'Language', "
+		. "(SELECT l1.lang_original_name FROM " . $a['sqlTables']['language'] . " l1 WHERE l1.lang_id = usr.user_lang) AS 'Language', "
+		. "usr.user_avatar_image AS 'Avatar',"
+		. "usr.user_admin_comment AS 'Comment', "
+		. "usr.user_last_visit AS 'Last visit', "
+		. "usr.user_last_ip AS 'Last IP',  "
+		. "usr.user_timezone AS 'Timezone' " 
 		. "FROM "
 		. $a['sqlTables']['user'] . " usr,"
 		. $a['sqlTables']['group_user'] . " gu,"

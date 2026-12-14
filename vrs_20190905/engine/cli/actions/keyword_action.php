@@ -28,14 +28,16 @@ self::$ActionTable['delete']['keyword']		= function (&$a) { return array("UPDATE
 //@formatter:on
 
 self::$ActionTable['show']['keywords'] = function (&$a) {
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"State" => "online",
+	);
 	return array(
 		"SELECT "
+		. "kw.keyword_name AS 'Name', "
 		. "ws.ws_name AS 'Website', "
 		. "art.arti_name AS 'Article', "
-		. "kw.keyword_name AS 'Name', "
 		. "kw.keyword_string AS 'Needle', "
-		. "kw.keyword_count AS 'Count', "
-		. "kw.keyword_type AS 'Type', "
 		. "kw.keyword_state AS 'State' "
 		. "FROM "
 		. $a['sqlTables']['keyword'] . " kw, "
@@ -50,15 +52,21 @@ self::$ActionTable['show']['keywords'] = function (&$a) {
 };
 
 self::$ActionTable['show']['keyword'] = function (&$a) {
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+			"State" => "online",
+			"Type" => "keywordType",
+	);
 	return array(
 		"SELECT "
+		. "kw.keyword_name AS 'Name', "
 		. "ws.ws_name AS 'Website', "
 		. "art.arti_name AS 'Article', "
-		. "kw.keyword_name AS 'Name', "
 		. "kw.keyword_string AS 'Needle', "
 		. "kw.keyword_count AS 'Count', "
 		. "kw.keyword_type AS 'Type', "
-		. "kw.keyword_state AS 'State' "
+		. "kw.keyword_state AS 'State', "
+		. "kw.keyword_data AS 'Data' "
 		. "FROM "
 		. $a['sqlTables']['keyword'] . " kw, "
 		. $a['sqlTables']['article'] . " art, "

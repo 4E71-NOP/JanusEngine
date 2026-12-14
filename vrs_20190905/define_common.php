@@ -121,6 +121,7 @@ define("_SENIOR_STAFF_", 3);
 
 // --------------------------------------------------------------------------------------------
 // CSS Class names
+define("_CLASS_TABLE_N",			"_Table");
 define("_CLASS_TABLE01_",			"_Table01");
 define("_CLASS_TABLE_STD_",			"_TableStd");
 define("_CLASS_TXT_OK_",			"_ok");

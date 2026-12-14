@@ -31,7 +31,13 @@ self::$ActionTable['update']['group']	= function (&$a) { return array("UPDATE " 
 self::$ActionTable['disable']['group']	= function (&$a) { return array("UPDATE " . $a['sqlTables']['group']	. " SET group_state=0		WHERE group_id = '"			. $a['params']['id'] . "';"); };
 self::$ActionTable['delete']['group']	= function (&$a) { return array("UPDATE " . $a['sqlTables']['group']	. " SET group_state=2		WHERE group_id = '"			. $a['params']['id'] . "';"); };
 
-self::$ActionTable['show']['groups']	= function (&$a) { return array(
+self::$ActionTable['show']['groups']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"Name" => "text",
+			"Tag" => "groupTag",
+	);
+	return array(
 		"SELECT "
 			. "grp.group_name AS 'Name', "
 			. "grp.group_title 'Title', "
@@ -46,10 +52,19 @@ self::$ActionTable['show']['groups']	= function (&$a) { return array(
 	); 
 };
 
-self::$ActionTable['show']['group']	= function (&$a) { return array(
+self::$ActionTable['show']['group']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+			"Name" => "text",
+			"Tag" => "groupTag",
+	);
+	return array(
 		"SELECT "
 			. "grp.group_name AS 'Name', "
+			. "(SELECT g1.group_name FROM " . $a['sqlTables']['group'] . " g1 WHERE g1.group_id = grp.group_parent) AS 'Parent', "
 			. "grp.group_title 'Title', "
+			. "grp.group_tag 'Tag', "
+			. "grp.group_file 'File', "
 			. "grp.group_desc 'Description' "
 			. "FROM "
 			. $a['sqlTables']['group'] . " grp, "

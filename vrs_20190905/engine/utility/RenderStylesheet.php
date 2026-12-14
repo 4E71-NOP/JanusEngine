@@ -408,61 +408,66 @@ html { width:100%; height:100%;}\r\r
 		$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE_STD_,		"",				"{ border-spacing:0px; width:100%; margin-left:0px; margin-right:auto;}");
 		$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE_STD_,		"td",			"{ text-align:center; background-color:transparent;}");
 		
-		// Table01
-		if ( strlen($p['table_rules'] ?? '')	> 0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"",				"{ ".$p['table_rules']." }"); }
-		$valTest = 0;
-		$sv = array();
-		if ( strlen( $p['t01_caption_bg_col'] ?? '')	> 0 )	{ $valTest++; $sv['a'] = "background-color:".$p['t01_caption_bg_col'].";";}
-		if ( strlen( $p['t01_caption_fg_col'] ?? '')	> 0 )	{ $valTest++; $sv['b'] = "color: ".$p['t01_caption_fg_col'].";";}
-		if ( strlen( $p['t01_caption_special'] ?? '')	> 0 )	{ $valTest++; $sv['c'] = $p['t01_caption_special'];}
-		if ( $valTest > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"caption",				"{".$sv['a']." ".$sv['b']." ".$sv['c']."}");}
-		
-		// TR
-		$valTest = 0;
-		$sv = array();
-		if ( strlen( $p['t01_tr_bg_col'] ?? '')		> 0 )	{ $valTest++; $sv['a'] = "background-color:".$p['t01_tr_bg_col'].";";}
-		if ( strlen( $p['t01_txt_col'] ?? '')		> 0 )	{ $valTest++; $sv['b'] = "color:".$p['t01_txt_col']."; "; }
-		if ( strlen( $p['t01_tr_special'] ?? '')	> 0 )	{ $valTest++; $sv['c'] = $p['t01_tr_special'].";";}
-		if ( $valTest > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"tr",	"{ ".$sv['a']." ".$sv['b']." ".$sv['c']."}"); }
-		
-		// TR specific
-		if ( strlen( $p['t01_tr_bg_odd_col'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"tr:nth-child(2n+1)",	"{ background-color:".$p['t01_tr_bg_odd_col'].";	}");	}
-		if ( strlen( $p['t01_tr_bg_even_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"tr:nth-child(2n)",		"{ background-color:".$p['t01_tr_bg_even_col'].";	}");	}
-		if ( strlen( $p['t01_tr_bg_hover_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"tr:hover",				"{ background-color:".$p['t01_tr_bg_hover_col'].";	}");	}
-		if ( strlen( $p['t01_td_special'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"td",					"{ ".$p['t01_td_special'].";						}"); 	}
-		if ( strlen( $p['t01_td_bg_odd_col'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"td:nth-child(2n+1)",	"{ background-color:".$p['t01_td_bg_odd_col'].";	}"); 	}
-		if ( strlen( $p['t01_td_bg_even_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,		"td:nth-child(2n)",		"{ background-color:".$p['t01_td_bg_even_col'].";	}");	}
-		
-		// td a
-		$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
-		$str = $this->testAndRenderCssStyle("td_a", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"a",			"{".$str."}");}
-		// td a:hover
-		$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
-		$str = $this->testAndRenderCssStyle("td_a_hover", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"a:hover",		"{".$str."}");}
-		// td a:active
-		$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
-		$str = $this->testAndRenderCssStyle("td_a_active", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"a:active",		"{".$str."}");}
-		// td a:visited
-		$list= array( "font",	"fg_col",	"td_bg_col",	"decoration",	"special");
-		$str = $this->testAndRenderCssStyle("a_visited", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"a:visited",	"{".$str."}");}
-		//td form
-		$list= array( "fg_col",	"bg_col",	"special");
-		$str = $this->testAndRenderCssStyle("td_input", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"input[type=text]",	"{".$str."}");}
-		if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TABLE01_,				"select",			"{".$str."}");}
-		
-		// Table01 legend 
-		$list= array( "txt_col",	"bg_col",	"special");
-		$str = $this->testAndRenderCssStyle("t01_legend", $list, $p);
-		if ( strlen($str ?? '') > 0 ) { 
-			$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TBL_LGND_TOP_,			"tr:first-child",	"{".$str."}");
-			$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TBL_LGND_BOTTOM_,		"tr:last-child",	"{".$str."}");
-			$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TBL_LGND_LEFT_,			"td:first-child",	"{".$str."}");
-			$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	_CLASS_TBL_LGND_RIGHT_,			"td:last-child",	"{".$str."}");
+		// Table0[1-?2]
+		$maxCSSTable = ($CurrentSetObj->getDataSubEntry('article', 'arti_slug') == "command-console" || $CurrentSetObj->getDataSubEntry('article', 'arti_slug') == "script-execution") ? 2 : 1;
+		for ($tableN = 1 ; $tableN <= $maxCSSTable ; $tableN++) {
+			$classTableN = _CLASS_TABLE_N . sprintf("%02u", $tableN);
+
+			if ( strlen($p['table_rules'] ?? '')	> 0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"",				"{ ".$p['table_rules']." }"); }
+			$valTest = 0;
+			$sv = array();
+			if ( strlen( $p['t01_caption_bg_col'] ?? '')	> 0 )	{ $valTest++; $sv['a'] = "background-color:".$p['t01_caption_bg_col'].";";}
+			if ( strlen( $p['t01_caption_fg_col'] ?? '')	> 0 )	{ $valTest++; $sv['b'] = "color: ".$p['t01_caption_fg_col'].";";}
+			if ( strlen( $p['t01_caption_special'] ?? '')	> 0 )	{ $valTest++; $sv['c'] = $p['t01_caption_special'];}
+			if ( $valTest > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"caption",				"{".$sv['a']." ".$sv['b']." ".$sv['c']."}");}
+			
+			// TR
+			$valTest = 0;
+			$sv = array();
+			if ( strlen( $p['t01_tr_bg_col'] ?? '')		> 0 )	{ $valTest++; $sv['a'] = "background-color:".$p['t01_tr_bg_col'].";";}
+			if ( strlen( $p['t01_txt_col'] ?? '')		> 0 )	{ $valTest++; $sv['b'] = "color:".$p['t01_txt_col']."; "; }
+			if ( strlen( $p['t01_tr_special'] ?? '')	> 0 )	{ $valTest++; $sv['c'] = $p['t01_tr_special'].";";}
+			if ( $valTest > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"tr",	"{ ".$sv['a']." ".$sv['b']." ".$sv['c']."}"); }
+			
+			// TR specific
+			if ( strlen( $p['t01_tr_bg_odd_col'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"tr:nth-child(2n+1)",	"{ background-color:".$p['t01_tr_bg_odd_col'].";	}");	}
+			if ( strlen( $p['t01_tr_bg_even_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"tr:nth-child(2n)",		"{ background-color:".$p['t01_tr_bg_even_col'].";	}");	}
+			if ( strlen( $p['t01_tr_bg_hover_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"tr:hover",				"{ background-color:".$p['t01_tr_bg_hover_col'].";	}");	}
+			if ( strlen( $p['t01_td_special'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"td",					"{ ".$p['t01_td_special'].";						}"); 	}
+			if ( strlen( $p['t01_td_bg_odd_col'] ?? '')		>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"td:nth-child(2n+1)",	"{ background-color:".$p['t01_td_bg_odd_col'].";	}"); 	}
+			if ( strlen( $p['t01_td_bg_even_col'] ?? '')	>0 )	{ $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,		"td:nth-child(2n)",		"{ background-color:".$p['t01_td_bg_even_col'].";	}");	}
+			
+			// td a
+			$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
+			$str = $this->testAndRenderCssStyle("td_a", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"a",			"{".$str."}");}
+			// td a:hover
+			$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
+			$str = $this->testAndRenderCssStyle("td_a_hover", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"a:hover",		"{".$str."}");}
+			// td a:active
+			$list= array( "font",	"fg_col",	"bg_col",	"decoration",	"special");
+			$str = $this->testAndRenderCssStyle("td_a_active", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"a:active",		"{".$str."}");}
+			// td a:visited
+			$list= array( "font",	"fg_col",	"td_bg_col",	"decoration",	"special");
+			$str = $this->testAndRenderCssStyle("a_visited", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"a:visited",	"{".$str."}");}
+			//td form
+			$list= array( "fg_col",	"bg_col",	"special");
+			$str = $this->testAndRenderCssStyle("td_input", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"input[type=text]",	"{".$str."}");}
+			if ( strlen($str ?? '') > 0 ) { $Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN,				"select",			"{".$str."}");}
+			
+			// Table01 legend 
+			$list= array( "txt_col",	"bg_col",	"special");
+			$str = $this->testAndRenderCssStyle("t01_legend", $list, $p);
+			if ( strlen($str ?? '') > 0 ) { 
+				$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN . _CLASS_TBL_LGND_TOP_,			"tr:first-child",	"{".$str."}");
+				$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN . _CLASS_TBL_LGND_BOTTOM_,			"tr:last-child",	"{".$str."}");
+				$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN . _CLASS_TBL_LGND_LEFT_,			"td:first-child",	"{".$str."}");
+				$Content .= $this->makeCssSelectorList ($infos, $infos['currentBlock'],	"T",	$classTableN . _CLASS_TBL_LGND_RIGHT_,			"td:last-child",	"{".$str."}");
+			}
 		}
 		
 		// Icons
@@ -483,8 +488,6 @@ html { width:100%; height:100%;}\r\r
 		// Add title lines (first/last line +  first/last column)
 		return "\r".$Content;
 	}
-	
-	
 	
 	private function renderStylesheetDeco30 (&$infos) {
 		$Content = "";

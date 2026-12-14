@@ -53,22 +53,43 @@ self::$ActionTable['add']['decoration']			= function (&$a) {
 	); 
 };
 
-self::$ActionTable['show']['decorations']	= function (&$a) { return array(
+self::$ActionTable['show']['decorations']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+		"State" => "online",
+		"Type" => "decoration",
+	);
+	return array(
 		"SELECT "
-			. "deco_name AS 'Name', "
-			. "deco_state AS 'State', "
-			. "deco_type AS 'Type' "
+			. "d.deco_name AS 'Name', "
+			. "d.deco_state AS 'State', "
+			. "d.deco_type AS 'Type' "
 			. "FROM "
 			. $a['sqlTables']['decoration'] . " d "
 			. "ORDER BY d.deco_name;"
 	); 
 };
 
-self::$ActionTable['show']['decoration']	= function (&$a) { return array(
+self::$ActionTable['show']['decoration']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+		"State" => "online",
+		"Type" => "decoration",
+	);
+	// TODO check if GROUP_CONCAT has the same syntaxe acrosse multiple DB systems (MariaDb, Postgres, DB2).
+	return array(
 		"SELECT "
-			. "deco_name AS 'Name', "
-			. "deco_state AS 'State', "
-			. "deco_type AS 'Type' "
+			. "d.deco_name AS 'Name', "
+			. "d.deco_state AS 'State', "
+			. "d.deco_type AS 'Type', "
+			. "CASE d.deco_type "
+			. "WHEN 10 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_10_menu d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "WHEN 20 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_20_caligraph d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "WHEN 30 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_30_1_div d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "WHEN 40 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_40_elegance d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "WHEN 50 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_50_exquisite d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "WHEN 60 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_60_elysion d2 WHERE d2.fk_deco_id = d.deco_id) "
+			. "END AS 'Content' "
 			. "FROM "
 			. $a['sqlTables']['decoration'] . " d "
 			. "WHERE 1=1 "

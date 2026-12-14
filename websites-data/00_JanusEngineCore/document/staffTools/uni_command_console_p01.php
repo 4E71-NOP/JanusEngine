@@ -52,39 +52,65 @@
 $bts->RequestDataObj->setRequestData(
 	'formConsole',
 	array(
-		"CLiContent" => "show users",
-		"CLiContentResult" => array(
-			"1" => array(
-				"1" => array("Name" => "redacteur_en_chef_debutant", "Login" => "redacteur_en_chef_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"2" => array("Name" => "anonymous", "Login" => "anonymous", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"3" => array("Name" => "admin_confirme", "Login" => "admin_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"4" => array("Name" => "validateur_confirme", "Login" => "validateur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"5" => array("Name" => "auteur_confirme", "Login" => "auteur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"6" => array("Name" => "correcteur_debutant", "Login" => "correcteur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"7" => array("Name" => "chef_de_rubrique_senior", "Login" => "chef_de_rubrique_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"8" => array("Name" => "Lecteur", "Login" => "Lecteur", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"9" => array("Name" => "redacteur_en_chef_confirme", "Login" => "redacteur_en_chef_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"10" => array("Name" => "admin_debutant", "Login" => "admin_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"11" => array("Name" => "auteur_senior", "Login" => "auteur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"12" => array("Name" => "correcteur_senior", "Login" => "correcteur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"13" => array("Name" => "redacteur_en_chef_senior", "Login" => "redacteur_en_chef_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"14" => array("Name" => "admin_forum_confirme", "Login" => "admin_forum_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"15" => array("Name" => "correcteur_confirme", "Login" => "correcteur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"16" => array("Name" => "chef_de_rubrique_confirme", "Login" => "chef_de_rubrique_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"17" => array("Name" => "admin_senior", "Login" => "admin_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"18" => array("Name" => "dev_confirme", "Login" => "dev_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"19" => array("Name" => "chef_de_rubrique_debutant", "Login" => "chef_de_rubrique_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"20" => array("Name" => "dev_debutant", "Login" => "dev_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"21" => array("Name" => "dbadmin", "Login" => "dbadmin", "Subscription" => "2025-03-19 12:41:14", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"22" => array("Name" => "auteur_debutant", "Login" => "auteur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"23" => array("Name" => "dev_senior", "Login" => "dev_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"24" => array("Name" => "validateur_senior", "Login" => "validateur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"25" => array("Name" => "O'Brian", "Login" => "O'Brian", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"26" => array("Name" => "admin_forum_debutant", "Login" => "admin_forum_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"27" => array("Name" => "admin_forum_senior", "Login" => "admin_forum_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"28" => array("Name" => "validateur_debutant", "Login" => "validateur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
-				"29" => array("Name" => "dieu", "Login" => "dieu", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "2025-03-19 12:48:35", "Last IP" => "192.168.1.52")
+		"CLiContent" => "show users;",
+		"CLiContentResult" => array( 
+			"show users;" => array(
+				"1" => array( 
+					"content" => array (
+						"1" => array("Name" => "redacteur_en_chef_debutant", "Login" => "redacteur_en_chef_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"2" => array("Name" => "anonymous", "Login" => "anonymous", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"3" => array("Name" => "admin_confirme", "Login" => "admin_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"4" => array("Name" => "validateur_confirme", "Login" => "validateur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"5" => array("Name" => "auteur_confirme", "Login" => "auteur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"6" => array("Name" => "correcteur_debutant", "Login" => "correcteur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"7" => array("Name" => "chef_de_rubrique_senior", "Login" => "chef_de_rubrique_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"8" => array("Name" => "Lecteur", "Login" => "Lecteur", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"9" => array("Name" => "redacteur_en_chef_confirme", "Login" => "redacteur_en_chef_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"10" => array("Name" => "admin_debutant", "Login" => "admin_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"11" => array("Name" => "auteur_senior", "Login" => "auteur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"12" => array("Name" => "correcteur_senior", "Login" => "correcteur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"13" => array("Name" => "redacteur_en_chef_senior", "Login" => "redacteur_en_chef_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"14" => array("Name" => "admin_forum_confirme", "Login" => "admin_forum_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"15" => array("Name" => "correcteur_confirme", "Login" => "correcteur_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"16" => array("Name" => "chef_de_rubrique_confirme", "Login" => "chef_de_rubrique_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"17" => array("Name" => "admin_senior", "Login" => "admin_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"18" => array("Name" => "dev_confirme", "Login" => "dev_confirme", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"19" => array("Name" => "chef_de_rubrique_debutant", "Login" => "chef_de_rubrique_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"20" => array("Name" => "dev_debutant", "Login" => "dev_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"21" => array("Name" => "dbadmin", "Login" => "dbadmin", "Subscription" => "2025-03-19 12:41:14", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"22" => array("Name" => "auteur_debutant", "Login" => "auteur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"23" => array("Name" => "dev_senior", "Login" => "dev_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"24" => array("Name" => "validateur_senior", "Login" => "validateur_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"25" => array("Name" => "O'Brian", "Login" => "O'Brian", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"26" => array("Name" => "admin_forum_debutant", "Login" => "admin_forum_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"27" => array("Name" => "admin_forum_senior", "Login" => "admin_forum_senior", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"28" => array("Name" => "validateur_debutant", "Login" => "validateur_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+						"29" => array("Name" => "dieu", "Login" => "dieu", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "2025-03-19 12:48:35", "Last IP" => "192.168.1.52")
+					),
+					"params" => array(
+						"resultType" => 'table',
+						"colDataType" => array(
+							"Subscription" => 'date',
+							"Status" => 'state',
+						)
+					),
+				)
+			),
+			"show user name redacteur_en_chef_debutant;" => array(
+				"1" => array( 
+					"content" => array (
+						"1" => array("Name" => "redacteur_en_chef_debutant", "Login" => "redacteur_en_chef_debutant", "Subscription" => "2025-03-19 12:41:23", "Status" => "1", "Last visit" => "1970-01-01 00:00:00", "Last IP" => "0.0.0.0"),
+					),
+					"params" => array(
+						"resultType" => 'record',
+						"colDataType" => array(
+							"Subscription" => 'date',
+							"Status" => 'state',
+						)
+					),
+				)
 			)
+
 		),
 	)
 );
@@ -109,45 +135,176 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 	// --------------------------------------------------------------------------------------------
 	// Formatting results (if any)
 
-	$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "**************************************************************"));
+	// $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "**************************************************************"));
 	$bts->LMObj->msgLog(array(
 		'level' => LOGLEVEL_BREAKPOINT,
-		'msg' => "CLiContentResult " .
+		'msg' => 
+			"CLiContentResult " .
 			$bts->StringFormatObj->arrayToString(
 				$bts->RequestDataObj->getRequestDataSubEntry('formConsole', 'CLiContentResult')
 			)
 			. "`"
 	));
-	$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "**************************************************************"));
+	// $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "**************************************************************"));
 
 	$resultData = $bts->RequestDataObj->getRequestDataSubEntry('formConsole', 'CLiContentResult');
 	$strResult = "Empty";
 	if (is_array($resultData)) {
 		$strResult = "";
-		foreach ($resultData as $RDCmd) {
-			$strResult .= "<table class='" . $Block . _CLASS_TABLE01_ . "' style='width:90%;'>\r";
-			$i = 1;
-			foreach ($RDCmd as $RDPayload) {
-				if ($i == 1) {
-					$tmpCol = $RDPayload;
-					$strResult .= "<tr>\r";
-					foreach ($tmpCol as $A => $B) {
-						$strResult .= "<td>" . $A . "</td>\r";
-					}
-					$strResult .= "</tr>\r";
-					unset($A, $B);
-					$i++;
+
+		$tabOnline = array(
+			0 => $bts->I18nTransObj->getI18nTransEntry('offline'), 
+			1 => $bts->I18nTransObj->getI18nTransEntry('online'), 
+			);
+		$tabYesNo = array(
+			0 => $bts->I18nTransObj->getI18nTransEntry('no'), 
+			1 => $bts->I18nTransObj->getI18nTransEntry('yes'), 
+			);
+		$tabState = array(
+			0 => $bts->I18nTransObj->getI18nTransEntry('disabled'), 
+			1 => $bts->I18nTransObj->getI18nTransEntry('enabled'), 
+			2 => $bts->I18nTransObj->getI18nTransEntry('deleted'), 
+			);
+		$tabDays = array(
+			1 => $bts->I18nTransObj->getI18nTransEntry('monday'), 
+			2 => $bts->I18nTransObj->getI18nTransEntry('tuesday'), 
+			3 => $bts->I18nTransObj->getI18nTransEntry('wednesday'), 
+			4 => $bts->I18nTransObj->getI18nTransEntry('thirsday'), 
+			5 => $bts->I18nTransObj->getI18nTransEntry('friday'), 
+			6 => $bts->I18nTransObj->getI18nTransEntry('saturday'), 
+			7 => $bts->I18nTransObj->getI18nTransEntry('sunday'), 
+			);
+		$tabMonths = array(
+			1  => $bts->I18nTransObj->getI18nTransEntry('january'), 
+			2  => $bts->I18nTransObj->getI18nTransEntry('february'), 
+			3  => $bts->I18nTransObj->getI18nTransEntry('march'), 
+			4  => $bts->I18nTransObj->getI18nTransEntry('april'), 
+			5  => $bts->I18nTransObj->getI18nTransEntry('may'), 
+			6  => $bts->I18nTransObj->getI18nTransEntry('june'), 
+			7  => $bts->I18nTransObj->getI18nTransEntry('july'), 
+			8  => $bts->I18nTransObj->getI18nTransEntry('august'), 
+			9  => $bts->I18nTransObj->getI18nTransEntry('september'), 
+			10 => $bts->I18nTransObj->getI18nTransEntry('october'), 
+			11 => $bts->I18nTransObj->getI18nTransEntry('november'), 
+			12 => $bts->I18nTransObj->getI18nTransEntry('december'), 
+		);
+		$tabDecoration = array(
+			10  => "Menu", 
+			20  => "Caligraph", 
+			30  => "Div", 
+			40  => "Elegance", 
+			50  => "Equisite", 
+			60  => "Elysion", 
+		);
+		$tabDocType = array(
+			0 => "HTML",
+			1 => "PHP (exec)",
+			2 => "MIXED (PHP/HTML)",
+		);
+		$tabGroupTag = array(
+			0 => "Anonymous",
+			1 => "Reader",
+			2 => "Staff",
+			3 => "Senior staff",
+		);
+		$tabKeywordType = array(
+			0 => "??",
+			1 => "To menu",
+			2 => "To URL",
+			3 => "Tooltip",
+		);
+		$tabModuleType = array(
+			1 => "Standart",
+			2 => "Admin",
+			99 => "Install",
+		);
+		$tabUserRole = array(
+			1 => "Public",
+			2 => "Private",
+		);
+
+		foreach ($resultData as $keyCmd => $RDCmd) {
+			$resNbr = 1;
+			$strResult .= "<h4>" .$keyCmd . "</h4><br>\r";
+			$classTableN = _CLASS_TABLE_N . "02"; // +1 because table01 css is already taken by RenderTables
+			foreach ($RDCmd as $queryData) {
+				$colDataType = $queryData['params']['colDataType'];
+
+				switch ($queryData['params']['resultType']) {
+					case "record":
+						$strResult .= "<table class='" . $Block . $classTableN . " " . $Block . $classTableN . _CLASS_TBL_LGND_LEFT_ . "' style='width:90%;'>\r";
+						foreach ($queryData['content'] as $resultLines) {
+							foreach ($resultLines as $A => $B) {
+								switch ($colDataType[$A]){
+									case "timestamp":		$B = $bts->TimeObj->timestampToDate($B);		break;
+									case "yesNo":			$B = $tabYesNo[$B];								break;
+									case "online":			$B = $tabOnline[$B];							break;
+									case "state":			$B = $tabState[$B];								break;
+									case "decoration":		$B = $tabDecoration[$B];						break;
+									case "docType":			$B = $tabDocType[$B];							break;
+									case "groupTag":		$B = $tabGroupTag[$B];							break;
+									case "keywordType":		$B = $tabKeywordType[$B];						break;
+									case "moduleType":		$B = $tabModuleType[$B];						break;
+									case "userRole":		$B = $tabUserRole[$B];							break;
+									case "days":			$B = $tabDays[$B];								break;
+									case "months":			$B = $tabMonths[$B];							break;
+									default:	
+									case "text":															break;
+								}
+								$strResult .= "<tr>\r"
+									. "<td>" . $A . "</td>\r"
+									. "<td>" . $B . "</td>\r"
+									. "</tr>\r"
+									;
+							}
+						}
+						$strResult .= "</table>\r<br>\r<hr>\r<br>\r";
+						break;
+	
+					default:
+					$strResult .= "Default!!!<br>\r";
+					case "table":
+						$strResult .= "<table class='" . $Block . $classTableN . " " . $Block . $classTableN . _CLASS_TBL_LGND_TOP_ . "' style='width:90%;'>\r";
+						$i = 1;
+						foreach ($queryData['content'] as $resultLines) {
+							$strResult .= "<tr>\r";
+							if ($i == 1) {
+								$tmpRl = $resultLines;
+								foreach ($tmpRl as $A => $B) {
+									$strResult .= "<td>" . $A . "</td>\r";
+								}
+								$strResult .= "</tr>\r";
+								$i++;
+							} 
+							foreach ($resultLines as $A => $B) {
+								switch ($colDataType[$A]){
+									case "timestamp":		$B = $bts->TimeObj->timestampToDate($B);		break;
+									case "yesNo":			$B = $tabYesNo[$B];								break;
+									case "online":			$B = $tabOnline[$B];							break;
+									case "state":			$B = $tabState[$B];								break;
+									case "decoration":		$B = $tabDecoration[$B];						break;
+									case "docType":			$B = $tabDocType[$B];							break;
+									case "groupTag":		$B = $tabGroupTag[$B];							break;
+									case "keywordType":		$B = $tabKeywordType[$B];						break;
+									case "moduleType":		$B = $tabModuleType[$B];						break;
+									case "userRole":		$B = $tabUserRole[$B];							break;
+									case "days":			$B = $tabDays[$B];								break;
+									case "months":			$B = $tabMonths[$B];							break;
+									default:	
+									case "text":															break;
+								}
+								$strResult .= "<td>" . $B . "</td>\r";
+							}
+							$strResult .= "</tr>\r";
+							unset($A, $B);
+						}
+						$strResult .= "</table>\r<br>\r<hr>\r<br>\r";
+						break;
 				}
-				$strResult .= "<tr>\r";
-				foreach ($RDPayload as $A => $B) {
-					$strResult .= "<td>" . $B . "</td>\r";
-				}
-				$strResult .= "</tr>\r";
+				$resNbr++;
 			}
-			$strResult .= "</table>\r<br>\r<hr>\r<br>\r";
 		}
-	}
-	else {
+	} else {
 			$bts->LMObj->msgLog(array(
 				'level' => LOGLEVEL_BREAKPOINT, 
 				'msg' => "It seems resultData is empty."
@@ -195,7 +352,7 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 	$T['Content'][$Tab][$l]['1']['cont'] = "<table class='" . $baretable . "' style='width:100%' style='margin-left:auto; margin-right:auto;'>"
 		. "<tr class='" . $baretable . "'>"
 		. "<td class='" . $baretable . "' style='width:70%'>" . $bts->I18nTransObj->getI18nTransEntry('cmd_CmdToExec') . "<br>\r"
-		. "<textarea name='formConsole[CLiContent]' style='width:100%; height:100%;' rows='3'></textarea>" . "</td>"
+		. "<textarea name='formConsole[CLiContent]' style='width:100%; height:100%;' rows='3'>" . $bts->RequestDataObj->getRequestDataSubEntry('formConsole', 'CLiContent') . "</textarea>" . "</td>"
 		. "<td class='" . $baretable . "'>" . $bts->InteractiveElementsObj->renderSubmitButton($SB) . "</td>"
 		. "</tr>"
 		. "</table>";

@@ -92,7 +92,15 @@ self::$ActionTable['insert']['content']		= function (&$a, &$sddmObj) {
 };
 
 
-self::$ActionTable['show']['documents']	= function (&$a) { return array(
+self::$ActionTable['show']['documents']	= function (&$a) { 
+	$a['resultType'] = "table";
+	$a['colDataType'] = array(
+			"Type" => "docType",
+			"Modifiable" => "yesNo",
+			"Creation" => "timestamp",
+			"Validation" => "timestamp",
+	);
+	return array(
 		"SELECT "
 			. "doc.docu_name AS 'Name', "
 			. "doc.docu_type AS 'Type', "
@@ -112,15 +120,24 @@ self::$ActionTable['show']['documents']	= function (&$a) { return array(
 	); 
 };
 
-
-self::$ActionTable['show']['document']	= function (&$a) { return array(
+self::$ActionTable['show']['document']	= function (&$a) { 
+	$a['resultType'] = "record";
+	$a['colDataType'] = array(
+			"Type" => "docType",
+			"Modifiable" => "yesNo",
+			"Creation" => "timestamp",
+			"Validation" => "timestamp",
+	);
+	return array(
 		"SELECT "
 			. "doc.docu_name AS 'Name', "
 			. "doc.docu_type AS 'Type', "
 			. "ws.ws_name AS 'Origin', "
 			. "shr.share_modification 'Modifiable', "
 			. "(SELECT u1.user_name FROM " . $a['sqlTables']['user'] . " u1 WHERE u1.user_id = doc.docu_creator) AS 'Creator', "
-			. "(SELECT u2.user_name FROM " . $a['sqlTables']['user'] . " u2 WHERE u2.user_id = doc.docu_validator) AS 'Validator' "
+			. "(SELECT u2.user_name FROM " . $a['sqlTables']['user'] . " u2 WHERE u2.user_id = doc.docu_validator) AS 'Validator', "
+			. "doc.docu_creation_date as 'Creation',"
+			. "doc.docu_validation_date as 'Validation' "
 			. "FROM "
 			. $a['sqlTables']['document'] . " doc, "
 			. $a['sqlTables']['document_share'] . " shr, "
@@ -133,7 +150,6 @@ self::$ActionTable['show']['document']	= function (&$a) { return array(
 			. "ORDER BY doc.docu_name"
 	); 
 };
-
 
 self::$ActionTable['share']['document']		= function (&$a) { return array("INSERT INTO " . $a['sqlTables']['document_share'] . " (" . $a['columns'] . ") VALUES (" . $a['values'] . ");"); };
 

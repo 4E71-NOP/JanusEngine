@@ -474,7 +474,11 @@ class CommandConsole
 
 		if (is_array($CCL['sql'])) {
 			$showFound = false;
-			$j = 1;
+			$queryNbr = 1;
+			$tabAccumultor = $bts->RequestDataObj->getRequestDataSubEntry('formConsole', "CLiContentResult");
+			if ( empty($tabAccumultor)) { $tabAccumultor = array(); }
+			
+			$cmdIdx = $CCL['CommandString'];
 			foreach ($CCL['sql'] as $Q) {
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Query `" . $Q . "`"));
 
@@ -491,30 +495,30 @@ class CommandConsole
 						$bts->LMObj->setVectorSqlLog(false);
 
 						$showFound = true;
+
 						$dbquery = $bts->SDDMObj->query($Q);
 						if ($bts->SDDMObj->getErrno() == 0) {
 							if ($bts->SDDMObj->num_row_sql($dbquery) > 0) {
 								$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Loading data on show command."));
-								$tabTmp = array();
-								$i = 1;
+								$resultLine = 1;
 								while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
+									$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Loading line N° " . $resultLine));
 									foreach ($dbp as $A => $B) {
-										$tabTmp[$j][$i][$A] = $B;
-									}
-									$i++;
+										$tabAccumultor[$cmdIdx][$queryNbr]['content'][$resultLine][$A] = $B;
+										}
+									$resultLine++;
 								}
-								$j++;
+								// The show command has different result types so it must display something adapted to it.
+								$tabAccumultor[$cmdIdx][$queryNbr]['params']['resultType'] = $CCL['resultType'];
+								$tabAccumultor[$cmdIdx][$queryNbr]['params']['colDataType'] = $CCL['colDataType'];
 							}
 						} else {
-							$bts->RequestDataObj->setRequestDataSubEntry(
-								'formConsole',
-								"CLiContentResult",
-								array(
-									array(
-										"ErrNo" => $bts->SDDMObj->getErrno(),
-										"ErrMsg" => $bts->SDDMObj->getError(),
-									)
-								)
+							$tabAccumultor[$cmdIdx][$queryNbr]['content'] = null;
+							$tabAccumultor[$cmdIdx][$queryNbr]['params'] = null;
+							$tabAccumultor[$cmdIdx][$queryNbr]['error'] = array(
+								"error" => true,
+								"ErrNo" => $bts->SDDMObj->getErrno(),
+								"ErrMsg" => $bts->SDDMObj->getError(),
 							);
 						}
 						break;
@@ -527,10 +531,11 @@ class CommandConsole
 
 						break;
 				}
+				$queryNbr++;
 				self::$report['executionPerformed']++;
 			}
 			if ($showFound) {
-				$bts->RequestDataObj->setRequestDataSubEntry('formConsole', "CLiContentResult", $tabTmp);
+				$bts->RequestDataObj->setRequestDataSubEntry('formConsole', 'CLiContentResult', $tabAccumultor);
 			}
 		}
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : End"));
