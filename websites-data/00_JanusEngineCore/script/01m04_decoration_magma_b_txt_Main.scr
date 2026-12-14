@@ -89,7 +89,7 @@ icon_directory	'magma_B01_icon_directory.png'	icon_erase	'magma_B01_icon_erase.p
 icon_ok	'magma_B01_icon_ok.png'	icon_nok	'magma_B01_icon_ko.png'				
 icon_left	'magma_B01_icon_left.png'	icon_right	'magma_B01_icon_right.png'	icon_top	'magma_B01_icon_up.png'	icon_bottom	'magma_B01_icon_down.png'
 icon_question	'magma_B01_icon_question.png'	icon_notification	'magma_B01_icon_notification.png'				
-transparent_8x8	'empty.gif'						
+transparent_8x8	'empty.png'						
 icon_width	'32'						
 icon_height	'32'						
 ;							

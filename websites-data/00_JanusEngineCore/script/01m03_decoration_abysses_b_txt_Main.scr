@@ -89,7 +89,7 @@ icon_directory	'abysses_B01_icon_directory.png'	icon_erase	'abysses_B01_icon_era
 icon_ok	'abysses_B01_icon_ok.png'	icon_nok	'abysses_B01_icon_ko.png'				
 icon_left	'abysses_B01_icon_left.png'	icon_right	'abysses_B01_icon_right.png'	icon_top	'abysses_B01_icon_up.png'	icon_bottom	'abysses_B01_icon_down.png'
 icon_question	'abysses_B01_icon_question.png'	icon_notification	'abysses_B01_icon_notification.png'				
-transparent_8x8	'empty.gif'						
+transparent_8x8	'empty.png'						
 icon_width	'32'						
 icon_height	'32'						
 ;							

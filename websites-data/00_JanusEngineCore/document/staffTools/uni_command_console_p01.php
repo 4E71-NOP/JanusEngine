@@ -428,7 +428,7 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 	SELECT *
 	FROM " . $SqlTableListObj->getSQLTableName('log') . "
 	WHERE fk_ws_id = '" . $WebSiteObj->getWebSiteEntry('ws_id') . "'
-	ORDER BY log_id DESC
+	ORDER BY log_date DESC
 	LIMIT 10
 	;");
 
