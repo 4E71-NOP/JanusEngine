@@ -202,10 +202,10 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 			2 => "MIXED (PHP/HTML)",
 		);
 		$tabGroupTag = array(
-			0 => "Anonymous",
-			1 => "Reader",
-			2 => "Staff",
-			3 => "Senior staff",
+			0 => $bts->I18nTransObj->getI18nTransEntry('anonymous'),
+			1 => $bts->I18nTransObj->getI18nTransEntry('reader'),
+			2 => $bts->I18nTransObj->getI18nTransEntry('staff'),
+			3 => $bts->I18nTransObj->getI18nTransEntry('seniorStaff'),
 		);
 		$tabKeywordType = array(
 			0 => "??",
@@ -214,13 +214,13 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 			3 => "Tooltip",
 		);
 		$tabModuleType = array(
-			1 => "Standart",
-			2 => "Admin",
-			99 => "Install",
+			1  => $bts->I18nTransObj->getI18nTransEntry('standart'),
+			2  => $bts->I18nTransObj->getI18nTransEntry('admin'),
+			99 => $bts->I18nTransObj->getI18nTransEntry('install'),
 		);
 		$tabUserRole = array(
-			1 => "Public",
-			2 => "Private",
+			1 => $bts->I18nTransObj->getI18nTransEntry('public'),
+			2 => $bts->I18nTransObj->getI18nTransEntry('private'),
 		);
 
 		foreach ($resultData as $keyCmd => $RDCmd) {

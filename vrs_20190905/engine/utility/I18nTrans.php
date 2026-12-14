@@ -142,9 +142,24 @@ class I18nTrans
 	{
 		return $this->I18nTrans;
 	}
-	public function getI18nTransEntry($entry)
+	/**
+	 * 
+	 * Returns the selected expression from the language array loaded from the i18n table.<br>
+	 * Accepts a directive for changing case or initial case.
+	 * 
+	 * @param mixed $entry
+	 * @param mixed $modif
+	 * @return string
+	 */
+	public function getI18nTransEntry($entry, $modif = '')
 	{
-		return $this->I18nTrans[$entry];
+		$str = $this->I18nTrans[$entry];
+		switch ($modif) {
+			case "Initial":	$str = strtoupper(substr($str, 0, 1)) . substr($str, 1, strlen($str) - 1);			break;
+			case "lower":	$str = strtolower($str);															break;
+			case "upper":	$str = strtoupper($str);															break;
+		}
+		return $str;
 	}
 	public function setI18nTrans($I18nTrans)
 	{

@@ -91,3 +91,15 @@ add translation	lang	"eng"		package	"initial"		name	"discord"		text	"Discord";
 add translation	lang	"eng"		package	"initial"		name	"slack"			text	"Slack";
 add translation	lang	"eng"		package	"initial"		name	"tumblr"		text	"Tumblr";
 add translation	lang	"eng"		package	"initial"		name	"pinterest"		text	"Pinterest";
+
+add translation	lang	"eng"		package	"initial"		name	"anonymous"		text	"Anonymous";
+add translation	lang	"eng"		package	"initial"		name	"reader"		text	"Reader";
+add translation	lang	"eng"		package	"initial"		name	"staff"			text	"Staff";
+add translation	lang	"eng"		package	"initial"		name	"seniorStaff"	text	"Senior staff";
+
+add translation	lang	"eng"		package	"initial"		name	"standart"		text	"Standart";
+add translation	lang	"eng"		package	"initial"		name	"admin"			text	"Admin";
+add translation	lang	"eng"		package	"initial"		name	"install"		text	"Install";
+
+add translation	lang	"eng"		package	"initial"		name	"public"		text	"Public";
+add translation	lang	"eng"		package	"initial"		name	"private"		text	"Private";
