@@ -65,6 +65,7 @@ class ModuleSelectLanguage
 				";
 
 				if ($bts->SDDMObj->num_row_sql($dbquery) > 1) {
+
 					while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
 						$pv['offset'] = $dbp['lang_id'];
 						$language_website_support[$pv['offset']] = $pv['offset'];
@@ -74,11 +75,29 @@ class ModuleSelectLanguage
 							$pv['1'] = $CurrentSetObj->WebSiteObj->getWebSiteEntry('fk_lang_id');
 							$pv['1'] = $language_website_[$pv['offset']][$pv['1']];
 							$baseUrl = $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl');
-							if (!file_exists("media/theme/" . $CurrentSetObj->ThemeDataObj->getDefinitionValue('directory') . "/" . $language_website_[$A]['lang_image'])) {
-								$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'];
-							} else {
-								$pv['img_src'] = $baseUrl . "media/theme/" . $CurrentSetObj->ThemeDataObj->getDefinitionValue('directory') . "/" . $language_website_[$A]['lang_image'];
+
+							$listFileType = $bts->CMObj->getConfigurationSubEntry($infos['module_name'], 'fileTypeOrder');
+							$basePath = "media/theme/" . $CurrentSetObj->ThemeDataObj->getDefinitionValue('directory') . "/";
+							$fileFound = false;
+							foreach ($listFileType as $ext) {
+								$fileSearch = $basePath . $language_website_[$A]['lang_image'] . "." . $ext;
+								$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Looking for lang='" . $fileSearch));
+								if (file_exists($fileSearch)) {
+									$pv['img_src'] = $baseUrl . $fileSearch;
+									$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " File found for lang='" . $language_website_[$A]['lang_639_3'] . "' : " . $pv['img_src']));
+									$fileFound = true;
+									break;
+								}
 							}
+							if ($fileFound == false) {
+								$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Nothing found for lang='" . $language_website_[$A]['lang_639_3'] . "'. Reverting to universal directory."));
+								$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'] . "." . $ext;
+							}
+
+							// if (!file_exists("media/theme/" . $CurrentSetObj->ThemeDataObj->getDefinitionValue('directory') . "/" . $language_website_[$A]['lang_image'])) {
+							// 	$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'];
+							// } else {
+							// }
 
 							$Content .= "
 							<td>\r"
