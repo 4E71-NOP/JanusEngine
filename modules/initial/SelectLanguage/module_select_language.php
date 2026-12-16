@@ -94,11 +94,6 @@ class ModuleSelectLanguage
 								$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'] . "." . $ext;
 							}
 
-							// if (!file_exists("media/theme/" . $CurrentSetObj->ThemeDataObj->getDefinitionValue('directory') . "/" . $language_website_[$A]['lang_image'])) {
-							// 	$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'];
-							// } else {
-							// }
-
 							$Content .= "
 							<td>\r"
 								. $bts->RenderFormObj->renderformHeader("FormSelect_" . $language_website_[$A]['lang_639_3'])

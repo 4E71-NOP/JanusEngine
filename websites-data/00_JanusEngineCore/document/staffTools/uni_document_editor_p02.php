@@ -124,7 +124,7 @@ switch ($bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode'))
 
 // --------------------------------------------------------------------------------------------
 $Content .= 
-$bts->RenderFormObj->renderformHeader('documentForm')
+ $bts->RenderFormObj->renderformHeader('documentForm')
 .$bts->RenderFormObj->renderHiddenInput(	"formSubmitted"	,				"1")
 .$bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"	,	"AdminDashboard")
 .$bts->RenderFormObj->renderHiddenInput(	"formGenericData[section]"	,	"AdminDocumentEditorP02" )
@@ -177,7 +177,7 @@ $T['Content']['2']['2']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t2
 $T['Content']['2']['1']['2']['cont'] = "<span class='".$Block."_warning'>". $bts->I18nTransObj->getI18nTransEntry('t2l1c2') . "</span>";
 
 $Content .= 
- $bts->RenderFormObj->renderHiddenInput(	"formCommand2"				,	"INSERT" )
+ $bts->RenderFormObj->renderHiddenInput(	"formCommand2"				,	"UPDATE" )
 .$bts->RenderFormObj->renderHiddenInput(	"formEntity2"				,	"CONTENT" )
 .$bts->RenderFormObj->renderHiddenInput(	"formTarget2[name]"			, 	$currentDocumentObj->getDocumentEntry('docu_name') )
 ;

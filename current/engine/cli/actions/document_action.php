@@ -46,46 +46,64 @@ self::$ActionTable['insert']['content']		= function (&$a, &$sddmObj) {
 	$bts = BaseToolSet::getInstance();
 	// $bts->LMObj->setVectorSystemLogLevel(LOGLEVEL_STATEMENT);
 	// 	$CMObj = ConfigurationManagement::getInstance();
-	switch ($bts->CMObj->getConfigurationEntry("execution_context")) {
-		case "render":
-			break;
-		case "installation":
-			$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
-			break;
+	// switch ($bts->CMObj->getConfigurationEntry("execution_context")) {
+	// 	case "render":
+	// 		break;
+	// 	case "installation":
+	// 		// Installation always use file. No direct content is allowed
+	// 		$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
+	// 		break;
 		// case "extension_installation":
 		// 	$a['params']['file'] = "extensions/" . $a['Context']['ws_directory'] . "/_installation/document/" . $a['params']['file'];
 		// 	break;
-	}
+	// }
 
-	if (file_exists($a['params']['file'])) {
-		$fileContent = file($a['params']['file']);
-		$content = "";
-		foreach ($fileContent as $line) {
-			$content .= $line;
+	// A filename has been provided. it's the priority.
+	if ( strlen($a['params']['file'] ?? '') > 0 ) {
+		if ($bts->CMObj->getConfigurationEntry("execution_context") == "installation") {
+			// Installation always use file but the filename must be modified
+				$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
 		}
 
-		$startPtr = stripos($content, DOCUMENT_TAG_BEGIN, 0) + DOCUMENT_TAG_BEGIN_OFFSET;
-		$endPtr = stripos($content, DOCUMENT_TAG_END, 0);
-		if ($startPtr > $endPtr) {
-			$a['errFlag'] = 1;
-			$a['errMsg'][] = "End tag found before StartTag";
-		}
+		if (file_exists($a['params']['file'])) {
+			$fileContent = file($a['params']['file']);
+			$content = "";
+			foreach ($fileContent as $line) {
+				$content .= $line;
+			}
 
-		$startTagCount = substr_count($content, DOCUMENT_TAG_BEGIN);
-		$endTagCount = substr_count($content, DOCUMENT_TAG_END);
-		if ($startTagCount != 1 || $endTagCount != 1) {
-			$a['errFlag'] = 1;
-			$a['errMsg'][] = "Incorrect tag count in file '" . $a['fichier_cible'] . "' ( D: " . $startTagCount . " ; F: " . $startTagCount . " ).";
-		}
+			$startPtr = stripos($content, DOCUMENT_TAG_BEGIN, 0) + DOCUMENT_TAG_BEGIN_OFFSET;
+			$endPtr = stripos($content, DOCUMENT_TAG_END, 0);
+			if ($startPtr > $endPtr) {
+				$a['errFlag'] = 1;
+				$a['errMsg'][] = "End tag found before StartTag";
+			}
 
-		if (strlen($content ?? '') > 65536) {
-			$sizeDocument = (strlen($content ?? '') / 1024);
-			$a['errFlag'] = 1;
-			$a['errMsg'][] = "The content is larger than 64Kb (" . $sizeDocument . " Kb). Some Databases are limited to 64Kb by default on BLOB.";
-		}
-		$content = substr($content, $startPtr, ($endPtr - $startPtr));
+			$startTagCount = substr_count($content, DOCUMENT_TAG_BEGIN);
+			$endTagCount = substr_count($content, DOCUMENT_TAG_END);
+			if ($startTagCount != 1 || $endTagCount != 1) {
+				$a['errFlag'] = 1;
+				$a['errMsg'][] = "Incorrect tag count in file '" . $a['fichier_cible'] . "' ( D: " . $startTagCount . " ; F: " . $startTagCount . " ).";
+			}
 
-		$content = $bts->SDDMObj->escapeString($content);
+			if (strlen($content ?? '') > 65536) {
+				$sizeDocument = (strlen($content ?? '') / 1024);
+				$a['errFlag'] = 1;
+				$a['errMsg'][] = "The content is larger than 64Kb (" . $sizeDocument . " Kb). Some Databases are limited to 64Kb by default on BLOB.";
+			}
+			$content = substr($content, $startPtr, ($endPtr - $startPtr));
+
+			$content = $bts->SDDMObj->escapeString($content);
+		}
+	} else {
+		if (strlen($a['params']['content']  ?? '') > 0 ) {
+			// we are no longer in file mode
+			$content = $a['params']['content'];
+		} else {
+				$a['errFlag'] = 1;
+				$a['errMsg'][] = "The content is empty. Something went wrong";
+
+		}
 	}
 
 	return array("UPDATE " . $a['sqlTables']['document'] . " SET docu_validation = '1', docu_validator = '" . $a['params']['validator_id'] . "', docu_cont = '" . $content . "' WHERE docu_id = '" . $a['params']['docu_id'] . "';"); 
