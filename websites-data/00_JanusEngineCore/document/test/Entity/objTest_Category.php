@@ -83,7 +83,6 @@ $Content .= $bts->StringFormatObj->print_r_html($obj->getCategory());
 
 $Content .= "<br>\r<br>\r<br>\r";
 
-
 /*JanusEngine-Content-End*/
 
 ?>/
