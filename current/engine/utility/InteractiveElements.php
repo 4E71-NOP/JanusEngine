@@ -149,7 +149,9 @@ class InteractiveElements {
 	 * @param string $formName
 	 * @param string $targetId
 	 * @param number $inputSize
-	 * @param string $inputVal
+	 * @param Integer $inputVal
+	 * @param string $path
+	 * @param string $restrictTo
 	 * @param string $buttonId
 	 * @return array
 	 */

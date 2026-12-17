@@ -309,12 +309,14 @@ class FileSelectorRender
 
 				foreach ($fileList['1'] as $A) {
 					$target = (strlen($strRemove) > 0) ? $strAdd . preg_replace($strRemove, '', $A['target']) : $strAdd . $A['target'];
+					$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " RegEx : '" . $strRemove . "' transformed expression '" . $A['target'] . "'to : '" . $target . "'."));
+					
 					switch ($scoreMode) {
 						case 0:
 							$Content .= "<tr><td style='font-weight:bold;'onClick=\"fs.getDirectoryContent ( tableFileSelector[" . $TfsIdx . "], '" . $A['target'] . "', 1)\">[" . $A['name'] . "]</td><td>&nbsp;</td><td>&nbsp;</td></tr>\r";
 							break;
 						case 4:
-							$Content .= "<tr><td width='65%' onClick=\"elm.SetFormInputValue ( '" . $formName . "' , '" . $formTargetId . "', '" . $target . "' ); elm.SwitchDisplay('FileSelectorDarkFade'); elm.SwitchDisplay('FileSelectorFrame');\">[" . $A['name'] . "]</td><td width='10%'>" . $A['size'] . "</td><td>" . $A['time'] . "</td></tr>\r";
+							$Content .= "<tr><td width='65%' onClick=\"l.Log[1]('Target=" .$target . "'); elm.SetFormInputValue ( '" . $formName . "' , '" . $formTargetId . "', '" . $target . "' ); elm.SwitchDisplay('FileSelectorDarkFade'); elm.SwitchDisplay('FileSelectorFrame');\">[" . $A['name'] . "]</td><td width='10%'>" . $A['size'] . "</td><td>" . $A['time'] . "</td></tr>\r";
 							break;
 					}
 					$i ^= 1;
@@ -326,7 +328,7 @@ class FileSelectorRender
 					switch ($score) {
 							// File section
 						case 0:
-							$Content .= "<tr><td width='65%' onClick=\"elm.SetFormInputValue ( '" . $formName . "' , '" . $formTargetId . "', '" . $target . "' ); elm.SwitchDisplay('FileSelectorDarkFade'); elm.SwitchDisplay('FileSelectorFrame');\">" . $A['name'] . "</td><td width='10%'>" . $A['size'] . "</td><td>" . $A['time'] . "</td></tr>\r";
+							$Content .= "<tr><td width='65%' onClick=\"l.Log[1]('Target=" .$target . "'); elm.SetFormInputValue ( '" . $formName . "' , '" . $formTargetId . "', '" . $target . "' ); elm.SwitchDisplay('FileSelectorDarkFade'); elm.SwitchDisplay('FileSelectorFrame');\">" . $A['name'] . "</td><td width='10%'>" . $A['size'] . "</td><td>" . $A['time'] . "</td></tr>\r";
 							break;
 						case 1:
 							$Content .= "<tr><td class='" . $Block . _CLASS_TXT_OK_ . "' width='65%'>" . $A['name'] . " -> (<i>" . $A['target'] . "</i>)</td><td width='10%'>" . $A['size'] . "</td><td width='25%'>" . $A['time'] . "</td></tr>\r";

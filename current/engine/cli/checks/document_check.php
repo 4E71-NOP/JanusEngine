@@ -148,21 +148,21 @@ self::$CheckTable['insert']['content']['3']['f'] 	= function ($a) {
 		case "installation":
 			$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
 			break;
-		// case "extension_installation":
-		// 	$a['params']['file'] = "extensions/" . $a['Context']['ws_directory'] . "/_installation/document/" . $a['params']['file'];
-		// 	break;
 	}
-	// $bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Processing file : '" . $a['params']['file'] . "'."));
-	$ret = 0;
-	if (file_exists($a['params']['file'])) {
-		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " file : '" . $a['params']['file'] . "' exists."));
-		$ret = 1;		// Signal is the minimum required.
-	} else {
-		$bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " ***ERROR*** file : '" . $a['params']['file'] . "' not found."));
-	}
-	// $bts->LMObj->restoreVectorSystemLogLevel();
 
-	return $ret;};
+	$ret = 0;
+	if (strlen($a['params']['file'] ?? '') > 0 ) {
+    	if (file_exists($a['params']['file'])) {
+//     		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " File : '" . $a['params']['file'] . "' has been found."));
+    		$ret = 1;
+    	} 
+//     	else {
+//     	    $bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " File : '" . $a['params']['file'] . "' not found. With pwd=" . getcwd()));
+//     	}
+	}
+
+	return $ret;
+};
 self::$CheckTable['insert']['content']['2']['m']	= "CLI_InsertContent_I004";
 self::$CheckTable['insert']['content']['3']['p']	= "file";
 self::$CheckTable['insert']['content']['3']['s']	= "file";

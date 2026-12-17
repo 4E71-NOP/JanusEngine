@@ -20,38 +20,42 @@
 // @JanusEngine:IDE-begin
 // Some definitions in order to ease the IDE work and to provide details about what is available.
 //
-// @var $bts BaseToolSet
-// @var $CurrentSetObj CurrentSet
-// @var $ClassLoaderObj ClassLoader
-//
-// @var $RequestDataObj RequestData
-// @var $SDDMObj DalFacade
-// @var $SqlTableListObj SqlTableList
-//
-// @var $StringFormatObj StringFormat
-// @var $MapperObj Mapper
-// @var $DocumentDataObj DocumentData
-// @var $ThemeDataObj ThemeData
-// @var $UserObj User
-// @var $WebSiteObj WebSite
-//
-// @var $CMObj ConfigurationManagement
-// @var $LMObj LogManagement
-//
-// @var $InteractiveElementsObj InteractiveElements
-// @var $RenderTablesObj RenderTables
-//
-// @var $Content String
-// @var $Block String
-// @var $infos array
-// @var $l String
-//
+/**
+@var $bts BaseToolSet
+@var $CurrentSetObj CurrentSet
+@var $ClassLoaderObj ClassLoader
+
+@var $RequestDataObj RequestData
+@var $SDDMObj DalFacade
+@var $SqlTableListObj SqlTableList
+
+@var $StringFormatObj StringFormat
+@var $MapperObj Mapper
+@var $DocumentDataObj DocumentData
+@var $ThemeDataObj ThemeData
+@var $UserObj User
+@var $WebSiteObj WebSite
+
+@var $CMObj ConfigurationManagement
+@var $LMObj LogManagement
+
+@var $InteractiveElementsObj InteractiveElements
+@var $RenderTablesObj RenderTables
+
+@var $Content String
+@var $Block String
+@var $infos array
+@var $l String
+
+@var $processStep String
+@var $tabUser array 
+*/
 // @JanusEngine:IDE-end
 
 
 $bts->RequestDataObj->setRequestData('documentForm',
 		array(
-				'selectionId'	=> 1022502405601556960,
+		    'selectionId'	=> 2330023046979819398,
 		)
 );
 $bts->RequestDataObj->setRequestData('formGenericData',
@@ -91,9 +95,10 @@ $ClassLoaderObj->provisionClass('Document');
 $ClassLoaderObj->provisionClass('DocumentShare');
 $currentDocumentObj = new Document();
 $currentDocumentShareObj = new DocumentShare;
+// The mode selector logic is kept in case of future change
 switch ($bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode')) {
 	case "edit":
-		$commandType = "update";
+		$commandType = "insert";
 		$currentDocumentObj->getDataFromDB($bts->RequestDataObj->getRequestDataSubEntry('documentForm', 'selectionId'));
 		$currentDocumentShareObj->getDataFromDBUsingDocuId( $currentDocumentObj->getDocumentEntry('docu_id') );
 		$Content .= "<p>".$bts->I18nTransObj->getI18nTransEntry('invite1')."</p>\r";
@@ -101,105 +106,92 @@ switch ($bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode'))
 		$processTarget = "edit";
 		break;
 	case "create":
-		// $commandType = "add";
-		// $currentDocumentObj->setDocument(
-		// 		array (
-		// 			"docu_id"				=>	"",
-		// 			"docu_name"				=>	"NewDocument",
-		// 			"docu_type"				=>	0,
-		// 			"docu_origin"			=>	$WebSiteObj->getWebSiteEntry('ws_id'),
-		// 			"docu_creator"			=>	$CurrentSetObj->UserObj->getUserEntry('user_id'),
-		// 			"docu_creation_date"	=>	time(),
-		// 			"docu_validation"		=>	0,
-		// 			"docu_validator"		=>	"",
-		// 			"docu_validation_date"	=>	0,
-		// 			"docu_cont"				=>	"",
-		// 		)
-		// );
-		// $Content .= "<p>".$bts->I18nTransObj->getI18nTransEntry('invite2')."</p>\r";
-		// $processStep = "Create";
-		// $processTarget = "edit";
 		break;
 }
 
 // --------------------------------------------------------------------------------------------
+$tab = 1;
+$l = 1;
 $Content .= 
  $bts->RenderFormObj->renderformHeader('documentForm')
 .$bts->RenderFormObj->renderHiddenInput(	"formSubmitted"	,				"1")
 .$bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"	,	"AdminDashboard")
 .$bts->RenderFormObj->renderHiddenInput(	"formGenericData[section]"	,	"AdminDocumentEditorP02" )
-.$bts->RenderFormObj->renderHiddenInput(	"formCommand1"				,	$commandType )
-.$bts->RenderFormObj->renderHiddenInput(	"formEntity1"				,	"document" )
 .$bts->RenderFormObj->renderHiddenInput(	"formGenericData[mode]"		,	$processTarget )
-.$bts->RenderFormObj->renderHiddenInput(	"formTarget1[name]"			, 	$currentDocumentObj->getDocumentEntry('docu_name') )
+
+.$bts->RenderFormObj->renderHiddenInput(	"formCommand1"				,	$commandType )
+.$bts->RenderFormObj->renderHiddenInput(	"formEntity1"				,	"content" )
+.$bts->RenderFormObj->renderHiddenInput(	"formTarget1[into]"			, 	$currentDocumentObj->getDocumentEntry('docu_name') )
 .$bts->RenderFormObj->renderHiddenInput(	"documentForm[selectionId]"	,	$currentDocumentObj->getDocumentEntry('docu_id') )
+
+.$bts->RenderFormObj->renderHiddenInput(	"formCommand2"				,	"update" )
+.$bts->RenderFormObj->renderHiddenInput(	"formEntity2"				,	"document" )
+.$bts->RenderFormObj->renderHiddenInput(	"formTarget2[name]"			, 	$currentDocumentObj->getDocumentEntry('docu_name') )
+
 ."<p>\r"
 ;
 
-$T['Content']['1']['1']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l1c1');
-$T['Content']['1']['2']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l2c1');
-$T['Content']['1']['3']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l3c1');
-$T['Content']['1']['4']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l4c1');
-$T['Content']['1']['5']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l5c1');
 
+$T['Content'][$tab]['1']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l1c1');
+$T['Content'][$tab]['2']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l2c1');
 switch ( $bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode') ) {
 	case "edit":
-		$T['Content']['1']['1']['2']['cont'] = $currentDocumentObj->getDocumentEntry('docu_id');
-		$T['Content']['1']['2']['2']['cont'] = $currentDocumentObj->getDocumentEntry('docu_name');
+		$T['Content'][$tab]['1']['2']['cont'] = $currentDocumentObj->getDocumentEntry('docu_id');
+		$T['Content'][$tab]['2']['2']['cont'] = $currentDocumentObj->getDocumentEntry('docu_name');
 		break;
 	case "create":
-		// $T['Content']['1']['1']['2']['cont'] = "***";
-		// $T['Content']['1']['2']['2']['cont'] = $bts->RenderFormObj->renderInputText('formParams1[name]',	"NewDocument".time());;
 		break;
 }
+$l += 2;
 
+$T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l3c1');
 $documentMenuOption = $currentDocumentObj->getMenuOptionArray();
-
-$T['Content']['1']['3']['2']['cont'] = $bts->RenderFormObj->renderMenuSelect(array(
-	'name' => 'formParams1[type]',
+$T['Content'][$tab][$l]['2']['cont'] = $bts->RenderFormObj->renderMenuSelect(array(
+	'name' => 'formParams2[type]',
 	'defaultSelected' => $currentDocumentObj->getDocumentEntry('docu_type'),
 	'options' => $documentMenuOption['type'],
 ));
+$l++;
 
-$T['Content']['1']['4']['2']['cont'] = $bts->RenderFormObj->renderMenuSelect(array(
-	'name' => 'formParams1[modification]',
+$T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l4c1');
+$T['Content'][$tab][$l]['2']['cont'] = $bts->RenderFormObj->renderMenuSelect(array(
+	'name' => 'formParams2[modification]',
 	'defaultSelected' => $currentDocumentShareObj->getDocumentShareEntry('share_modification'),
 	'options' => $documentMenuOption['yesno'],
 ));
+$l++;
 
-// $T['Content']['1']['5']['2']['cont'] = $tabUser[$currentDocumentObj->getDocumentEntry('docu_validator')]['t'];
-// $Content .= $bts->RenderFormObj->renderHiddenInput(	"formParams1[validator]"	,	$tabUser[$currentDocumentObj->getDocumentEntry('docu_validator')]['t'] );
-$T['Content']['1']['5']['2']['cont'] = "<textarea  id='formParams1[content]' cols='100' rows='20'>".$currentDocumentObj->getDocumentEntry('docu_cont')."</textarea>";
 
-$T['Content']['2']['1']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t2l1c1');
-$T['Content']['2']['2']['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t2l2c1');
+$T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l5c1');
+$T['Content'][$tab][$l]['2']['cont'] = "<span class='".$Block."_warning' style='font-weight:bold;'>". $bts->I18nTransObj->getI18nTransEntry('t1l5c2') . "</span>";
+$l++;
 
-$T['Content']['2']['1']['2']['cont'] = "<span class='".$Block."_warning'>". $bts->I18nTransObj->getI18nTransEntry('t2l1c2') . "</span>";
 
-$Content .= 
- $bts->RenderFormObj->renderHiddenInput(	"formCommand2"				,	"UPDATE" )
-.$bts->RenderFormObj->renderHiddenInput(	"formEntity2"				,	"CONTENT" )
-.$bts->RenderFormObj->renderHiddenInput(	"formTarget2[name]"			, 	$currentDocumentObj->getDocumentEntry('docu_name') )
-;
+$T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l6c1');
 
 $FileSelectorConfig = array_merge ( $bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 		"documentForm",
-		"formParams2[file]",
+		"formParams1[file]",
 		45,
 		"",
 		"/websites-data/",
 		"/websites-data/",
-		"t2l2c2",
+		"",
 	), 
 	array(		
-		"strRemove"			=> "",
-		"strAdd"			=> "../",
+		"strRemove"			=> "/^\/{0,2}/",
+		"strAdd"			=> "",
 	)
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;
 $CurrentSetObj->setDataSubEntry('fs', $CurrentSetObj->getDataEntry('fsIdx'),$FileSelectorConfig);
 $CurrentSetObj->setDataEntry('fsIdx', $CurrentSetObj->getDataEntry('fsIdx')+1 );
-$T['Content']['2']['2']['2']['cont']		= $bts->InteractiveElementsObj->renderIconSelectFile($infos);
+$T['Content'][$tab][$l]['2']['cont']		= $bts->InteractiveElementsObj->renderIconSelectFile($infos);
+$l++;
+
+
+$T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l7c1');
+$T['Content'][$tab][$l]['2']['cont'] = "<textarea disabled cols='100' rows='20'>".$currentDocumentObj->getDocumentEntry('docu_cont')."</textarea>";
 
 // --------------------------------------------------------------------------------------------
 //
@@ -207,10 +199,9 @@ $T['Content']['2']['2']['2']['cont']		= $bts->InteractiveElementsObj->renderIcon
 //
 //
 // --------------------------------------------------------------------------------------------
-$T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 0, 2); // 20
+$T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 0, 1); // 20
 $T['ContentCfg']['tabs'] = array(
-		1	=>	$bts->RenderTablesObj->getDefaultTableConfig(5,2,2),
-		2	=>	$bts->RenderTablesObj->getDefaultTableConfig(2,2,2),
+		1	=>	$bts->RenderTablesObj->getDefaultTableConfig($l,2,2),
 );
 $Content .= $bts->RenderTablesObj->render($infos, $T);
 

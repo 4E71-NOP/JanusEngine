@@ -41,7 +41,7 @@ class Log {
 	LogToConsole(data) {
 		if (window.console && window.console.log) {
 			if (typeof data == "object") { console.table(data); }
-			console.log(data);
+			else { console.log(data); }
 		}
 	}
 	Ignore() { }

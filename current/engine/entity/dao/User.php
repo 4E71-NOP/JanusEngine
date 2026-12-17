@@ -17,6 +17,41 @@
 // --------------------------------------------------------------------------------------------
 // @JanusEngine:license-end
 
+// @JanusEngine:IDE-begin
+// Some definitions in order to ease the IDE work and to provide details about what is available.
+//
+/**
+ @var $bts BaseToolSet
+ @var $CurrentSetObj CurrentSet
+ @var $ClassLoaderObj ClassLoader
+ 
+ @var $RequestDataObj RequestData
+ @var $SDDMObj DalFacade
+ @var $SqlTableListObj SqlTableList
+ 
+ @var $StringFormatObj StringFormat
+ @var $MapperObj Mapper
+ @var $DocumentDataObj DocumentData
+ @var $ThemeDataObj ThemeData
+ @var $UserObj User
+ @var $WebSiteObj WebSite
+ 
+ @var $CMObj ConfigurationManagement
+ @var $LMObj LogManagement
+ 
+ @var $InteractiveElementsObj InteractiveElements
+ @var $RenderTablesObj RenderTables
+ 
+ @var $Content String
+ @var $Block String
+ @var $infos array
+ @var $l String
+ 
+ @var $processStep String
+ @var $tabUser array
+ */
+// @JanusEngine:IDE-end
+
 
 class User extends Entity
 {
@@ -431,8 +466,8 @@ class User extends Entity
 	 */
 	public function checkDataConsistency()
 	{
-		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
+// 		$bts = BaseToolSet::getInstance();
+// 		$CurrentSetObj = CurrentSet::getInstance();
 		$res = true;
 		if (strlen($this->User['user_name']) == 0) {
 			$res = false;
@@ -455,8 +490,8 @@ class User extends Entity
 	 */
 	public function getDefaultValues()
 	{
-		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
+// 		$bts = BaseToolSet::getInstance();
+// 		$CurrentSetObj = CurrentSet::getInstance();
 		$date = time();
 		$tab = $this->columns;
 

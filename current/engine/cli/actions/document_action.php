@@ -23,7 +23,7 @@
 //@formatter:off
 self::$ActionTable['add']['document']		= function (&$a) { return array("INSERT INTO " . $a['sqlTables']['document'] . " (" . $a['columns'] . ") VALUES (" . $a['values'] . ");"); };
 
-self::$ActionTable['update']['document']		= function (&$a) {
+self::$ActionTable['update']['document']	= function (&$a) {
 	if ($a['params']['updateGO'] == 1) {
 		$arr = array("UPDATE " . $a['sqlTables']['document'] . " SET " . $a['equalities'] . " WHERE docu_id = '" . $a['params']['docu_id'] . "';");
 		if (is_numeric($a['params']['modification'])) {
@@ -34,36 +34,25 @@ self::$ActionTable['update']['document']		= function (&$a) {
 		return array("SELECT 'Nothing to do';");
 	} 
 };
-self::$ActionTable['disable']['document']				= function (&$a) { return array("UPDATE " . $a['sqlTables']['document']				. " SET docu_state=0		WHERE docu_id = '"			. $a['params']['id'] . "';"); };
-self::$ActionTable['delete']['document']				= function (&$a) { return array("UPDATE " . $a['sqlTables']['document']				. " SET docu_state=2		WHERE docu_id = '"			. $a['params']['id'] . "';"); };
+self::$ActionTable['disable']['document']		= function (&$a) { return array("UPDATE " . $a['sqlTables']['document']				. " SET docu_state=0		WHERE docu_id = '"			. $a['params']['id'] . "';"); };
+self::$ActionTable['delete']['document']		= function (&$a) { return array("UPDATE " . $a['sqlTables']['document']				. " SET docu_state=2		WHERE docu_id = '"			. $a['params']['id'] . "';"); };
 
 self::$ActionTable['assign']['document']		= function (&$a) { return array("UPDATE " . $a['sqlTables']['article'] . " SET fk_docu_id = '" . $a['params']['docu_id'] . "' WHERE arti_id = '" . $a['params']['arti_id'] . "';"); };
-
 //--------------------------------------------------------------------------------
 //	Insert
 //--------------------------------------------------------------------------------
 self::$ActionTable['insert']['content']		= function (&$a, &$sddmObj) {
 	$bts = BaseToolSet::getInstance();
-	// $bts->LMObj->setVectorSystemLogLevel(LOGLEVEL_STATEMENT);
-	// 	$CMObj = ConfigurationManagement::getInstance();
-	// switch ($bts->CMObj->getConfigurationEntry("execution_context")) {
-	// 	case "render":
-	// 		break;
-	// 	case "installation":
-	// 		// Installation always use file. No direct content is allowed
-	// 		$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
-	// 		break;
-		// case "extension_installation":
-		// 	$a['params']['file'] = "extensions/" . $a['Context']['ws_directory'] . "/_installation/document/" . $a['params']['file'];
-		// 	break;
-	// }
 
-	// A filename has been provided. it's the priority.
 	if ( strlen($a['params']['file'] ?? '') > 0 ) {
-		if ($bts->CMObj->getConfigurationEntry("execution_context") == "installation") {
-			// Installation always use file but the filename must be modified
+	    switch ($bts->CMObj->getConfigurationEntry("execution_context")) {
+	        case "installation":
+                // Installation : filename must be modified
 				$a['params']['file'] = "websites-data/" . $a['Context']['ws_directory'] . "/document/" . $a['params']['file'];
-		}
+	            break;
+	        case "render":
+	            break;
+	    }
 
 		if (file_exists($a['params']['file'])) {
 			$fileContent = file($a['params']['file']);
@@ -96,17 +85,11 @@ self::$ActionTable['insert']['content']		= function (&$a, &$sddmObj) {
 			$content = $bts->SDDMObj->escapeString($content);
 		}
 	} else {
-		if (strlen($a['params']['content']  ?? '') > 0 ) {
-			// we are no longer in file mode
-			$content = $a['params']['content'];
-		} else {
-				$a['errFlag'] = 1;
-				$a['errMsg'][] = "The content is empty. Something went wrong";
-
-		}
+		$a['errFlag'] = 1;
+		$a['errMsg'][] = "File argument is empty";
 	}
 
-	return array("UPDATE " . $a['sqlTables']['document'] . " SET docu_validation = '1', docu_validator = '" . $a['params']['validator_id'] . "', docu_cont = '" . $content . "' WHERE docu_id = '" . $a['params']['docu_id'] . "';"); 
+	return array("UPDATE " . $a['sqlTables']['document'] . " SET docu_validation = '1', docu_validator = '" . $a['params']['validator_id'] . "', docu_cont = '" . $content . "' WHERE docu_id = '" . $a['params']['docu_id'] . "';");
 };
 
 
@@ -169,6 +152,8 @@ self::$ActionTable['show']['document']	= function (&$a) {
 	); 
 };
 
-self::$ActionTable['share']['document']		= function (&$a) { return array("INSERT INTO " . $a['sqlTables']['document_share'] . " (" . $a['columns'] . ") VALUES (" . $a['values'] . ");"); };
+self::$ActionTable['share']['document']		= function (&$a) {
+    return array("INSERT INTO " . $a['sqlTables']['document_share'] . " (" . $a['columns'] . ") VALUES (" . $a['values'] . ");");
+};
 
 ?>

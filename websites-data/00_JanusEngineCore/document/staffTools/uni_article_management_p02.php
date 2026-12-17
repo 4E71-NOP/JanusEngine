@@ -19,33 +19,36 @@
 
 // @JanusEngine:IDE-begin
 // Some definitions in order to ease the IDE work and to provide details about what is available.
-//
-// @var $bts BaseToolSet
-// @var $CurrentSetObj CurrentSet
-// @var $ClassLoaderObj ClassLoader
-//
-// @var $RequestDataObj RequestData
-// @var $SDDMObj DalFacade
-// @var $SqlTableListObj SqlTableList
-//
-// @var $StringFormatObj StringFormat
-// @var $MapperObj Mapper
-// @var $DocumentDataObj DocumentData
-// @var $ThemeDataObj ThemeData
-// @var $UserObj User
-// @var $WebSiteObj WebSite
-//
-// @var $CMObj ConfigurationManagement
-// @var $LMObj LogManagement
-//
-// @var $InteractiveElementsObj InteractiveElements
-// @var $RenderTablesObj RenderTables
-//
-// @var $Content String
-// @var $Block String
-// @var $infos array
-// @var $l String
-//
+/**
+@var $bts BaseToolSet
+@var $CurrentSetObj CurrentSet
+@var $ClassLoaderObj ClassLoader
+
+@var $RequestDataObj RequestData
+@var $SDDMObj DalFacade
+@var $SqlTableListObj SqlTableList
+
+@var $StringFormatObj StringFormat
+@var $MapperObj Mapper
+@var $DocumentDataObj DocumentData
+@var $ThemeDataObj ThemeData
+@var $UserObj User
+@var $WebSiteObj WebSite
+
+@var $CMObj ConfigurationManagement
+@var $LMObj LogManagement
+
+@var $InteractiveElementsObj InteractiveElements
+@var $RenderTablesObj RenderTables
+
+@var $Content String
+@var $Block String
+@var $infos array
+@var $l String
+
+@var $tabLayout String
+@var $processStep String
+*/
 // @JanusEngine:IDE-end
 
 
@@ -121,8 +124,8 @@ switch ($bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode'))
 	case "create":
 		$commandType = "add";
 		
-		$d = $bts->TimeObj->getMicrotime();
-		$e = $bts->TimeObj->timestampToDate($d);
+// 		$d = $bts->TimeObj->getMicrotime();
+// 		$e = $bts->TimeObj->timestampToDate($d);
 
 		$T['Content']['1']['1']['2']['cont'] = "***";
 		$T['Content']['1']['2']['2']['cont'] = $bts->RenderFormObj->renderInputText('formParams1[name]',	"NewArticle".time() );

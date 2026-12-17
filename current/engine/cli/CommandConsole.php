@@ -58,7 +58,7 @@ class CommandConsole
 		$l = $bts->CMObj->getLanguageListSubEntry($CurrentSetObj->WebSiteObj->getWebSiteEntry('fk_lang_id'), 'lang_639_3');
 		$langFile = "current/engine/cli/i18n/" . $l . ".php";
 		$bts->I18nTransObj->apply(array("type" => "file", "file" => $langFile, "format" => "php"));
-		unset($i18n);
+// 		unset($i18n);
 	}
 
 	/**
@@ -389,7 +389,7 @@ class CommandConsole
 	private function prepareSQLStatement(&$CCL)
 	{
 		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
+// 		$CurrentSetObj = CurrentSet::getInstance();
 
 		//----------------------------------------
 		// Convert selected values to a compatible format with the DB model.
@@ -556,7 +556,7 @@ class CommandConsole
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " -> " . $CommandLine));
 
 		$WebSiteContextObj = $CurrentSetObj->WebSiteContextObj; //We consider the website context is already set.
-		$UserObj = $CurrentSetObj->UserObj;
+// 		$UserObj = $CurrentSetObj->UserObj;
 		$TabConfig = $bts->CMObj->getConfiguration();
 
 		// CCL  = Current Command line
@@ -564,7 +564,8 @@ class CommandConsole
 		$CCL = $this->splitIntoArray($CommandLine);
 		$CCL = $this->linkTerms($CCL);
 		$CCL['CommandString'] = $CommandLine;	// We save the command string for error messages and debug.
-
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_INFORMATION, 'msg' => __METHOD__ . " Processing command  '" . $CCL['CommandString'] . "'."));
+		
 		if ($CCL['init']['cmd'] == "exit") {
 			error_log("Exit has been called. I'm out!");
 			exit(0);
@@ -581,6 +582,14 @@ class CommandConsole
 					"db_pass"	=> $TabConfig['db_user_password'],
 					"ws_name"	=> $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_name'),
 				);
+				
+				// If a user is connected we take it's login to process the command
+				// Useful in case of document validation, modification, etc.
+				$tmpUser = $CurrentSetObj->UserObj->getUserEntry('user_login');
+				if ( strlen($tmpUser ?? '') > 0 ) { 
+				    $bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " User '" . $tmpUser . "' is on the workstation. Using its login for command."));
+				    $CCL['Initiator']['db_login'] = $tmpUser; 
+				}
 
 				$this->commandInitialization($CCL);
 				if (!isset($CCL['errFlag'])) {

@@ -758,7 +758,11 @@ self::$PreRequisiteTable['share']['document'] = array(
 	"convert" => array(
 		array("v" => "modification",					"s" => "document"),
 	),
-	"nextId" => array(
+    "convert" => array(
+        array("v" => "type",			"s" => "document"),
+        array("v" => "modification",	"s" => "document"),
+    ),
+    "nextId" => array(
 		array("table" => "document_share",	"column" => "share_id",		"target" => "share_id"),
 	),
 	"columns" => array(
@@ -785,10 +789,10 @@ self::$PreRequisiteTable['update']['deadline']['timeConvert']	= &self::$PreRequi
 self::$PreRequisiteTable['update']['document']['convert']		= &self::$PreRequisiteTable['add']['document']['convert'];
 self::$PreRequisiteTable['update']['document']['columns']		= &self::$PreRequisiteTable['add']['document']['columns'];
 self::$PreRequisiteTable['update']['document']['execute']		= function (&$a) {
-	if ($a['params']['creator'] == "*user_install*") {
+    if ($a['params']['creator'] == "*user_install*" || strlen($a['params']['creator'] ?? '') == 0) {
 		$a['params']['creator'] = $a['Initiator']['db_login'];
 	}
-	if ($a['params']['validator'] == "*user_install*") {
+	if ($a['params']['validator'] == "*user_install*" || strlen($a['params']['validator'] ?? '') == 0) {
 		$a['params']['validator'] = $a['Initiator']['db_login'];
 	}
 };
