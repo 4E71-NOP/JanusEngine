@@ -360,6 +360,9 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 
 	// --------------------------------------------------------------------------------------------
 	// File mode
+	$ClassLoaderObj->provisionClass('SecurityToken');
+	$SecurityTokenObj = new SecurityToken();
+	
 	$FileSelectorConfig = $bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 		"formConsole",
 		"formConsole[inputFile]",
@@ -368,7 +371,8 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 		$WebSiteObj->getWebSiteEntry('ws_directory') . "/document",
 		"websites-data",
 		"buttonCommandConsole",
-	);
+		$SecurityTokenObj->createFormToken()
+		);
 	$FileSelectorConfig['strRemove'] = "";
 	$FileSelectorConfig['strAdd'] = "../";
 	$FileSelectorConfig['case'] = 3;

@@ -208,6 +208,10 @@ $T['Content'][$curTab]['16']['1']['colspan']	= 2;
 $T['Content'][$curTab]['17']['1']['cont']		= $bts->I18nTransObj->getI18nTransEntry('t' . $curTab . 'l17c1');
 $T['Content'][$curTab]['18']['1']['cont']		= $bts->I18nTransObj->getI18nTransEntry('t' . $curTab . 'l18c1');
 
+$ClassLoaderObj->provisionClass('SecurityToken');
+$SecurityTokenObj = new SecurityToken();
+$SecurityTokenObj->createFormToken();
+
 $FileSelectorConfig = $bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 	"themeForm",
 	"formParams" . $n . "[directory_string]",
@@ -216,6 +220,7 @@ $FileSelectorConfig = $bts->InteractiveElementsObj->getDefaultIconSelectFileConf
 	"/media/theme/",
 	"/media/theme/",
 	"t5l1c2",
+	$SecurityTokenObj->getSecurityTokenEntry('st_content'),
 );
 
 $FileSelectorConfig['selectionMode'] = "directory";
@@ -237,7 +242,8 @@ for ($i = 2; $i <= 6; $i++) {
 		"/stylesheets/",
 		"/stylesheets/",
 		"t5l" . $i . "c2",
-	);
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		);
 
 	$ThemeDefinitionNameList[$n] = "stylesheet_" . $j;	$n++;
 
@@ -259,7 +265,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t5l4c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 
@@ -286,7 +293,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t5l12c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $ThemeDefinitionNameList[$n] = "divinitial_bg";	$n++;
@@ -315,7 +323,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t5l12c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;
@@ -333,7 +342,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t5l17c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;
@@ -351,7 +361,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t5l18c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;
@@ -379,7 +390,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t6l1c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;
@@ -399,7 +411,8 @@ $FileSelectorConfig = array_merge(
 		"/media/theme/",
 		"/media/theme/",
 		"t6l2c2",
-	),
+		$SecurityTokenObj->getSecurityTokenEntry('st_content'),
+		),
 	array("displayType"		=> "imageMosaic")
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;

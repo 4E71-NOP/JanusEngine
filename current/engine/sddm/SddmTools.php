@@ -66,7 +66,7 @@ class SddmTools {
 			'values' => '',
 		);
 		foreach ($columns as $k => $v) {
-			if ( strlen($values[$k]) > 0 ) {
+			if ( strlen($values[$k] ?? '') > 0 ) {
 				$tab['equality'] .= $k. "='".$values[$k]."', ";
 				$tab['columns'] .= $k. ", ";
 				$tab['values'] .= "'".$values[$k]. "', ";

@@ -169,6 +169,9 @@ $l++;
 
 $T['Content'][$tab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('t1l6c1');
 
+$ClassLoaderObj->provisionClass('SecurityToken');
+$SecurityTokenObj = new SecurityToken();
+
 $FileSelectorConfig = array_merge ( $bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 		"documentForm",
 		"formParams1[file]",
@@ -177,10 +180,11 @@ $FileSelectorConfig = array_merge ( $bts->InteractiveElementsObj->getDefaultIcon
 		"/websites-data/",
 		"/websites-data/",
 		"",
+		$SecurityTokenObj->createFormToken(),
 	), 
 	array(		
 		"strRemove"			=> "/^\/{0,2}/",
-		"strAdd"			=> "",
+		"strAdd"		    => "",
 	)
 );
 $infos['IconSelectFile'] = $FileSelectorConfig;

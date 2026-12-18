@@ -26,6 +26,7 @@ class SecurityToken extends Entity
 	private $columns = array(
 		"st_id"			=> 0,
 		"st_creation"	=> 0,
+		"st_lifespan"	=> 30*60, // in seconds
 		"st_action"		=> "",
 		"st_login"		=> "",
 		"st_email"		=> "",
@@ -43,7 +44,9 @@ class SecurityToken extends Entity
 	 * Gets SecurityToken data from the database.<br>
 	 * <br>
 	 * It uses the current WebSiteObj to restrict the SecurityToken selection to the website ID only.
+	 * 
 	 * @param integer $id
+	 * 
 	 */
 	public function getDataFromDB($id)
 	{
@@ -79,7 +82,9 @@ class SecurityToken extends Entity
 	 * Gets SecurityToken data from the database.<br>
 	 * <br>
 	 * It uses the current WebSiteObj to restrict the SecurityToken selection to the website ID only.
+	 * 
 	 * @param integer $content
+	 * 
 	 */
 	public function getDataFromDBbyToken($content)
 	{
@@ -183,12 +188,35 @@ class SecurityToken extends Entity
 		$this->SecurityToken['st_content'] = bin2hex(random_bytes(512));
 	}
 
+	/**
+	 * Create a security token at once.<br>
+	 * <br>
+	 * This means the context information CurrentSet (and the like) are used to create the token. Only a string is passed for personalizing the token.
+	 * 
+	 *  
+	 * @param string $msg
+	 * 
+	 * @return Integer
+	 */
+	public function createFormToken($msg = 'n'){
+		$bts = BaseToolSet::getInstance();
+		$CurrentSetObj = CurrentSet::getInstance();
+                                    		                                             
+		$this->createTokenContent();
+		$this->setSecurityTokenEntry('st_id', $bts->SDDMObj->createUniqueId());
+		$this->setSecurityTokenEntry('st_action', 'postForm_' . $msg);
+		$this->setSecurityTokenEntry('st_login', $CurrentSetObj->UserObj->getUserEntry('user_login'));
+		$this->setSecurityTokenEntry('st_email', $CurrentSetObj->UserObj->getUserEntry('user_email'));
+		$this->sendToDB();
+		
+		return $this->getSecurityTokenEntry('st_content');
+	}
 
 	/**
 	 * Check expiration of the token 
 	 */
-	public function isTokenExpired($delay) {
-		return ($this->SecurityToken['st_creation'] < (time() - ($delay * 60)));
+	public function isTokenExpired() {
+		return ($this->SecurityToken['st_creation'] < (time() - ($this->SecurityToken['st_lifespan'])));
 	}
 
 	/**

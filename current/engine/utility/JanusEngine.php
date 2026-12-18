@@ -1040,7 +1040,20 @@ class JanusEngine
 			$str = "var tableFileSelector = {\r";
 			$i = 0;
 			foreach ($fs as $A) {
-				$str .= "'" . $i . "':{ 'idx':'" . $i . "',	'width':'" . $A['width'] . "',	'height':'" . $A['height'] . "',	'formName':'" . $A['formName'] . "',	'formTargetId':'" . $A['formTargetId'] . "',	'selectionMode':'" . $A['selectionMode'] . "',	'lastPath':'" . $A['path'] . "',	'restrictTo':'" . $A['restrictTo'] . "',	'strRemove':'" . addslashes($A['strRemove'] ?? '') . "',	'strAdd':'" . $A['strAdd'] . "',	'displayType':'" . $A['displayType'] . "'	},\r";
+				$str .= "\t'" . $i . "':{\r"
+					. "\t\t'idx':'" . $i . "',\r"
+					. "\t\t'width':'" . $A['width'] . "',\r"
+					. "\t\t'height':'" . $A['height'] . "',\r"
+					. "\t\t'formName':'" . $A['formName'] . "',\r"
+					. "\t\t'formTargetId':'" . $A['formTargetId'] . "',\r"
+					. "\t\t'selectionMode':'" . $A['selectionMode'] . "',\r"
+					. "\t\t'lastPath':'" . $A['path'] . "',\r"
+					. "\t\t'restrictTo':'" . $A['restrictTo'] . "',\r"
+					. "\t\t'strRemove':'" . addslashes($A['strRemove'] ?? '') . "',\r"
+					. "\t\t'strAdd':'" . $A['strAdd'] . "',\r"
+					. "\t\t'displayType':'" . $A['displayType'] . "',\r"
+					. "\t\t'securityToken':'" . $A['securityToken'] . "'\r"
+					. "\t},\r";
 				$i++;
 			}
 			$str = substr($str, 0, -2) . "\r};\r";

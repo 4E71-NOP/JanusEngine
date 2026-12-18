@@ -39,7 +39,7 @@ class CurrentSet
 	/* @var $WebSiteObj WebSite */
 	public $WebSiteObj = null;
 
-	/* @var $WebSiteContextObj WebSiteContext */
+	/* @var $WebSiteContextObj WebSite */
 	public $WebSiteContextObj = null;
 
 	/* @var $UserObj User */
@@ -92,14 +92,14 @@ class CurrentSet
 	public function restoreInstanceOfThemeDataObj(){ $this->ThemeDataObj = $this->ThemeDataObjBackup; }
 	
 	// public function getServerInfosObj()			{ return $this->ServerInfosObj;}
-	// public function getSqlTableListObj()		{ return $this->SqlTableListObj; }
+	// public function getSqlTableListObj()		    { return $this->SqlTableListObj; }
 	// public function getWebSiteObj()				{ return $this->WebSiteObj; }
 	// public function getWebSiteContextObj()		{ return $this->WebSiteContextObj; }
-	// public function getUserObj()				{ return $this->UserObj; }
+	// public function getUserObj()				    { return $this->UserObj; }
 	// public function getThemeDescriptorObj()		{ return $this->ThemeDescriptorObj; }
 	// public function getThemeDataObj()			{ return $this->ThemeDataObj; }
 	// public function getGeneratedScriptObj()		{ return $this->GeneratedScriptObj; }
-	// public function getDocumentDataObj()		{ return $this->DocumentDataObj; }
+	// public function getDocumentDataObj()		    { return $this->DocumentDataObj; }
 	// public function getLayoutObj()				{ return $this->LayoutObj; }
 	// public function getModuleListObj()			{ return $this->ModuleListObj; }
 	// public function getArticleObj()				{ return $this->ArticleObj; }

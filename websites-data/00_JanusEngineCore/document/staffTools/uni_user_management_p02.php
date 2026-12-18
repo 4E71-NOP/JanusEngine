@@ -188,6 +188,9 @@ $T['Content'][$curTab][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry(
 $T['Content'][$curTab][$l]['2']['cont'] = "<textarea name='formParams[user_admin_comment]' cols='50' rows='5'>" . $currentUserObj->getUserEntry('user_admin_comment') . "</textarea>";
 $l++;
 
+$ClassLoaderObj->provisionClass('SecurityToken');
+$SecurityTokenObj = new SecurityToken();
+
 $FileSelectorConfig = array_merge(
 	$bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 		"userForm",
@@ -197,7 +200,8 @@ $FileSelectorConfig = array_merge(
 		"/websites-data/" . $WebSiteObj->getWebSiteEntry('ws_directory') . "/data/images/avatars/",
 		"/websites-data/" . $WebSiteObj->getWebSiteEntry('ws_directory') . "/data/images/avatars/",
 		"t5l8c2",
-	),
+		$SecurityTokenObj->createFormToken(),
+		),
 	array(
 		"strAdd"			=> "..",
 		"displayType"		=> "imageMosaic",

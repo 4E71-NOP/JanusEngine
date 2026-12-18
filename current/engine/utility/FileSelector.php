@@ -48,45 +48,26 @@ class FileSelector {
 		$Content = "";
 		$zIndex = 500;
 		
-		
-// 		switch ($CurrentSetObj->getDataEntry('language_id')) {
-// 			case 38:
-// 				$bts->I18nTransObj->setI18nEntry('FileSelector', 
-// 					array(
-// 					"title"	=> "File selector",
-// 					"c1"	=> "Name",
-// 					"c2"	=> "Size",
-// 					"c3"	=> "Date",
-// 					)
-// 				);
-// 				break;
-// 			case 48:
-// 				$bts->I18nTransObj->setI18nEntry('FileSelector',
-// 					array(
-// 						"title"	=> "Sélecteur de fichier",
-// 						"c1"	=> "Nom",
-// 						"c2"	=> "Taille",
-// 						"c3"	=> "Date",
-// 					)
-// 				);
-				
-// 				break;
-// 		}
-		
 		$Content.= "
 			<div id='FileSelectorDarkFade'
 			class ='".$ThemeDataObj->getThemeName()."FileSelectorContainer'
 			style='display:none; visibility:hidden; z-index:".$zIndex.";'
-			OnClick=\"elm.wpsa[0][de.cliEnv.browser.support](); elm.Hide( this.id ); elm.Hide('FileSelectorFrame');\">\r
+			OnClick=\"elm.wpsa[0][de.cliEnv.browser.support](); 
+				elm.Hide(this.id); 
+				elm.Hide('FileSelectorFrame'); 
+				elm.Hide('FileSelectorCaption')\">\r
 			</div>\r
 			
 			<div id='FileSelectorFrame'
-			class ='".$ThemeDataObj->getThemeName()."FileSelector'
+			class ='" . $ThemeDataObj->getThemeName() . "FileSelector ". $ThemeDataObj->getThemeName() ."_warning'
 			style='left:10px;		top:10px;
 			width:75%;	height:50%;
-			display:none; visibility:hidden; z-index:".($zIndex+1).";
 			line-height:normal; overflow:auto;
-			background-color:#000000C0;'>\r
+			display: flex;
+			flex-direction: column;
+			padding:0.25cm;
+			visibility:hidden; z-index:".($zIndex+1).";
+			'>\r
 			
 			<div id='FileSelectorCaption'>
 			
@@ -101,7 +82,9 @@ class FileSelector {
 			</table>\r
 			
 			</div>\r
-			<div id='FileSelectorLines'>
+			<div id='FileSelectorLines'
+			style='height:100%;'
+			>
 			</div>\r
 			
 			</div>\r

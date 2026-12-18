@@ -167,6 +167,8 @@ class BaseToolSet
 
 	/**
 	 * 
+	 * Log personalized lines about the calling method
+	 * 
 	 */
 	public function segmentEnding($method)
 	{

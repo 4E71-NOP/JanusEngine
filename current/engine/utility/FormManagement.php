@@ -664,6 +664,12 @@ class FormManagement
 	}
 
 
+	/**
+	 * Check wiether a security token exists and is not expired.
+	 * @param unknown $token
+	 * @param unknown $delay
+	 * @return string
+	 */
 	private function checkSecurityToken($token, $delay)
 	{
 		$bts = BaseToolSet::getInstance();

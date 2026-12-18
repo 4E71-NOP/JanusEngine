@@ -63,7 +63,7 @@ class InteractiveElements {
 			$mode=1 , 
 			$disabled=false 
 		) {
-		$bts = BaseToolSet::getInstance();
+// 		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ThemeDataObj = $CurrentSetObj->ThemeDataObj;
 		$Block = $ThemeDataObj->getThemeName().$infos['block'];
@@ -163,26 +163,28 @@ class InteractiveElements {
 		$path="/media/",
 		$restrictTo="/media/",
 		$buttonId,
+		$securityToken,
 	) {
-		$CurrentSetObj = CurrentSet::getInstance();
-
-		return ( array (
-				"width"				=> 80,
-				"height"			=> 50,
-				"formName"			=> $formName,
-				"formTargetId"		=> $targetId,
-				"formInputSize"		=> $inputSize,
-				"formInputVal"		=> $inputVal,
-				"path"				=> $path,
-				"restrictTo"		=> $restrictTo,
-				"strRemove"			=> "/\.*\w*\//",
-				"strAdd"			=> "",
-				"selectionMode"		=> "file",
-				"displayType"		=> "fileList",
-				"buttonId"			=> $buttonId,
-				"case"				=> 3,
-				"update"			=> 1,
-				"array"				=> "tableFileSelector[".$CurrentSetObj->getDataEntry('fsIdx')."]",
+        $CurrentSetObj = CurrentSet::getInstance();
+        
+        return (array(
+            "width"             => 80,
+			"height"			=> 50,
+			"formName"			=> $formName,
+			"formTargetId"		=> $targetId,
+			"formInputSize"		=> $inputSize,
+			"formInputVal"		=> $inputVal,
+			"path"				=> $path,
+			"restrictTo"		=> $restrictTo,
+			"strRemove"			=> "/\.*\w*\//",
+			"strAdd"			=> "",
+			"selectionMode"		=> "file",
+			"displayType"		=> "fileList",
+        	"buttonId"			=> (strlen($buttonId ?? '') > 0) ? $buttonId : ("button_" . bin2hex(random_bytes(8))),
+			"case"				=> 3,
+			"update"			=> 1,
+        	"securityToken"		=> $securityToken,
+			"array"				=> "tableFileSelector[".$CurrentSetObj->getDataEntry('fsIdx')."]",
 			)
 		);
 	}
@@ -210,7 +212,7 @@ class InteractiveElements {
 		
 		$content_A = "
 			<input type='text' readonly name='".$i['formTargetId']."' id='".$i['formTargetId']."' size='".$i['formInputSize']."' maxlength='255' value='".$i['formInputVal']."' style='text-align:right;' >\r
-			<span Onclick=\"fs.getDirectoryContent(".$i['array'].", '".$i['path']."', 0); elm.FillScreenDiv('FileSelectorDarkFade', 1 ); elm.SwitchDisplayCenter('FileSelectorFrame')\">\r
+			<span Onclick=\"fs.getDirectoryContent(".$i['array'].", '".$i['path']."', 0); elm.FillScreenDiv('FileSelectorDarkFade', 1 ); elm.SwitchDisplayCenter('FileSelectorFrame', 'flex')\">\r
 			<img src='".$CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')."media/theme/".$ThemeDataObj->getDefinitionValue('directory')."/".$ThemeDataObj->getThemeBlockEntry($infos['blockT'],'icon_directory') . "' width='".$X."' height='".$Y."' border='0'>
 			</span>
 			";

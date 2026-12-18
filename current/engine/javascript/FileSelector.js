@@ -69,6 +69,7 @@ class FileSelector {
 			+ "&strRemove=" + d.strRemove
 			+ "&path=" + path
 			+ "&restrictTo=" + d.restrictTo
+			+ "&securityToken=" + d.securityToken
 			;
 		l.Log[this.dbgFS]("FileSelector : URLvar=" + URLvar);
 		this.xmlHttp.open("GET", URLvar, true);

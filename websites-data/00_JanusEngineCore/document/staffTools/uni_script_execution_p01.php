@@ -19,33 +19,34 @@
 
 // @JanusEngine:IDE-begin
 // Some definitions in order to ease the IDE work and to provide details about what is available.
-//
-// @var $bts BaseToolSet
-// @var $CurrentSetObj CurrentSet
-// @var $ClassLoaderObj ClassLoader
-//
-// @var $RequestDataObj RequestData
-// @var $SDDMObj DalFacade
-// @var $SqlTableListObj SqlTableList
-//
-// @var $StringFormatObj StringFormat
-// @var $MapperObj Mapper
-// @var $DocumentDataObj DocumentData
-// @var $ThemeDataObj ThemeData
-// @var $UserObj User
-// @var $WebSiteObj WebSite
-//
-// @var $CMObj ConfigurationManagement
-// @var $LMObj LogManagement
-//
-// @var $InteractiveElementsObj InteractiveElements
-// @var $RenderTablesObj RenderTables
-//
-// @var $Content String
-// @var $Block String
-// @var $infos array
-// @var $l String
-//
+
+/**
+@var $bts BaseToolSet
+@var $CurrentSetObj CurrentSet
+@var $ClassLoaderObj ClassLoader
+
+@var $RequestDataObj RequestData
+@var $SDDMObj DalFacade
+@var $SqlTableListObj SqlTableList
+
+@var $StringFormatObj StringFormat
+@var $MapperObj Mapper
+@var $DocumentDataObj DocumentData
+@var $ThemeDataObj ThemeData
+@var $UserObj User
+@var $WebSiteObj WebSite
+
+@var $CMObj ConfigurationManagement
+@var $LMObj LogManagement
+
+@var $InteractiveElementsObj InteractiveElements
+@var $RenderTablesObj RenderTables
+
+@var $Content String
+@var $Block String
+@var $infos array
+@var $l String
+*/
 // @JanusEngine:IDE-end
 
 
@@ -72,6 +73,8 @@ $bts->mapSegmentLocation(__METHOD__, "uni_script_execution_p01");
 $bts->I18nTransObj->getI18nTransFromDB("uni_script_execution");
 $bts->I18nTransObj->getI18nTransFromFile($CurrentSetObj->ServerInfosObj->getServerInfosEntry('DOCUMENT_ROOT') . "/websites-data/00_JanusEngineCore/document/staffTools/i18n/uni_script_execution_p01_");
 
+$ClassLoaderObj->provisionClass('SecurityToken');
+$SecurityTokenObj = new SecurityToken();
 
 $formInputFile = $bts->RequestDataObj->getRequestDataSubEntry('formScrExec', 'inputFile');
 
@@ -89,6 +92,7 @@ $FileSelectorConfig = array(
 	"selectionMode"		=> "file",
 	"displayType"		=> "fileList",
 	"buttonId"			=> "buttonScriptExec",
+	"securityToken"		=> $SecurityTokenObj->createFormToken(),
 	"case"				=> 1,
 	"array"				=> "tableFileSelector[" . $CurrentSetObj->getDataEntry('fsIdx') . "]",
 );

@@ -324,16 +324,16 @@ class ElementHandling {
 	/**
 	 * 
 	 */
-	SwitchDisplay(DivID) {
+	SwitchDisplay(DivID, displayType = 'block') {
 		var obj = this.Gebi(DivID).style;
 		(obj.visibility == 'visible') ? obj.visibility = 'hidden' : obj.visibility = 'visible';
-		(obj.display != 'none') ? obj.display = 'none' : obj.display = 'block';
+		(obj.display != 'none') ? obj.display = 'none' : obj.display = displayType;
 	}
 
 	/**
 	 * 
 	 */
-	SwitchDisplayCenter(DivID) {
+	SwitchDisplayCenter(DivID, displayType = 'block') {
 		var obj = this.Gebi(DivID);
 		if (obj.style.visibility == 'visible') {
 			obj.style.visibility = 'hidden';
@@ -347,7 +347,7 @@ class ElementHandling {
 			// It must be visible in order for offsetWidth to be processed
 			// properly (!=0). Keep the commands order!
 			obj.style.visibility = 'visible';
-			obj.style.display = 'block';
+			obj.style.display = displayType;
 			obj.style.left = Math.floor((de.cliEnv.document.width - obj.offsetWidth) / 2) + "px";
 			obj.style.top = Math.floor(((de.cliEnv.document.height - obj.offsetHeight) / 2) + ScrollY) + "px";
 		}
@@ -364,12 +364,25 @@ class ElementHandling {
 	/**
 	 * Makes an element visible
 	 */
-	Show(DivID) { this.Gebi(DivID).style.visibility = 'visible'; this.Gebi(DivID).style.display = 'block'; }
+	Show(DivID, displayType = 'block') { 
+		this.Gebi(DivID).style.visibility = 'visible'; 
+		this.Gebi(DivID).style.display = displayType; 
+	}
 
 	/**
-	 * Hides an element using visibility
+	 * Hides an element using visibility and block
 	 */
-	Hide(DivID) { this.Gebi(DivID).style.visibility = 'none'; this.Gebi(DivID).style.display = 'none'; }
+	Hide(DivID, displayType = 'block') { 
+		this.Gebi(DivID).style.visibility = 'hidden'; 
+		this.Gebi(DivID).style.display = displayType; 
+	}	
+
+	/**
+	 * Hides an element using visibility and block
+	 */
+	ToggleVisibility(DivID) { 
+		this.Gebi(DivID).style.visibility = (this.Gebi(DivID).style.visibility == 'hiden') ? 'visible' : 'hidden'; 
+	}
 
 	/**
 	 * Change the classname upon hover on the buttons (3 divs button)

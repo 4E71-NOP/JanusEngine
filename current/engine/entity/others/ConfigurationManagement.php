@@ -72,7 +72,7 @@ class ConfigurationManagement
 		if (file_exists($configFile)) {
 			include($configFile);
 		} else {
-			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : config file `" . $configFile . "` doesn't exists -> reset session."));
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : config file `" . $configFile . "` not found -> reset session. Getcwd='" . getcwd() . "'."));
 			$bts->SMObj->ResetSession();
 			$configFile = "current/config/current/site_" . $currentWs . "_config.php";
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : config file =`" . $configFile . "`."));
