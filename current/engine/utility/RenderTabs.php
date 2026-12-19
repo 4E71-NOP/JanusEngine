@@ -17,6 +17,40 @@
 // --------------------------------------------------------------------------------------------
 // @JanusEngine:license-end
 
+// @JanusEngine:IDE-begin
+/**
+ // Some definitions in order to ease the IDE work and to provide details about what is available.
+ //
+ @var $bts BaseToolSet
+ @var $CurrentSetObj CurrentSet
+ @var $ClassLoaderObj ClassLoader
+ 
+ @var $RequestDataObj RequestData
+ @var $SDDMObj DalFacade
+ @var $SqlTableListObj SqlTableList
+ 
+ @var $StringFormatObj StringFormat
+ @var $MapperObj Mapper
+ @var $DocumentDataObj DocumentData
+ @var $ThemeDataObj ThemeData
+ @var $UserObj User
+ @var $WebSiteObj WebSite
+ 
+ @var $CMObj ConfigurationManagement
+ @var $LMObj LogManagement
+ 
+ @var $InteractiveElementsObj InteractiveElements
+ @var $RenderTablesObj RenderTables
+ 
+ @var $Content String
+ @var $Block String
+ @var $infos array
+ @var $l String
+ 
+ */
+//
+// @JanusEngine:IDE-end
+
 
 class RenderTabs {
 	private static $Instance = null;
@@ -35,10 +69,14 @@ class RenderTabs {
 	}
 
 	public function render($infos, $T) {
+		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ThemeDataObj = $CurrentSetObj->ThemeDataObj;
 		
 		$tab_infos = &$T['ContentInfos'];
+		$contentCfg = &$T['ContentCfg']['tabs'];
+// 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => "ContentCfg = " . $bts->StringFormatObj->arrayToString($contentCfg) ));
+		
 		
 		$pv= array();
 		$widthA = $ThemeDataObj->getThemeBlockEntry($infos['blockT'], 'tab_a_width');
@@ -80,8 +118,9 @@ class RenderTabs {
 		}
 		
 		for ( $i = 1 ; $i <= $tab_infos['NbrOfTabs'] ; $i++ ) {
-			if ( $i == 1 ) { $type = "up"; }
-			else { $type = "down"; }
+			$type = ( $i == 1 ) ? "up" : "down";
+// 			if ( $i == 1 ) { $type = "up"; }
+// 			else { $type = "down"; }
 			$TabFullName = "TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'];
 			
 			if ( $tab_infos['TabBehavior'] == 1 ) {
@@ -101,7 +140,7 @@ class RenderTabs {
 			<div id='".$c_id_c.$i."' class='".$Block."_tab_".$type."_c' style='position:absolute;	left: ".$TabPosDim[$i]['pc']."px; width: ".$TabPosDim[$i]['dc']."px; height: ".$HeightABCD."px;'></div>\r
 					
 			<div id='".$c_id_d.$i."' style='position: absolute;	left: ".$TabPosDim[$i]['pa']."px; width: ".$TabPosDim[$i]['dd']."px; height: ".$HeightABCD."px;'
-			onClick=\"javascript:tm.TabStyleManagement ( 1 , 0 , ".$TabFullName.", '".$tab_infos['GroupName']."','".$tab_infos['DocumentName']."', ".$i." );\"
+			onClick=\"javascript:tm.TabStyleManagement ( 1 , 0 , ".$TabFullName.", '".$tab_infos['GroupName']."','".$tab_infos['DocumentName']."', ".$i." );" . ((strlen($contentCfg[$i]['onClickExec'] ?? '') > 0) ? $contentCfg[$i]['onClickExec'] : '' ) ."\"
 			".$onMouseOverOut."
 			></div>\r
 			</div>\r

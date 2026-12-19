@@ -40,7 +40,9 @@ class Log {
 
 	LogToConsole(data) {
 		if (window.console && window.console.log) {
-			if (typeof data == "object") { console.table(data); }
+			if (typeof data == "object") {
+				console.table(data); 
+			}
 			else { console.log(data); }
 		}
 	}

@@ -20,7 +20,7 @@
 //	Tabs management
 //
 // Mode selection 1 hover 0
-var dbgOnglet = 0;
+var dbgTabs = 0;
 
 class TabsManagement {
 	InitTabs(Table) {
@@ -40,7 +40,7 @@ class TabsManagement {
 	}
 
 	TabStyleManagement(Mode, EvType, Table, Group, CardName, ChosenTab) {
-		l.Log[dbgOnglet](
+		l.Log[dbgTabs](
 			'Mode:' + Mode +
 			'; EvType:' + EvType +
 			'; Group:' + Group +
@@ -115,7 +115,7 @@ class TabsManagement {
 		let b = (tabFullSize - a - c);
 		let Compensation = Math.ceil(hostSize - (tabFullSize * n));
 		let cpt = 0;
-		l.Log[dbgOnglet](
+		l.Log[dbgTabs](
 			'hostSize:' + hostSize +
 			'; tabFullSize:' + tabFullSize +
 			'; tabFullSize*n:' + (tabFullSize * n) +
@@ -138,7 +138,7 @@ class TabsManagement {
 				te[t].sup.idd.style.left = TabPos + 'px';
 				cpt++;
 			} else {
-				l.Log[dbgOnglet]("Style not found for '" + te[t].cibleDoc + "' (" + (typeof te[t].cibleDoc.typ) + ")");
+				l.Log[dbgTabs]("Style not found for '" + te[t].cibleDoc + "' (" + (typeof te[t].cibleDoc.typ) + ")");
 			}
 		}
 	}

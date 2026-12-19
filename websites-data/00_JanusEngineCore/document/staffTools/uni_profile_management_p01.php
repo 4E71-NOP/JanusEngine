@@ -18,33 +18,36 @@
 // @JanusEngine:license-end
 
 // @JanusEngine:IDE-begin
+/**
 // Some definitions in order to ease the IDE work and to provide details about what is available.
 //
-// @var $bts BaseToolSet
-// @var $CurrentSetObj CurrentSet
-// @var $ClassLoaderObj ClassLoader
-//
-// @var $RequestDataObj RequestData
-// @var $SDDMObj DalFacade
-// @var $SqlTableListObj SqlTableList
-//
-// @var $StringFormatObj StringFormat
-// @var $MapperObj Mapper
-// @var $DocumentDataObj DocumentData
-// @var $ThemeDataObj ThemeData
-// @var $UserObj User
-// @var $WebSiteObj WebSite
-//
-// @var $CMObj ConfigurationManagement
-// @var $LMObj LogManagement
-//
-// @var $InteractiveElementsObj InteractiveElements
-// @var $RenderTablesObj RenderTables
-//
-// @var $Content String
-// @var $Block String
-// @var $infos array
-// @var $l String
+@var $bts BaseToolSet
+@var $CurrentSetObj CurrentSet
+@var $ClassLoaderObj ClassLoader
+
+@var $RequestDataObj RequestData
+@var $SDDMObj DalFacade
+@var $SqlTableListObj SqlTableList
+
+@var $StringFormatObj StringFormat
+@var $MapperObj Mapper
+@var $DocumentDataObj DocumentData
+@var $ThemeDataObj ThemeData
+@var $UserObj User
+@var $WebSiteObj WebSite
+
+@var $CMObj ConfigurationManagement
+@var $LMObj LogManagement
+
+@var $InteractiveElementsObj InteractiveElements
+@var $RenderTablesObj RenderTables
+
+@var $Content String
+@var $Block String
+@var $infos array
+@var $l String
+
+ */
 //
 // @JanusEngine:IDE-end
 
@@ -508,9 +511,9 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 
 		$T['Content'][$curTab]['1']['1']['cont'] .= "
 		<div style='
-		background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . "); background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . ";
+		background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $PmThemeDataObj->getDefinitionValue('bodyBg') . "); background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . ";
 		width: 100%; height: " . $T['ContentInfos']['Height'] . "px;
-		max-width: 768px; max_height:120px;
+		max-width: 768px; max-height:" . ($T['ContentInfos']['Height'] + 128) . "px;
 		padding:" . $T['ContentInfos']['padding-v'] . " " . $T['ContentInfos']['padding-h'] . " " . $T['ContentInfos']['padding-v'] . " " . $T['ContentInfos']['padding-h'] . ";
 		'>	
 		";
@@ -693,7 +696,7 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		foreach ($iconList as $A) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " icon " . $A . ": " . $PmThemeDataObj->getThemeBlockEntry($infos['blockT'], $A)));
 			if (strlen($PmThemeDataObj->getThemeBlockEntry($infos['blockT'], $A) ?? '') != 0) {
-				$PmIcon[$j] = "background-image: url(" . $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl') . "media/theme/" . $PmThemeDataObj->getThemeBlockEntry($infos['blockT'], 'directory') . "/" . $PmThemeDataObj->getThemeBlockEntry($infos['blockT'], $A) . ");";
+				$PmIcon[$j] = "background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $PmThemeDataObj->getThemeBlockEntry($infos['blockT'], $A) . ");";
 			}
 			$j++;
 		}
@@ -725,6 +728,12 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		</div>\r
 		<!-- Fin de bloc -->\r
 		";
+		
+		$T['ContentCfg']['tabs'][$curTab]['NbrOfLines'] = $l;
+		$T['ContentCfg']['tabs'][$curTab]['NbrOfCells'] = 1;
+		$T['ContentCfg']['tabs'][$curTab]['TableCaptionPos'] = 0;
+		$T['ContentCfg']['tabs'][$curTab]['onClickExec'] = "dm.UpdateAllDecoModule(TabInfoModule);";
+		
 		$curTab++;
 	}
 
@@ -756,7 +765,7 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 	foreach ($themeList as $A) {
 		$tmpArrayDefEntry = $PmThemeDataObj->getThemeDefinitionEntry($A);
 		if (strlen($tmpArrayDefEntry['def_string'] ?? '') != 0) {
-			$themeEntries[$j] = "background-image: url(" . $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl') . "media/theme/" . $themeDir . "/" . $tmpArrayDefEntry['def_string'] . ");";
+			$themeEntries[$j] = "background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $tmpArrayDefEntry['def_string'] . ");";
 			$j++;
 		}
 	}
@@ -765,20 +774,24 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 	$maxCells = 1;
 	$maxLines = 5;
 	$j = 0;
-	$T['Content'][$curTab][$l]['1']['cont'] .= "<table style='margin-left:auto; margin-right:auto;' border='0' >\r";
+	$T['Content'][$curTab][$l]['1']['cont'] .= 
+	"<div style='height:100%; background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $PmThemeDataObj->getDefinitionValue('bodyBg') ."'>" 
+	. "<table style='margin-left:auto; margin-right:auto;' border='0' >\r";
 	for ($lineCount = 1; $lineCount <= $maxLines; $lineCount++) {
-		$T['Content'][$curTab][$l]['1']['cont'] .= "<tr>";
-		for ($cellCount = 1; $cellCount <= $maxCells; $cellCount++) {
-			if ($j < $NbrElmFound) {
-				$T['Content'][$curTab][$l]['1']['cont'] .= "
-				<td>\r	
-				<div style='background-repeat: no-repeat; background-position:center; " . $themeEntries[$j] . " background-size: contain; width:128px; height:128px;'></div>\r
-				</td>\r";
-				$T['Content'][$curTab][$l]['1']['class'] = "mt_bareTable";
-				$j++;
+		if ($j < $NbrElmFound) {
+			$T['Content'][$curTab][$l]['1']['cont'] .= "<tr>";
+			for ($cellCount = 1; $cellCount <= $maxCells; $cellCount++) {
+				if ($j < $NbrElmFound) {
+					$T['Content'][$curTab][$l]['1']['cont'] .= "
+					<td>\r	
+					<div style='background-repeat: no-repeat; background-position:center; " . $themeEntries[$j] . " background-size: contain; width:128px; height:128px;'></div>\r
+					</td>\r";
+					$T['Content'][$curTab][$l]['1']['class'] = "mt_bareTable";
+					$j++;
+				}
 			}
+			$T['Content'][$curTab][$l]['1']['cont'] .= "</tr>";
 		}
-		$T['Content'][$curTab][$l]['1']['cont'] .= "</tr>";
 	}
 	$infos['module_name'] = $infos['module_nameBackup'];
 	$infos['block'] = $infos['blockBackup'];
