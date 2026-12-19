@@ -133,7 +133,8 @@ class ModuleDocumentDisplay
 			. "style='"
 			. "display:grid; "
 			. "grid-template-rows: max-content auto max-content;"
-			. "height:inherit;"
+			. "grid-template-columns: minmax(0, 1fr);"
+					. "height:inherit;"
 			."'>\r"
 
 			. "<div id='title_segement'>\r"

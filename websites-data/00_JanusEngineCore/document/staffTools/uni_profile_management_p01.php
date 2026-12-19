@@ -472,7 +472,7 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 	$T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 0, count($ListThemeBlock) + 1, 1, 0, 'tabTxtThm'); // 20
 	$T['ContentInfos']['GroupName'] = "pm";
 	$T['ContentInfos']['Width'] = 768;
-	$T['ContentInfos']['Height'] = 1200;
+	$T['ContentInfos']['Height'] = 960;
 	$T['ContentInfos']['padding-h'] = "128px";
 	$T['ContentInfos']['padding-v'] = "16px";
 
@@ -509,13 +509,15 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		);
 		$infosTmp['deco_type'] = $ThemeDataObj->getThemeBlockEntry($infosTmp['blockG'], 'deco_type');
 
-		$T['Content'][$curTab]['1']['1']['cont'] .= "
-		<div style='
-		background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $PmThemeDataObj->getDefinitionValue('bodyBg') . "); background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . ";
-		width: 100%; height: " . $T['ContentInfos']['Height'] . "px;
-		max-width: 768px; max-height:" . ($T['ContentInfos']['Height'] + 128) . "px;
+		$T['Content'][$curTab]['1']['1']['cont'] .=
+		"<!-- DIV Theme background " . $infosTmp['deco_type'] . " -->"
+		. "<div id='" . $mn . $curTab . "_themebg' style='"
+		."background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . $PmThemeDataObj->getDefinitionValue('bodyBg') . "); "
+		.((strlen($PmThemeDataObj->getDefinitionValue('bg_color') ?? '')) ? "background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . "; " : "")
+		."height: " . $T['ContentInfos']['Height'] . "px;
+		max-height:" . $T['ContentInfos']['Height'] . "px;
 		padding:" . $T['ContentInfos']['padding-v'] . " " . $T['ContentInfos']['padding-h'] . " " . $T['ContentInfos']['padding-v'] . " " . $T['ContentInfos']['padding-h'] . ";
-		'>	
+		'>
 		";
 
 		// Brutal... But efficient!!!
@@ -549,12 +551,12 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 				$decoTmp = $PmRenderDeco->render($infosTmp);
 				break;
 			default:
-				$decoTmp = "<div id='" . $mn . "' style='position:absolute; left:0px; top:0px; width:100%; height:1200px; '>\r";
+				$decoTmp = "<div id='" . $mn . "' style='position:absolute; left:0px; top:0px; width:100%; height:" . $T['ContentInfos']['Height'] .  "px; '>\r";
 				break;
 		}
 
 		$T['Content'][$curTab][$l]['1']['cont'] .= $decoTmp;
-		$T['Content'][$curTab][$l]['1']['style'] = "backgound-color:transparent;background-image:url();";
+		$T['Content'][$curTab][$l]['1']['style'] = "background-color:transparent;background-image:url();";
 		$T['Content'][$curTab][$l]['1']['cont'] .= "
 			<table class='" . $PmBlock . "_ft'>\r
 			<tr style='background-color:transparent;'>\r
@@ -623,6 +625,7 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 			<hr>\r
 			";
 		}
+		
 		$T['Content'][$curTab][$l]['1']['cont'] .= "
 		<p class='" . $PmBlock . "'>\r
 		Lorem ipsum dolor sit amet, consectetur adipiscing elit #" . $curTab . ". 
@@ -683,7 +686,6 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		</td>\r
 		</tr>\r
 
-
 		</table>\r
 		</td>\r
 		</tr>\r
@@ -712,7 +714,8 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 				$T['Content'][$curTab][$l]['1']['cont'] .= "<td style='
 				width: 136px; height: 136px; 
 				border-style: solid; border-width: 1px; border-color: #000000;'>\r
-				<div style='
+				<!-- DIV icon -->
+				<div id='" . $n . $curTab . "_icon_" . $j . "' style='
 				width:50%; height:50%;
 				margin:auto; 
 				background-repeat: no-repeat; background-position:center; background-size:contain;
@@ -725,18 +728,26 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		}
 		$T['Content'][$curTab][$l]['1']['cont'] .= "
 		</table>\r
-		</div>\r
 		<!-- Fin de bloc -->\r
+		</div>\r
+		<!-- Closing DIV " . $curTab . " -->
+		</div>\r
+		</div>\r
 		";
-		
+
 		$T['ContentCfg']['tabs'][$curTab]['NbrOfLines'] = $l;
 		$T['ContentCfg']['tabs'][$curTab]['NbrOfCells'] = 1;
 		$T['ContentCfg']['tabs'][$curTab]['TableCaptionPos'] = 0;
 		$T['ContentCfg']['tabs'][$curTab]['onClickExec'] = "dm.UpdateAllDecoModule(TabInfoModule);";
-		
+
 		$curTab++;
 	}
 
+	// --------------------------------------------------------------------------------------------
+	//
+	//	Last tabs showing the specific items.
+	//
+	//
 	$mn = "MpBlock0" . $curTab;
 	$infosTmp = array(
 		'px' => $ModulePaddingX / 2,
@@ -745,18 +756,15 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		'dy' => ($T['ContentInfos']['Height'] - $ModulePaddingY)
 	);
 
-	$T['Content'][$curTab]['1']['1']['cont'] .= "
-	<div style='
-	background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . "); background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . ";
-	width: " . ($T['ContentInfos']['Width'] - 32) . "px; height: " . ($T['ContentInfos']['Height'] - 64) . "px;
+	$T['Content'][$curTab]['1']['1']['cont'] .=
+	"<!-- Last Div for specific items -->"
+	. "<div id='" . $n . $curTab . "_theme' style='"
+	."background-image: url(" . $PmThemeDataObj->getThemeDataEntry('pathThemeBg') . "); "
+	. ((strlen($PmThemeDataObj->getDefinitionValue('bg_color') ?? '') > 0) ? "background-color: " . $PmThemeDataObj->getDefinitionValue('bg_color') . "; " : "")
+	."height: " . ($T['ContentInfos']['Height'] - 64) . "px;
 	'>
 	";
 
-	// --------------------------------------------------------------------------------------------
-	//
-	//	Last tabs showing the specific items.
-	//
-	//
 	$T['Content'][$curTab][$l]['1']['cont'] .= "<!-- Last tabs showing the specific items. -->\r";
 	$j = 0;
 	$themeDir = $PmThemeDataObj->getThemeBlockEntry('B01T', 'directory');

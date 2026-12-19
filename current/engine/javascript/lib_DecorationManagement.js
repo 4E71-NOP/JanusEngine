@@ -19,7 +19,7 @@
 //Decoration management functions
 class DecorationManagement {
 	constructor() {
-		this.dbgCalcDeco = 0;
+		this.dbgCalcDeco = 1;
 		this.decoLogSize = true;
 		this.decoLogArray = {};
 	}
@@ -38,7 +38,7 @@ class DecorationManagement {
 		var c = elm.Gebi(d.main.container)
 		// Executed if initialization is needed
 		if (d.main.container != "" & d.main.isInitialized != true) {
-			d.main.parent = c.parentElement; // We want the size of the parent which is from the layer xxx.lyt.html file
+			d.main.parent = c.parentElement; // We want the size of the parent which is one level above the decoration container.
 			// c.style.width = this.getContentWidth(d.main.parent)+"px";
 			// c.style.height = this.getContentHeight(d.main.parent)+"px";
 
@@ -102,12 +102,14 @@ class DecorationManagement {
 	}
 
 	getContentWidth(elm) {
-		var cs = getComputedStyle(elm);
+		let cs = getComputedStyle(elm);
 		return (elm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+//		console.log ('id=' + elm.id + '; clientWidth:' + elm.clientWidth + '; paddingLeft:' + cs.paddingLeft + '; paddingRight:' + cs.paddingRight);
 	}
 	getContentHeight(elm) {
-		var cs = getComputedStyle(elm);
+		let cs = getComputedStyle(elm);
 		return (elm.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+//		console.log ('id=' + elm.id + '; clientHeight:' + elm.clientHeight + '; paddingTop:' + cs.paddingTop + '; paddingBottom:' + cs.paddingBottom);
 	}
 
 	UpdateDeco30(d) {
@@ -120,7 +122,7 @@ class DecorationManagement {
 		d.one_div.PosY2 = d.one_div.DimY - 128;
 		
 		if (this.decoLogSize === true) {
-			decoLogArray[d.main.container] = { 
+			this.decoLogArray[d.main.container] = { 
 				'containerSize': {'ContainerSizeX':d.main.ContainerSizeX,	'ContainerSizeY':d.main.ContainerSizeY },
 				'one_div': { 'PosX':d.one_div.PosX,	'PosY':d.one_div.PosY,	'DimX':d.one_div.DimX,	'DimY':d.one_div.DimY,	'PosX2':d.one_div.PosX2,	'PosY2':d.one_div.PosY2, },
 			} 

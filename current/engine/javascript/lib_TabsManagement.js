@@ -106,6 +106,10 @@ class TabsManagement {
 		let te = Table.elements;
 		let h = elm.Gebi(Table.hostDiv);
 		let hostSize = Number(h.parentElement.offsetWidth);
+
+//		let cs = getComputedStyle(h.parentElement);
+//		let hostSize = (h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+				
 		h.style.width = hostSize + 'px';
 
 		let n = Number(Table.tabsNbr);
@@ -116,7 +120,12 @@ class TabsManagement {
 		let Compensation = Math.ceil(hostSize - (tabFullSize * n));
 		let cpt = 0;
 		l.Log[dbgTabs](
-			'hostSize:' + hostSize +
+			'Table.hostDiv:' + Table.hostDiv +
+			'; hostSize:' + hostSize +
+			'; hostClientWidth:' + h.offsetWidth +
+//			'; hostOffsetWidth:' + cs.offsetWidth +
+//			'; cs.paddingLeft:' + cs.paddingLeft +
+//			'; cs.paddingRight:' + cs.paddingRight +
 			'; tabFullSize:' + tabFullSize +
 			'; tabFullSize*n:' + (tabFullSize * n) +
 			'; Table.tabsNbr:' + n +
