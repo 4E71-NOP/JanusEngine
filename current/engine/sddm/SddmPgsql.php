@@ -79,14 +79,13 @@ class SddmPgsql extends SddmCore
 			pg_exec($this->DBInstance, "SET SCHEMA '" . $bts->CMObj->getConfigurationSubEntry('db', 'dbprefix') . "';");
 		} else {
 			$SQLlogEntry = array();
-			// TODO try to complete and get errors.
-			$SQLlogEntry['err_no'] = "xxxxx";
+			$SQLlogEntry['err_no'] = $this->getErrno();
 			$SQLlogEntry['err_no_expr'] = "PHP PgSql Err : " . $SQLlogEntry['err_no'];
-			$SQLlogEntry['err_msg'] = "xxxxxxxxxxxxxxxxxxxxxxx";
+			$SQLlogEntry['err_msg'] = $this->getError();
 			$SQLlogEntry['signal'] = "ERR";
 			$bts->LMObj->logSQLDetails(array($timeBegin, $bts->LMObj->getSqlQueryNumber(), $bts->MapperObj->getSqlApplicant(), $bts->SQLlogEntry['signal'], "Connexion", $bts->SQLlogEntry['err_no_expr'], $bts->SQLlogEntry['err_msg'], $bts->TimeObj->getMicrotime()));
 			$this->getError();
-			$msg = "CONNEXION ERROR : err_msg" . "*********************************";
+			$msg = "CONNEXION ERROR : err_msg" . $this->getError();
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR, 'msg' => __METHOD__ . " : " . $msg));
 			$this->report['cnxErr'] = 1;
 		}

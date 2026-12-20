@@ -71,9 +71,9 @@ class FileSelector {
 			
 			<div id='FileSelectorCaption'>
 			
-			<table class='".$infos['block']._CLASS_TABLE01_." ".$infos['block']._CLASS_TBL_LGND_TOP_."' style='width='100%;'>\r
+			<table class='" . $infos['block'] . _CLASS_TABLE01_ . " " . $infos['block'] . _CLASS_TBL_LGND_TOP_ . "' style='width:100%;'>\r
 			<caption>".$bts->I18nTransObj->getI18nTransEntry('fileSelectorTitle')."</caption>\r
-			</tr>\r
+			<tr>\r
 			<tr>\r
 			<td width='65%'>".$bts->I18nTransObj->getI18nTransEntry('fileSelectorC1')."</td>\r
 			<td width='10%'>".$bts->I18nTransObj->getI18nTransEntry('fileSelectorC2')."</td>\r

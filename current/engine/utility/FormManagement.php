@@ -18,7 +18,6 @@
 // @JanusEngine:license-end
 
 
-
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
@@ -297,7 +296,6 @@ class FormManagement
 
 
 		if (!$processError) {
-			// TODO make the array repect the output format of ScriptFormatting->commandFormatting
 			$script = array(
 				"website context name " . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_name'),
 				"add user "

@@ -76,7 +76,7 @@ self::$ActionTable['show']['decoration']	= function (&$a) {
 		"State" => "online",
 		"Type" => "decoration",
 	);
-	// TODO check if GROUP_CONCAT has the same syntaxe acrosse multiple DB systems (MariaDb, Postgres, DB2).
+	// TODO Check if GROUP_CONCAT has the same syntax across multiple DB systems (MariaDb, Postgres, DB2).
 	return array(
 		"SELECT "
 			. "d.deco_name AS 'Name', "

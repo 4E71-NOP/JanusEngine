@@ -109,8 +109,10 @@ class RenderDeco301Div implements RenderDeco {
 		$containerStyle 	= (strlen($infos['module']['module_container_style'] ?? '') > 0 ) ? " ".$infos['module']['module_container_style']." " : "";
 		$containerWidth		= (isset($infos['forcedWidth'])) ? $infos['forcedWidth'] : $L['dx']."px";
 		$containerHeight	= (isset($infos['forcedHeight'])) ? $infos['forcedHeight'] : $L['dy']."px";
+		// TODO 20261220 clean up
+// 		<div id='".$mcn."' style='position:".$position."; width:".$containerWidth."; height:".$containerHeight."; ".$containerStyle ."' class='".$TN . $infos['block']."'>\r
 		$Content .= "
-		<div id='".$mcn."' style='position:".$position."; width:".$containerWidth."; height:".$containerHeight."; ".$containerStyle ."' class='".$TN . $infos['block']."'>\r
+		<div id='".$mcn."' style='position:".$position."; ".$containerStyle ."' class='".$TN . $infos['block']."'>\r
 		<div ".$DivIdList['one_div']." class='".$TN . $infos['block']."_1_div ".$TN.$infos['block']."_t".$infos['module']['module_deco_default_text']." ".$TN . $infos['block']."_t_couleur_de_base' style='position: absolute; left: ".$L['pos_x1_ex22']."px;	top: ".$L['pos_y1_ex22']."px;  width: ".$L['dim_x_ex22']."px ;	height: ".$L['dim_y_ex22']."px; line-height: normal; overflow: auto; ";
 		if ( isset($infos['module_z_index']) ) { $Content .= " z-index: ".$infos['module_z_index']."; "; }
 		$Content .= " background-repeat: repeat;'>\r

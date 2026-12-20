@@ -49,11 +49,9 @@
 //
 // @JanusEngine:IDE-end
 
-
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
-
 
 class JanusEngine
 {
@@ -89,7 +87,10 @@ class JanusEngine
 	 */
 	public function render()
 	{
-		$application = 'website';
+		/**
+		 * @var string $application
+		 */
+		$application = 'website'; // Useful for file define.php
 		include('current/define.php');
 
 		// --------------------------------------------------------------------------------------------
@@ -255,10 +256,11 @@ class JanusEngine
 			$this->initializeArticle();
 
 			// --------------------------------------------------------------------------------------------
-			$urlUsrPass = "";
-			if ($bts->SMObj->getSessionEntry('sessionMode') != 1) {
-				$urlUsrPass = "&amp;user_login=" . $bts->SMObj->getSessionEntry('user_login');
-			}
+			// TODO 20261220 - Clean up
+// 			$urlUsrPass = "";
+// 			if ($bts->SMObj->getSessionEntry('sessionMode') != 1) {
+// 				$urlUsrPass = "&amp;user_login=" . $bts->SMObj->getSessionEntry('user_login');
+// 			}
 
 			// JavaScript Object
 			$this->initializeJavascript();
@@ -363,8 +365,7 @@ class JanusEngine
 	private function prepareAuthProcess()
 	{
 		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
-		$currentWs = $CurrentSetObj->getDataEntry('ws'); // get the Webite
+// 		$CurrentSetObj = CurrentSet::getInstance();
 
 		$bts->mapSegmentLocation(__METHOD__, "prepareAuthProcess");
 
@@ -550,8 +551,6 @@ class JanusEngine
 		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ClassLoaderObj = ClassLoader::getInstance();
-		/* TODO virer la variable locale */
-		$WebSiteObj = $CurrentSetObj->WebSiteObj;
 
 		$bts->mapSegmentLocation(__METHOD__, "authentificationCheck");
 
@@ -562,7 +561,7 @@ class JanusEngine
 		$UserObj = $CurrentSetObj->UserObj;
 
 		$currentWs = $CurrentSetObj->getDataEntry('ws'); // get the Webite
-		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$WebSiteObj : " . $bts->StringFormatObj->arrayToString($WebSiteObj->getWebSite())));
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$WebSiteObj : " . $bts->StringFormatObj->arrayToString($CurrentSetObj->WebSiteObj->getWebSite())));
 
 		// 		We have 2 variables used to drive the authentification process.
 		switch ($this->authentificationMode) {
@@ -580,7 +579,7 @@ class JanusEngine
 						break;
 				}
 				$bts->SMObj->InitializeSession(); // If a login comes from a form. The session object must be reset!
-				$UserObj->getDataFromDBUsingLogin($userName, $WebSiteObj);
+				$UserObj->getDataFromDBUsingLogin($userName, $CurrentSetObj->WebSiteObj);
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : user_login=" . $UserObj->getUserEntry('user_login')));
 				$bts->AUObj->checkUserCredential($UserObj, 'form');
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Connection attempt end"));
@@ -594,7 +593,7 @@ class JanusEngine
 					$bts->SMObj->setSessionSubEntry($currentWs, 'user_login', 'anonymous');
 				}
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . "***************************** currentWs : " . $bts->StringFormatObj->arrayToString($currentWs)));
-				$UserObj->getDataFromDBUsingLogin($bts->SMObj->getSessionSubEntry($currentWs, 'user_login'), $WebSiteObj);
+				$UserObj->getDataFromDBUsingLogin($bts->SMObj->getSessionSubEntry($currentWs, 'user_login'), $CurrentSetObj->WebSiteObj);
 				if ($UserObj->getUserEntry('error_login_not_found') != 1) {
 					$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : session mode : " . $bts->StringFormatObj->arrayToString($bts->SMObj->getSession())));
 					$bts->AUObj->checkUserCredential($UserObj, 'session');
@@ -602,14 +601,14 @@ class JanusEngine
 					// No form then no user found it's defintely an anonymous user
 					$bts->SMObj->InitializeSession();
 					$UserObj->resetUser();
-					$UserObj->getDataFromDBUsingLogin('anonymous', $WebSiteObj);
+					$UserObj->getDataFromDBUsingLogin('anonymous', $CurrentSetObj->WebSiteObj);
 				}
 				break;
 		}
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_DEBUG_LVL0, 'msg' => __METHOD__ . " : \$SMObj->getSession() :" . $bts->StringFormatObj->arrayToString($bts->SMObj->getSession())));
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_DEBUG_LVL0, 'msg' => __METHOD__ . " : \$_SESSION :" . $bts->StringFormatObj->arrayToString($_SESSION)));
 		if ($bts->AUObj->getDataEntry('error') === TRUE) {
-			$UserObj->getDataFromDBUsingLogin('anonymous', $WebSiteObj);
+			$UserObj->getDataFromDBUsingLogin('anonymous', $CurrentSetObj->WebSiteObj);
 		}
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : checkUserCredential end"));
 
@@ -636,7 +635,6 @@ class JanusEngine
 		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ClassLoaderObj = ClassLoader::getInstance();
-		$WebSiteObj = $CurrentSetObj->WebSiteObj;
 		$UserObj = $CurrentSetObj->UserObj;
 
 		$bts->mapSegmentLocation(__METHOD__, "initializeArticle");
@@ -648,7 +646,7 @@ class JanusEngine
 			$sqlQuery = "
 				SELECT mnu.menu_id, mnu.menu_name, mnu.fk_arti_ref
 				FROM " . $CurrentSetObj->SqlTableListObj->getSQLTableName('menu') . " mnu, " . $CurrentSetObj->SqlTableListObj->getSQLTableName('deadline') . " bcl
-				WHERE mnu.fk_ws_id = '" . $WebSiteObj->getWebSiteEntry('ws_id') . "'
+				WHERE mnu.fk_ws_id = '" . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . "'
 				AND mnu.fk_lang_id = '" . $CurrentSetObj->getDataEntry('language_id') . "'
 				AND mnu.fk_deadline_id = bcl.deadline_id
 				AND bcl.deadline_state = '1'
@@ -686,7 +684,7 @@ class JanusEngine
 					FROM "
 					. $CurrentSetObj->SqlTableListObj->getSQLTableName('menu') . " mnu, "
 					. $CurrentSetObj->SqlTableListObj->getSQLTableName('article') . " art "
-					. "WHERE mnu.fk_ws_id IN (" . $WebSiteObj->getWebSiteEntry('ws_id') . ") "
+					. "WHERE mnu.fk_ws_id IN (" . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . ") "
 					. "AND mnu.fk_lang_id = " . $CurrentSetObj->getDataEntry('language_id') . " "
 					. "AND mnu.fk_perm_id " . $UserObj->getUserEntry('clause_in_perm') . "  "
 					. "AND mnu.menu_state = 1 "
@@ -706,7 +704,7 @@ class JanusEngine
 					. "FROM "
 					. $CurrentSetObj->SqlTableListObj->getSQLTableName('menu') . " mnu, "
 					. $CurrentSetObj->SqlTableListObj->getSQLTableName('article') . " art "
-					. "WHERE mnu.fk_ws_id IN (" . $WebSiteObj->getWebSiteEntry('ws_id') . ") "
+					. "WHERE mnu.fk_ws_id IN (" . $CurrentSetObj->WebSiteObj->getWebSiteEntry('ws_id') . ") "
 					. "AND mnu.fk_lang_id = " . $CurrentSetObj->getDataEntry('language_id') . " "
 					. "AND mnu.fk_perm_id " . $UserObj->getUserEntry('clause_in_perm') . " "
 					. "AND mnu.menu_state = 1 "
@@ -837,6 +835,7 @@ class JanusEngine
 		);
 
 		// We know there's only one command per entry
+		$match =array();
 		$insertJavascriptDecorationMgmt = false;
 		foreach ($this->ContentFragments as &$A) {
 			foreach ($LayoutCommands as $B) {

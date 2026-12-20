@@ -109,6 +109,7 @@ class InteractiveElements {
 		}
 		$bareTableClass = $ThemeDataObj->getThemeName()."bareTable";
 		$Content = "
+		<div id='interactiveElements_" . $infos['id'] . "' style='display:block'>
 		<table class='".$bareTableClass."' style='margin-left:auto; margin-right:auto;'>\r 
 		<tr>\r
 		<td			id='".$infos['id']."01' class='".$infos['initialStyle']."01' ".$animation."></td>\r
@@ -137,8 +138,9 @@ class InteractiveElements {
 		."></td>\r
 		<td id='".$infos['id']."03' class='".$infos['initialStyle']."03' ".$animation."></td>\r
 		</tr>\r
-		</table>\r
-		";
+		</table>\r"
+		. "</div>\r"		// interactiveElements 
+		;
 		unset ( $ThemeDataObj);
 		return $Content;
 	}

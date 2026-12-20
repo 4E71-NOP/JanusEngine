@@ -20,31 +20,34 @@
 // @JanusEngine:IDE-begin
 // Some definitions in order to ease the IDE work and to provide details about what is available.
 //
-// @var $bts BaseToolSet
-// @var $CurrentSetObj CurrentSet
-// @var $ClassLoaderObj ClassLoader
-//
-// @var $RequestDataObj RequestData
-// @var $SDDMObj DalFacade
-// @var $SqlTableListObj SqlTableList
-//
-// @var $StringFormatObj StringFormat
-// @var $MapperObj Mapper
-// @var $DocumentDataObj DocumentData
-// @var $ThemeDataObj ThemeData
-// @var $UserObj User
-// @var $WebSiteObj WebSite
-//
-// @var $CMObj ConfigurationManagement
-// @var $LMObj LogManagement
-//
-// @var $InteractiveElementsObj InteractiveElements
-// @var $RenderTablesObj RenderTables
-//
-// @var $Content String
-// @var $Block String
-// @var $infos array
-// @var $l String
+/**
+@var $bts BaseToolSet
+@var $CurrentSetObj CurrentSet
+@var $ClassLoaderObj ClassLoader
+
+@var $RequestDataObj RequestData
+@var $SDDMObj DalFacade
+@var $SqlTableListObj SqlTableList
+
+@var $StringFormatObj StringFormat
+@var $MapperObj Mapper
+@var $DocumentDataObj DocumentData
+@var $ThemeDataObj ThemeData
+@var $UserObj User
+@var $WebSiteObj WebSite
+
+@var $CMObj ConfigurationManagement
+@var $LMObj LogManagement
+
+@var $InteractiveElementsObj InteractiveElements
+@var $RenderTablesObj RenderTables
+
+@var $Content String
+@var $Block String
+@var $infos array
+@var $l String
+@var $processTarget String
+*/
 //
 // @JanusEngine:IDE-end
 
@@ -253,6 +256,7 @@ $i++;
 $arr = $bts->RenderFormObj->getCheckboxArray('', '', $infos['block']);
 $dbquery = $bts->SDDMObj->query("SELECT * FROM ".$SqlTableListObj->getSQLTableName('language').";");
 while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
+	// TODO Check use of $B
 	$B = "";
 	if ( $langList[$dbp['lang_id']]['support'] == 1 ) { $B = " checked"; }
 
@@ -302,7 +306,14 @@ $T['ContentCfg']['tabs'] = array(
 		4	=>	$bts->RenderTablesObj->getDefaultTableConfig(1,2,2),
 		5	=>	$bts->RenderTablesObj->getDefaultTableConfig(1,2,2),
 );
-$Content .= $bts->RenderTablesObj->render($infos, $T);
+$Content .= 
+	"<div id='form_uni_website_management_p01' style='"
+	. "display:grid; " 
+	. "grid-template-rows: auto 1fr;" 
+	. "grid-template-columns: minmax(0, 1fr);"
+	. "gap: 8px"
+	. "'>" 
+	. $bts->RenderTablesObj->render($infos, $T);
 
 
 // --------------------------------------------------------------------------------------------
@@ -320,10 +331,29 @@ $Content .= $bts->RenderTablesObj->render($infos, $T);
 // );
 
 $arr = $bts->RenderFormObj->getCheckboxArray('formGenericData[modification]', $bts->I18nTransObj->getI18nTransEntry('validation'), $infos['block']);
-$Content .= "
-<input type='hidden' id='formParams1[info_debug]' name='formParams1[info_debug]'				value='UPDATE_WEBSITE'>\r
+$Content .= "<table cellpadding='8' cellspacing='0' style='width :100%;'>
+<tr>\r
+<td>\r"
+. $bts->RenderFormObj->renderCheckbox($arr)
+."</td>\r
+<td align='right'>\r
+";
 
-<script type='text/javascript'>\r
+$SB = $bts->InteractiveElementsObj->getDefaultSubmitButtonConfig(
+	$infos , 'submit', 
+	$bts->I18nTransObj->getI18nTransEntry('btnUpdate'), 128, 
+	'WebsiteUpdateButton', 
+	3, 3, 
+	"" 
+);
+$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB);
+
+$Content .= "</table>\r"
+. "</div>\r"		//form_uni_website_management_p01
+. "<input type='hidden' id='formParams1[info_debug]' name='formParams1[info_debug]'				value='UPDATE_WEBSITE'>\r"
+. "<input type='hidden' name='site_context[ws_id]'		value='".$WebSiteObj->getWebSiteEntry('ws_id')."'>\r"
+. "<input type='hidden' name='site_context[site_name]'	value='".$WebSiteObj->getWebSiteEntry('ws_name')."'>\r"
+. "<script type='text/javascript'>\r
 function computeInfoDebug () {\r
 	const listInfoDebug = {\r
 	'1' : { 'n' : 'info_debug_graph',			'v' : '2' },\r
@@ -346,32 +376,9 @@ function computeInfoDebug () {\r
 	l.Log[cfg.CoreDbg]('formParams1[info_debug]=' + elm.Gebi('formParams1[info_debug]').value);\r
 }\r
 </script>\r
-\r
-<input type='hidden' name='site_context[ws_id]'		value='".$WebSiteObj->getWebSiteEntry('ws_id')."'>
-<input type='hidden' name='site_context[site_name]'	value='".$WebSiteObj->getWebSiteEntry('ws_name')."'>
-
-<table cellpadding='8' cellspacing='0' style='width :100%;'>
-<tr>\r
-<td>\r"
-
-. $bts->RenderFormObj->renderCheckbox($arr)
-."</td>\r
-<td align='right'>\r
-";
-
-$SB = $bts->InteractiveElementsObj->getDefaultSubmitButtonConfig(
-	$infos , 'submit', 
-	$bts->I18nTransObj->getI18nTransEntry('btnUpdate'), 128, 
-	'WebsiteUpdateButton', 
-	3, 3, 
-	"" 
-);
-$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB);
-
-$Content .= "
-</table>\r
-</form>\r
-";
+\r"
+. "</form>\r"
+;
 
 $bts->segmentEnding(__METHOD__);
 /*JanusEngine-Content-End*/

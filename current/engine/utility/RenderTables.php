@@ -94,12 +94,14 @@ class  RenderTables
 		
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " A dataset is on the bench. Let's get to work!"));
 		$Block = $CurrentSetObj->ThemeDataObj->getThemeName() . $infos['block'];
-		$Height = ($tab_infos['Height'] > 0) ? "height:" . $tab_infos['Height'] . "px; " : "height:95%; ";
+		$Height = ($tab_infos['Height'] > 0) ? "height:" . $tab_infos['Height'] . "px; " : "";
 		$TableWidth = ($tab_infos['Width'] - 32);
 		$visibility = ($infos['initial_visibility']) ? $infos['initial_visibility'] : "visible";
 		
 		if ($tab_infos['EnableTabs'] != 0) {
-			$Content .= "<div id='AD_" . $tab_infos['GroupName'] . "_" . $tab_infos['DocumentName'] . "' class='" . $Block . "_tabFrame' style='width:100%; padding:0px; margin:0px; overflow:auto; " . $Height . "' >\r"; // overflow:hidden;
+			$Content .= "<div id='AD_" . $tab_infos['GroupName'] . "_" . $tab_infos['DocumentName'] 
+			. "' class='" . $Block . "_tabFrame' "
+			."style='position:absolute; width:100%; padding:0px; margin:0px;" . $Height . "' >\r"; // overflow:hidden;
 		}
 
 		// --------------------------------------------------------------------------------------------
@@ -120,7 +122,7 @@ class  RenderTables
 
 			// EnableTabs means several tabs.
 			if ($tab_infos['EnableTabs'] != 0) {
-				$Content .= "<div id='" . $tabName . "' style='position:absolute; " . $visibility . " width:100%; " . $Height . "'>\r"; // "overflow:auto;'>\r";
+				$Content .= "<div id='" . $tabName . "' class='" . $Block . "_Table01' style='position:absolute; display:block; overflow:auto; " . $visibility . " width:100%; " . $Height . "'>\r"; // "overflow:auto;'>\r";
 			}
 			
 			switch ($mode){
@@ -136,7 +138,7 @@ class  RenderTables
 							case 6:		$ADC['tabs'][$CurT]['legendClasses'] .= $Block . _CLASS_TBL_LGND_TOP_ . " " . $Block . _CLASS_TBL_LGND_BOTTOM_;		break; // top&bottom
 					}
 					
-					unset($A);
+// 					unset($A);
 					$i = 0;
 					if (isset($ADC['tabs'][$CurT]['colswidth'])) {
 						$ListeColWidth = "<colgroup>\r";
@@ -268,7 +270,7 @@ class  RenderTables
 				case "bareContent":
 					$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : One cell content on tab " . $tabName));
 					$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Content length = " . strlen($AD[$CurT][1][1]['cont'] ?? '')));
-					$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Content length = " . substr($AD[$CurT][1][1]['cont'], 0, 1024)));
+// 					$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Content length = " . substr($AD[$CurT][1][1]['cont'], 0, 1024)));
 					$Content .= $AD[$CurT]['1']['1']['cont'];
 					break;
 				}

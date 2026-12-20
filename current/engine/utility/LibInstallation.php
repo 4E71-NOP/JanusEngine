@@ -67,12 +67,6 @@ class LibInstallation
 			$infos['currentListFile'] = $list['name'] . "/" . $infos['currentFileName'];
 			$infos['TabAnalyse'] = array();
 
-			// TODO Remove when all 3 are migrated
-			$this->report[$infos['section']][$infos['currentFileName']]['file'] = $list['name'] . "/" . $infos['currentFileName'];
-			$this->report[$infos['section']][$infos['currentFileName']]['OK'] = 0;
-			$this->report[$infos['section']][$infos['currentFileName']]['WARN'] = 0;
-			$this->report[$infos['section']][$infos['currentFileName']]['ERR'] = 0;
-
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : processing file : `" . $this->report[$infos['section']][$infos['currentFileName']]['file'] . "`"));
 
 			unset($infos['FormattedCommand']);
@@ -184,8 +178,6 @@ class LibInstallation
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : End"));
 	}
 
-	
-	// TODO clean up or recycle this method
 	/**
 	 * Update values in the installation table.
 	 */

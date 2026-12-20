@@ -352,7 +352,7 @@ class InstallPage01
 		unset($tab_);
 		$tab_[$bts->CMObj->getConfigurationEntry('dal')] = " selected ";
 		$T[$t][$l]['1']['cont'] = $bts->I18nTransObj->getI18nTransEntry('DB_dal');
-		// TODO check if using RenderForm does some good
+		// TODO Check if using RenderForm does some good
 		$T[$t][$l]['3']['cont'] = "<select id='form[dal]' name='form[dal]' onChange=\"li.selectMenuBuilder ( 'form[selectedDataBaseType]' , listOfDBSupport[this.value] );\">\r";
 		if ($this->phpSupportEnabled == true) {
 			$T[$t][$l]['3']['cont'] .= "<option value='PHP'		" . $tab_['PHP'] . ">" .		$bts->I18nTransObj->getI18nTransEntry('msdal_php') . "</option>\r";

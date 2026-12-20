@@ -109,6 +109,7 @@ class RenderAdmDashboard
 				. "top:0px; left:0px;'  "
 				. "onClick=\"gr.switchDisplay('AdminControlBG','AdmDashboard', TabsData_AdmGrcd);\"> "
 				. "</div> "
+					
 				. "<div id='AdmDashboard' "
 				. "class ='" . $ThemeDataObj->getThemeName() . "div_AdminControlPanel' "
 				. "style='display:none; visibility:hidden; overflow:hidden; z-index:" . ($infos['module_z_index'] + 2) . "; "
@@ -134,15 +135,23 @@ class RenderAdmDashboard
 
 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnLoad', "\telm.SetAdminSwitchLocation ( 'AdminControlSwitch', " . $numPos . ", " . $ThemeDataObj->getDefinitionValue('admctrl_width') . ", " . $ThemeDataObj->getDefinitionValue('admctrl_height') . ");");
 
-			$cellList = array(
-				1 => array('width' => '25%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '2cm',	'minHeight' => '10cm'),
-				2 => array('width' => '75%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '6cm',	'minHeight' => '10cm'),
-			);
+			// TODO 20261220 - Cleanup
+// 			$cellList = array(
+// 				1 => array('width' => '25%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '2cm',	'minHeight' => '10cm'),
+// 				2 => array('width' => '75%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '6cm',	'minHeight' => '10cm'),
+// 			);
 
 			$n = 1;
-			$Content .= "<table style='width:100%; height:100%; border-spacing:0px; border-collapse:collapse;'>\r"
-				. "<tr style=' padding:0px 0px 5px 0px;'>\r";
-
+			$Content .= "<div id='AdminControlPanel' "
+				. "style='"					
+				. "width:100%; "
+				. "height:100%; "
+				. "display:grid; "
+				. "grid-template-rows: minmax(0, 1fr); "
+				. "grid-template-columns: 20% minmax(0, 1fr); "
+				. "column-gap:5px; "
+				."'>\r";
+			
 			for ($idx = 0; $idx <= 1; $idx++) {
 				$m = $module_tab_adm_[$idx];
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,  'msg' => _LOG_STRING_FRAME_TOP_));
@@ -153,7 +162,8 @@ class RenderAdmDashboard
 
 				$infos['module_name'] = $mn = &$m['module_name'];
 				$Content .= "<!-- _______________________________________ Start " . $mn . " _______________________________________ -->\r"
-					. "<td style='width:" . $cellList[$n]['width'] . "; height:" . $cellList[$n]['height'] . "; min-width:" . $cellList[$n]['minWidth'] . "; min-height:" . $cellList[$n]['minHeight'] . ";'>";
+					. "<div id='adm_dash_" . $mn . "' style='width:inherit;'>"
+						;
 
 				if ($CurrentSetObj->UserObj->hasPermission("admin_default_write_permission") == true) {
 					if ($m['module_deco'] == 1) {
@@ -164,8 +174,6 @@ class RenderAdmDashboard
 					$infos['blockG'] = $infos['block'] . "G";
 					$infos['blockT'] = $infos['block'] . "T";
 					$infos['module'] = $m;
-					$infos['forcedWidth'] = $cellList[$n]['forcedWidth'];
-					$infos['forcedHeight'] = $cellList[$n]['forcedHeight'];
 
 					$ModuleRendererName = $m['module_classname'];
 					if (!class_exists($ModuleRendererName)) {
@@ -188,19 +196,17 @@ class RenderAdmDashboard
 					$Content .= $bts->RenderModuleObj->selectDecoration($infos);
 					$Content .= $ModuleRenderer->render($infos);
 
-					$Content .=
-						"</div>\r"
-						. "</div>\r"
+					$Content .=	"</div>\r"	// Module Ex22 end
+						. "</div>\r"		// Module container end
 						. "<!-- _______________________________________ Fin du module " . $mn . " _______________________________________ -->\r"
 						. "\r\r";
 
 					$n++;
 				}
-				$Content .= "</td>\r";
+				$Content .= "</div>\r";		// adm_dash_<module>
 			}
-			$Content .= "</tr>\r"
-				. "</table>\r"
-				. "</div>\r";
+			$Content .= "</div>\r"			// AdminControlPanel
+					. "</div>\r";			// AdmDashboard
 
 			$bts->segmentEnding(__METHOD__);
 			return $Content;

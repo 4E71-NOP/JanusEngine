@@ -119,8 +119,6 @@ class RenderTabs {
 		
 		for ( $i = 1 ; $i <= $tab_infos['NbrOfTabs'] ; $i++ ) {
 			$type = ( $i == 1 ) ? "up" : "down";
-// 			if ( $i == 1 ) { $type = "up"; }
-// 			else { $type = "down"; }
 			$TabFullName = "TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'];
 			
 			if ( $tab_infos['TabBehavior'] == 1 ) {
@@ -131,8 +129,9 @@ class RenderTabs {
 			}
 			
 			$Block = $ThemeDataObj->getThemeName().$infos['block'];
+			// TODO 20261220 - Check if position relative is necessary (seems not) position:relative; 
 			$Content .= "
-			<div style='position:relative; display:table-cell'>\r
+			<div style='display:table-cell'>\r
 			<div id='".$c_id_a.$i."' class='".$Block."_tab_".$type."_a' style='position:absolute;	left: ".$TabPosDim[$i]['pa']."px; width: ".$TabPosDim[$i]['da']."px; height: ".$HeightABCD."px;'></div>\r
 			<div id='".$c_id_b.$i."' class='".$Block."_tab_".$type."_b' style='position:absolute;	left: ".$TabPosDim[$i]['pb']."px; width: ".$TabPosDim[$i]['db']."px; height: ".$HeightABCD."px;'>
 			<span style='text-align: center; line-height: ".$HeightABCD."px;'>".

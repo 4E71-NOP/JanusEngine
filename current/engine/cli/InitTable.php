@@ -1098,7 +1098,7 @@ self::$InitTable['variable'] = function (&$a) {
 
 //--------------------------------------------------------------------------------
 // For the show command
-// TODO what??????
+// articleS is different from article. So a link must be created.
 self::$InitTable['articles']	= self::$InitTable['article'];
 self::$InitTable['deadlines']	= self::$InitTable['deadline'];
 self::$InitTable['decorations'] = self::$InitTable['decoration'];

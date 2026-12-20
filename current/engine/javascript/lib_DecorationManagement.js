@@ -19,8 +19,8 @@
 //Decoration management functions
 class DecorationManagement {
 	constructor() {
-		this.dbgCalcDeco = 1;
-		this.decoLogSize = true;
+		this.dbgCalcDeco = 0;
+		this.decoLogSize = false;
 		this.decoLogArray = {};
 	}
 
