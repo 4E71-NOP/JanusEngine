@@ -65,55 +65,58 @@ class Template {
 			1,
 			true
 		);
-
-		$Content = "
-			<table style='width:100%; border-spacing: 16px;'>\r
-			<tr>\r
-			<td>
-			<div style='display:block; width:100%; height:100%' 
-				onmouseover=\"this.parentNode.style.backgroundColor='#00000020';\" 
-				onmouseout=\"this.parentNode.style.backgroundColor='transparent';\" 
-				onclick=\"elm.Gebi('confirmCheckboxEdit').checked ^= 1;
-				if (elm.Gebi('confirmCheckboxEdit').checked == 1) { elm.Gebi('".$SB['id']."02').disabled = false; }
-				else { elm.Gebi('".$SB['id']."02').disabled = true; }
-				\">\r
-			";
+		
+		$onMouseEventHover = " "
+			. "onmouseover=\"this.style.backgroundColor='#00000020';\" "
+			. "onmouseout=\"this.style.backgroundColor='transparent';\" ";
+		$onMouseEventClick = " "
+			. "onclick=\"elm.Gebi('confirmCheckboxEdit').checked ^= 1; "
+				. "if (elm.Gebi('confirmCheckboxEdit').checked == 1) { elm.Gebi('".$SB['id']."02').disabled = false; } "
+				. "else { elm.Gebi('".$SB['id']."02').disabled = true; } \" "
+				;
+		$labelStyle = "style='display:block; width:100%; heigth:100%;' ";
+		
+		// TODO 20261223 implement theme unit 
+		$Content = "<div style='margin:0.5cm; display:grid; grid-template-columns: 1fr 1fr; row-gap:32px'>\r"
+			. "<div "
+			. "style='align-content:center' "
+			. $onMouseEventHover . ">\r";
 		
 		switch ( $bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode') ) {
 			case "delete":
-			case "edit":	$Content .= "<input type='checkbox' id='confirmCheckboxEdit' name='formGenericData[modification]'>".$bts->I18nTransObj->getI18nTransEntry('updateConfirm');		break;
-			case "create":	$Content .= "<input type='checkbox' id='confirmCheckboxEdit' name='formGenericData[creation]'>"
-				.$bts->I18nTransObj->getI18nTransEntry('createEditConfirm')
-				."<input type='hidden' name='formGenericData[modification]'		value='on'>\r"
+			case "edit":	
+				$Content .= "<label for='confirmCheckboxEdit' " .$labelStyle . $onMouseEventClick . ">\r"
+					. "<input type='checkbox' id='confirmCheckboxEdit' name='formGenericData[modification]'>\r"
+					. $bts->I18nTransObj->getI18nTransEntry('updateConfirm')
+					. "</label>\r"
+					;
+				break;
+			case "create":	
+				$Content .= "<label for='confirmCheckboxEdit' " .$labelStyle . $onMouseEventClick . ">\r"
+				. "<input type='checkbox' id='confirmCheckboxEdit' name='formGenericData[creation]'>"
+				. $bts->I18nTransObj->getI18nTransEntry('createEditConfirm')
+				. "<input type='hidden' name='formGenericData[modification]'		value='on'>\r"
+				. "</label>\r"
 				;
-			break;
+				break;
 		}
-		$Content .= "
-		</div>\r
-		</td>\r
-		<td align='right'>\r
-		";
-				
-		$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB);
 		
-		$Content .= "</td>\r
-		</tr>\r"
-		."</form>\r
-		
-		<!-- __________Return button__________ -->\r
-		<form ACTION='index.php?' method='post'>\r"
-		.$bts->RenderFormObj->renderHiddenInput(	"formSubmitted"				,	"1")
-		.$bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"	,	"AdminDashboard")
-		.$bts->RenderFormObj->renderHiddenInput(	"formGenericData[mode]"		,	"routing" )
-		.$bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_slug]"		,	$CurrentSetObj->getDataSubEntry ( 'article', 'arti_slug') )
-		.$bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_page]"		,	1 )
-		."
-		<tr>\r
-		<td>\r
-		</td>\r
-		<td align='right'>\r
-		";
-		
+		$Content .= "</div>\r"
+			. "<div style='justify-self:end;'>\r"
+			. $bts->InteractiveElementsObj->renderSubmitButton($SB)
+			. "</div>\r"
+			. "</form>\r"	// Ending update form 
+			. "<div>&nbsp;</div>\r"
+			. "<!-- __________Return button__________ -->\r"
+			. "<div style='justify-self:end;'>\r"
+			. "<form ACTION='index.php?' method='post'>\r"
+			. $bts->RenderFormObj->renderHiddenInput(	"formSubmitted"				,	"1")
+			. $bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"	,	"AdminDashboard")
+			. $bts->RenderFormObj->renderHiddenInput(	"formGenericData[mode]"		,	"routing" )
+			. $bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_slug]"		,	$CurrentSetObj->getDataSubEntry ( 'article', 'arti_slug') )
+			. $bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_page]"		,	1 )
+			;
+
 		$SB = array_merge($SB, $SB = $bts->InteractiveElementsObj->getDefaultSubmitButtonConfig(
 			$infos , 
 			'submit', 
@@ -126,13 +129,11 @@ class Template {
 			1,
 			false)
 		);
-		$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB);
-		
-		$Content .= "</td>\r
-		</tr>\r
-		</form>\r
-		";
-		
+		$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB)
+			. "</form>\r"	// Ending 'return to list' form
+			. "</div>\r"
+			;
+
 		switch ( $bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode') ) {
 			case "delete":
 			case "edit":
@@ -149,45 +150,36 @@ class Template {
 					true)
 				);
 
-				$Content .= "
-				<!-- __________Delete button__________ -->\r
-				<form ACTION='index.php?' method='post'>\r"
-				.$bts->RenderFormObj->renderHiddenInput(	"formSubmitted"						,	"1")
-				.$bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"			,	"AdminDashboard")
-				.$bts->RenderFormObj->renderHiddenInput(	"formCommand1"						,	"DELETE" )
-				.$bts->RenderFormObj->renderHiddenInput(	"formEntity1"						,	"menu" )
-				.$bts->RenderFormObj->renderHiddenInput(	"formGenericData[mode]"				,	"routing" )
-				.$bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_slug]"				,	$CurrentSetObj->getDataSubEntry ( 'article', 'arti_slug') )
-				.$bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_page]"				,	1 )
-				.$bts->RenderFormObj->renderHiddenInput(	$infos['formName']."[selectionId]"	,	$bts->RequestDataObj->getRequestDataSubEntry($infos['formName'], 'selectionId') )
-				."
-				<tr>\r
-				<td>\r
-				<div style='display:block; width:100%; height:100%' 
-				onmouseover=\"this.parentNode.style.backgroundColor='#00000020';\" 
-				onmouseout=\"this.parentNode.style.backgroundColor='transparent';\" 
-				onclick=\"elm.Gebi('confirmCheckboxDelete').checked ^= 1;
-				if (elm.Gebi('confirmCheckboxDelete').checked == 1) { elm.Gebi('".$SB['id']."02').disabled = false; }
-				else { elm.Gebi('".$SB['id']."02').disabled = true; }
-				\">\r
-				<input type='checkbox' id='confirmCheckboxDelete' name='formGenericData[deletion]'>".$bts->I18nTransObj->getI18nTransEntry('deleteConfirm')."
-				</div>\r
-				</td>\r
-				<td align='right'>\r
-				";
-
-				$Content .= $bts->InteractiveElementsObj->renderSubmitButton($SB);
-				
-				$Content .= "
-				</td>\r
-				</tr>\r
-				</form>\r
-				";
+				$Content .= "<!-- __________Delete button__________ -->\r"
+					. "<form ACTION='index.php?' method='post' style='display:contents'>\r"
+					. "<div "
+					. "style='align-content:center' "
+					. $onMouseEventHover . ">\r"
+					. $bts->RenderFormObj->renderHiddenInput(	"formSubmitted"						,	"1")
+					. $bts->RenderFormObj->renderHiddenInput(	"formGenericData[origin]"			,	"AdminDashboard")
+					. $bts->RenderFormObj->renderHiddenInput(	"formCommand1"						,	"DELETE" )
+					. $bts->RenderFormObj->renderHiddenInput(	"formEntity1"						,	"menu" )
+					. $bts->RenderFormObj->renderHiddenInput(	"formGenericData[mode]"				,	"routing" )
+					. $bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_slug]"				,	$CurrentSetObj->getDataSubEntry ( 'article', 'arti_slug') )
+					. $bts->RenderFormObj->renderHiddenInput(	"newRoute[arti_page]"				,	1 )
+					. $bts->RenderFormObj->renderHiddenInput(	$infos['formName']."[selectionId]"	,	$bts->RequestDataObj->getRequestDataSubEntry($infos['formName'], 'selectionId') )
+					. "<label for='confirmCheckboxDelete' " . $labelStyle 
+						. "onclick=\"elm.Gebi('confirmCheckboxDelete').checked ^= 1; "
+						. "if (elm.Gebi('confirmCheckboxDelete').checked == 1) { elm.Gebi('".$SB['id']."02').disabled = false; } "
+						. "else { elm.Gebi('".$SB['id']."02').disabled = true; } \" "
+					. ">\r"
+					. "<input type='checkbox' id='confirmCheckboxDelete' name='formGenericData[deletion]'>\r"
+					. $bts->I18nTransObj->getI18nTransEntry('deleteConfirm')
+					. "</label>\r"
+					. "</div>\r"
+					. "<div style='justify-self:end;'>\r" 
+					. $bts->InteractiveElementsObj->renderSubmitButton($SB)
+					. "</form>\r" 
+					. "</div>\r";
 				break;
 		}
-		
-		
-		$Content .= "</table>\r";
+
+		$Content .= "</div>\r";
 		$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : End"));
 		return $Content;
 		

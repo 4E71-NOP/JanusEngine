@@ -29,15 +29,9 @@ class GlobalReport {
 			divGR.style.display = 'block';
 
 			dm.UpdateAllDecoModule(TabInfoModule);
-			tm.TabsResize(Tabs);
 			
 			divGR.style.left = Math.floor((window.innerWidth - divGR.clientWidth) / 2) + "px";
 			divGR.style.top = Math.floor(((window.innerHeight - divGR.clientHeight) / 2) + window.scrollY) + "px";
-
-			// clean up 20260523
-			// Height 100% is enough
-			// let bodySizes = document.body.getBoundingClientRect();
-			// divBG.style.height = Math.ceil(bodySizes.bottom + 32) + 'px';
 
 			l.Log[this.dbgGr](document.body.getBoundingClientRect());
 

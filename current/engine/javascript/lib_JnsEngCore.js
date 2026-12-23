@@ -328,8 +328,8 @@ class ElementHandling {
 	 */
 	SwitchDisplay(DivID, displayType = 'block') {
 		var obj = this.Gebi(DivID).style;
-		(obj.visibility == 'visible') ? obj.visibility = 'hidden' : obj.visibility = 'visible';
-		(obj.display != 'none') ? obj.display = 'none' : obj.display = displayType;
+		obj.visibility = (obj.visibility == 'visible') ? 'hidden' : 'visible';
+		obj.display = (obj.display != 'none') ? 'none' : displayType;
 	}
 
 	/**

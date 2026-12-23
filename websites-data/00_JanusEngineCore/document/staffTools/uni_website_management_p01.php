@@ -256,10 +256,8 @@ $i++;
 $arr = $bts->RenderFormObj->getCheckboxArray('', '', $infos['block']);
 $dbquery = $bts->SDDMObj->query("SELECT * FROM ".$SqlTableListObj->getSQLTableName('language').";");
 while ($dbp = $bts->SDDMObj->fetch_array_sql($dbquery)) {
-	// TODO Check use of $B
-	$B = "";
-	if ( $langList[$dbp['lang_id']]['support'] == 1 ) { $B = " checked"; }
-
+	$arr['checked'] = "";
+	if ( $langList[$dbp['lang_id']]['support'] == 1 ) { $arr['checked'] = " checked"; }
 	$arr['idAndName'] = "formTarget2[".$dbp['lang_639_3']."]";
 	$T['Content'][$Tab][$i][$j]['cont'] = $bts->RenderFormObj->renderCheckbox($arr);		$j++;
 	$T['Content'][$Tab][$i][$j]['cont'] = $dbp['lang_original_name'];						$j++;
@@ -298,6 +296,9 @@ $T['Content'][$Tab]['1']['2']['cont'] .= "</select>";
 //
 //
 // --------------------------------------------------------------------------------------------
+$infos['Height'] = 100; // in mm
+$infos['Unit'] = "mm"; // in case the theme has a different unit.
+
 $T['ContentInfos'] = $bts->RenderTablesObj->getDefaultDocumentConfig($infos, 0, 5); // 13
 $T['ContentCfg']['tabs'] = array(
 		1	=>	$bts->RenderTablesObj->getDefaultTableConfig(4,2,2),

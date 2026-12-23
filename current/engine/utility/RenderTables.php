@@ -23,6 +23,7 @@ class  RenderTables
 	private static $Instance = null;
 	private $javascriptAlreadyIncluded = false;
 
+	private $Dimension = array();
 	private function __construct() {}
 
 	/**
@@ -62,11 +63,16 @@ class  RenderTables
 		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		error_reporting(0);
-
+		
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " Start"));
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => "infos = " . $bts->StringFormatObj->arrayToString($infos) ));
 
 		$Content = "<!-- Render Table Begin -->\r"
-			. "<div style='width:100%; max-height:100%'>\r";
+			. "<div "
+			. "style='"
+				. "display:grid; "
+				. "grid-template-rows: minmax(32px, auto) auto; "
+			."'>\r";
 		if ($T['ContentInfos']['NbrOfTabs'] == 0) {
 			$T['ContentInfos']['NbrOfTabs'] = 1;
 		}
@@ -89,26 +95,45 @@ class  RenderTables
 		// $CurC = Current Cell
 		$ADC = &$T['ContentCfg'];
 		$AD = &$T['Content'];
-		$tab_infos = &$T['ContentInfos'];
-		$tab_infos['HighLightTypeBackup'] = $tab_infos['HighLightType'];
-		
+		$CI = &$T['ContentInfos'];
+		$CI['HighLightTypeBackup'] = $CI['HighLightType'];
+
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " A dataset is on the bench. Let's get to work!"));
 		$Block = $CurrentSetObj->ThemeDataObj->getThemeName() . $infos['block'];
-		$Height = ($tab_infos['Height'] > 0) ? "height:" . $tab_infos['Height'] . "px; " : "";
-		$TableWidth = ($tab_infos['Width'] - 32);
-		$visibility = ($infos['initial_visibility']) ? $infos['initial_visibility'] : "visible";
+
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => " CI = " . $bts->StringFormatObj->arrayToString($CI) ));
+
+		$this->Dimension = array(
+			"Height"	=>	($CI['Height']		> 0) ? array("css" => "height",		"val" => $CI['Height'])		: array("css" => "","val" => 0),
+			"Width"		=>	($CI['Width']		> 0) ? array("css" => "width",		"val" => $CI['width'])		: array("css" => "","val" => 0),
+			"MinWidth"	=>	($CI['MinWidth']	> 0) ? array("css" => "max-width",	"val" => $CI['MinWidth'])	: array("css" => "","val" => 0),
+			"MaxWidth"	=>	($CI['MaxWidth']	> 0) ? array("css" => "max-width",	"val" => $CI['MaxWidth'])	: array("css" => "","val" => 0),
+			"MinHeight"	=>	($CI['MinHeight']	> 0) ? array("css" => "min-height",	"val" => $CI['MinHeight'])	: array("css" => "","val" => 0),
+			"MaxHeight"	=>	($CI['MaxHeight']	> 0) ? array("css" => "max-height",	"val" => $CI['MaxHeight'])	: array("css" => "","val" => 0),
+			"Unit"		=>	$CI['Unit'],
+		);
 		
-		if ($tab_infos['EnableTabs'] != 0) {
-			$Content .= "<div id='AD_" . $tab_infos['GroupName'] . "_" . $tab_infos['DocumentName'] 
+		if ( $this->Dimension['MinHeight']['val'] > 0 )	{if ($this->Dimension['Height']['val'] < $this->Dimension['MinHeight']['val'] )	{ $this->Dimension['Height']['val'] = $this->Dimension['MinHeight']['val']; }	}
+		if ( $this->Dimension['MaxHeight']['val'] > 0 )	{if ($this->Dimension['Height']['val'] > $this->Dimension['MaxHeight']['val'] )	{ $this->Dimension['Height']['val'] = $this->Dimension['MaxHeight']['val']; }	}
+		if ( $this->Dimension['MinWidth']['val'] > 0 )	{if ($this->Dimension['Width']['val']  < $this->Dimension['MinWidth']['val'] )	{ $this->Dimension['Width']['val']  = $this->Dimension['MinWidth']['val'];  }	}
+		if ( $this->Dimension['MaxWidth']['val'] > 0 )	{if ($this->Dimension['Width']['val']  > $this->Dimension['MaxWidth']['val'] )	{ $this->Dimension['Width']['val']  = $this->Dimension['MaxWidth']['val'];  }	}
+		
+		$TableWidth	= $this->Dimension['Width'];
+		$visibility	= ($infos['initial_visibility']) ? $infos['initial_visibility'] : "visible";
+
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => "CI = " . $bts->StringFormatObj->arrayToString($this->Dimension) ));
+		
+		if ($CI['EnableTabs'] != 0) {
+			$Content .= "<div id='AD_" . $CI['GroupName'] . "_" . $CI['DocumentName'] 
 			. "' class='" . $Block . "_tabFrame' "
-			."style='position:absolute; width:100%; padding:0px; margin:0px;" . $Height . "' >\r"; // overflow:hidden;
+				."style='padding:0px; margin:0px;' >\r";
 		}
 
 		// --------------------------------------------------------------------------------------------
 		//
 		//	Display
 		//
-		for ($CurT = 1; $CurT <= $tab_infos['NbrOfTabs']; $CurT++) {
+		for ($CurT = 1; $CurT <= $CI['NbrOfTabs']; $CurT++) {
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Start of tab :" . $CurT));
 			
 			// If a tab contains only 1 line and only 1 column, it's not necessary to create a table.
@@ -118,11 +143,11 @@ class  RenderTables
 			}
 
 			$visibility = ($CurT > 1) ? "visibility:hidden; display:none;" : "visibility:visible; display:contents;";
-			$tabName = $tab_infos['GroupName'] . "_" . $tab_infos['DocumentName'] . $CurT;
+			$tabName = $CI['GroupName'] . "_" . $CI['DocumentName'] . $CurT;
 
 			// EnableTabs means several tabs.
-			if ($tab_infos['EnableTabs'] != 0) {
-				$Content .= "<div id='" . $tabName . "' class='" . $Block . "_Table01' style='position:absolute; display:block; overflow:auto; " . $visibility . " width:100%; " . $Height . "'>\r"; // "overflow:auto;'>\r";
+			if ($CI['EnableTabs'] != 0) {
+				$Content .= "<div id='" . $tabName . "' class='" . $Block . "_Table01' style='display:block; overflow:auto; " . $visibility . " " . $this->getDim('MaxHeight') . " " . $this->getDim('Height') . "'>\r"; // "overflow:auto;'>\r";
 			}
 			
 			switch ($mode){
@@ -157,10 +182,10 @@ class  RenderTables
 						// 				$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "ADC['tabs'][".$CurT."]['NbrOfLines']=".$ADC['tabs'][$CurT]['NbrOfLines']."; HighLightType=".$ADC['tabs'][$CurT]['HighLightType'])." ");
 						// 				$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . "ADC"));
 						if (isset($ADC['tabs'][$CurT]['HighLightType'])) {
-							$tab_infos['HighLightType'] = $ADC['tabs'][$CurT]['HighLightType'];
+							$CI['HighLightType'] = $ADC['tabs'][$CurT]['HighLightType'];
 						}
 		
-						$Content .= "<table class='" . $Block . _CLASS_TABLE01_ . " " . $ADC['tabs'][$CurT]['legendClasses'] . "' style='width:100%; empty-cells: show;'>\r" . $ListeColWidth; //table-layout: fixed; overflow:hidden;
+						$Content .= "<table class='" . $Block . _CLASS_TABLE01_ . " " . $ADC['tabs'][$CurT]['legendClasses'] . "' style='width:100%; empty-cells: show; overflow-wrap: anywhere;'>\r" . $ListeColWidth; //table-layout: fixed; overflow:hidden;
 		
 						if (isset($AD[$CurT]['caption']['cont'])) {
 							if (isset($AD[$CurT]['caption']['class'])) {
@@ -178,7 +203,7 @@ class  RenderTables
 								$Content .= "<thead>\r";
 							}
 							if ($CurL == $ADC['tabs'][$CurT]['tbodyD']) {
-								$Content .= "<tbody style='display:block; width:100%; height:" . ($tab_infos['Height'] - 64) . "px; overflow-y:scroll;'>\r";
+								$Content .= "<tbody style='display:block; width:100%; " . $this->getDim('Height') . "; overflow-y:scroll;'>\r";
 							}		//display:block;
 							if ($CurL == $ADC['tabs'][$CurT]['tfootD']) {
 								$Content .= "<tfoot>\r";
@@ -186,13 +211,13 @@ class  RenderTables
 		
 							$table_tr_height_value = $CurrentSetObj->ThemeDataObj->getThemeBlockEntry($infos['blockT'], "table_tr_height");
 							if (empty($table_tr_height_value)) { $table_tr_height_value = _TABLE_TR_HEIGHT_; } // Fail safe
-							$table_tr_height = "height:" . $table_tr_height_value . "px;";
+							$table_tr_height = "min-height:" . $table_tr_height_value . $CurrentSetObj->ThemeDataObj->getThemeBlockEntry($infos['blockT'], "main-unit") .";";
 		
 							$trLink = "";
 							if (isset($AD[$CurT][$CurL]['link'])) {
 								$trLink = "onclick=\"document.location = '" . $AD[$CurT][$CurL]['link'] . "';\"";
 							}
-							if ($tab_infos['HighLightType'] == 1) {
+							if ($CI['HighLightType'] == 1) {
 								$strTR = "<tr style='vertical-align:middle; " . $table_tr_height . "' " . $trLink . " >\r";
 							} else {
 								$strTR = "<tr style='vertical-align:middle; " . $table_tr_height . "' " . $trLink . " >\r";
@@ -264,7 +289,7 @@ class  RenderTables
 						}
 						$Content .= "</table>\r";
 					}
-					$tab_infos['HighLightType'] = $tab_infos['HighLightTypeBackup'];
+					$CI['HighLightType'] = $CI['HighLightTypeBackup'];
 					break;
 					
 				case "bareContent":
@@ -275,13 +300,13 @@ class  RenderTables
 					break;
 				}
 				
-				if ($tab_infos['EnableTabs'] != 0) {
+				if ($CI['EnableTabs'] != 0) {
 					$Content .= "</div>\r";
 				}
 				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : End of tab :" . $CurT));
 		}
 
-		if ($tab_infos['EnableTabs'] != 0) {
+		if ($CI['EnableTabs'] != 0) {
 			$Content .= "</div>\r";
 		}
 
@@ -292,8 +317,8 @@ class  RenderTables
 		);
 		$Content .= "</div>\r<!-- Render Table End -->\r";
 
-		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$tab_infos['RenderMode']:" . $tab_infos['RenderMode']));
-		switch ($tab_infos['RenderMode']) {
+		$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : \$tab_infos['RenderMode']:" . $CI['RenderMode']));
+		switch ($CI['RenderMode']) {
 			case 0:
 				echo ($Content);
 				unset($Content);
@@ -308,7 +333,21 @@ class  RenderTables
 	}
 
 	/**
-	 * Returns an array with default values for renderTable->render()
+	 * Returns an array with default values for renderTable->render()<br>
+	 * <br>
+	 * the argument <b>$infos</b> must contain at least : <br>
+	 * 	- blockT as the block number for text in the theme.<br>
+	 * <br>
+	 * Optionnal<br> 
+	 * 	- MinHeight as the minimum height of the visible table content.<br>
+	 * 	- MaxHeight as the maximum height of the visible table content.<br>
+	 * 	- MinWidth as the maximum width of the visible table content.<br>
+	 * 	- MaxWidth as the maximum width of the visible table content.<br>
+	 * 	- GroupName as the name used for id. Default 'g'.<br>
+	 * 	- CellName as the name used for id. Default 'c'.<br>
+	 * 	- DocumentName as the name used for id. Default 'd'.<br>
+	 *  - Unit as the unit that should be used instead of the theme one. All width and height in the table will use it. Default '1fr'<br>  
+	 * 
 	 * @param array $infos
 	 * @param number $lines
 	 * @param number $NbrOfTabs
@@ -331,18 +370,43 @@ class  RenderTables
 			"TabBehavior"		=> $TabBehavior,
 			"RenderMode"		=> 1,
 			"HighLightType"		=> $HighLightType,
-			"Height"			=> $lines * $table_tr_height,		// default
-			"Width"				=> 960, // Minimum size (we don't have theme_module_internal_width any more)
-			"GroupName"			=> "l",
-			"CellName"			=> "c",
-			"DocumentName"		=> "d",
+
+			"Height"			=> (isset($infos['Height']) && $infos['Height'] > 0) ? $infos['Height'] : ($lines * $table_tr_height), 
+			"MinHeight"			=> (isset($infos['MinHeight']) && $infos['MinHeight'] > 0) ? $infos['MinHeight'] : 0,
+			"MaxHeight"			=> (isset($infos['MaxHeight']) && $infos['MaxHeight'] > 0) ? $infos['MaxHeight'] : 0,
+			"MinWidth"			=> (isset($infos['MinWidth']) && $infos['MinWidth'] > 0) ? $infos['MinWidth'] : 0,
+			"MaxWidth"			=> (isset($infos['MaxWidth']) && $infos['MaxWidth'] > 0) ? $infos['MaxWidth'] : 0,
+			"Unit"				=> (isset($infos['Unit']) && strlen($infos['Unit'] && '') > 0) ? $infos['Unit'] : $CurrentSetObj->ThemeDataObj->getThemeBlockEntry($infos['blockT'], "main_unit"),
+
+			"GroupName"			=> (isset($infos['GroupName']) && strlen($infos['GroupName'] && '') > 0) ? $infos['GroupName'] : "l",
+			"CellName"			=> (isset($infos['CellName']) && strlen($infos['CellName'] && '') > 0) ? $infos['CellName'] : "c",
+			"DocumentName"		=> (isset($infos['DocumentName']) && strlen($infos['DocumentName'] && '') > 0) ? $infos['DocumentName'] : "d",
+			
 		);
 		for ($i = 1; $i <= $NbrOfTabs; $i++) {
 			$tab["tabTxt" . $i] = $bts->I18nTransObj->getI18nTransEntry($TabTxt . $i);
 		}
 		return $tab;
 	}
-
+	
+	/**
+	 * Return the desire'd element of the array concatenated with the unit.
+	 *  
+	 * @param string $elm
+	 * @return string
+	 */	
+	private function getDim($elm) {
+		$bts = BaseToolSet::getInstance();
+		if (isset($this->Dimension[$elm]['val']) && $this->Dimension[$elm]['val'] > 0) {
+			$str = $this->Dimension[$elm]['css'] . ":" . $this->Dimension[$elm]['val'] . $this->Dimension['Unit'] . ";";
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " Element " . $elm . " is rendered as '" . $str . "'"));				
+			return $str;
+		} else {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " Nothing found for element " . $elm));
+			return "";
+		}
+	}
+	
 	/**
 	 * Update the tabs titles with the I18n fresh data
 	 * @param array $ContentInfos
@@ -374,4 +438,32 @@ class  RenderTables
 			)
 		);
 	}
+
+	/**
+	 * Render a grid of divs using provided information
+	 * 
+	 *  - colSizeDistribution as a CSS defining the column size. Like "3fr 1fr"<br>
+	 *  - contents/style as a CSS defning the style of the div.<br>
+	 *  - contents/payload as the content itself.<br>
+	 *  
+	 *   
+	 * @param array $infos
+	 * @return string
+	 */
+	public function renderDivGrid($infos) {
+		// infos nCols, nRows, Contents
+		
+		$Content = "<div style:'display:grid; grid-template-columns:". $infos['colSizeDistribution'] . ";";
+
+		foreach ($infos['contents'] as $A) {
+			$Content .= "<div ";
+			if (strlen($A['style'] ?? '') > 0 ) { $Content .= $A['style']; }
+			$Content .= ">\r" . $A['payload'] . "</div>\r";
+		}
+
+		$Content .= "</div>\r";
+		
+		return $Content;
+	}
+	
 }

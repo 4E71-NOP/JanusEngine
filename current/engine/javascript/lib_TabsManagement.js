@@ -102,14 +102,14 @@ class TabsManagement {
 		}
 	}
 
+	/**
+	 * Deprecated The use of display:grid is prefered now.
+	 */
 	TabsResize(Table) {
 		let te = Table.elements;
 		let h = elm.Gebi(Table.hostDiv);
 		let hostSize = Number(h.parentElement.offsetWidth);
 
-//		let cs = getComputedStyle(h.parentElement);
-//		let hostSize = (h.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
-				
 		h.style.width = hostSize + 'px';
 
 		let n = Number(Table.tabsNbr);
@@ -123,9 +123,6 @@ class TabsManagement {
 			'Table.hostDiv:' + Table.hostDiv +
 			'; hostSize:' + hostSize +
 			'; hostClientWidth:' + h.offsetWidth +
-//			'; hostOffsetWidth:' + cs.offsetWidth +
-//			'; cs.paddingLeft:' + cs.paddingLeft +
-//			'; cs.paddingRight:' + cs.paddingRight +
 			'; tabFullSize:' + tabFullSize +
 			'; tabFullSize*n:' + (tabFullSize * n) +
 			'; Table.tabsNbr:' + n +

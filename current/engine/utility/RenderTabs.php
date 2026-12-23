@@ -69,7 +69,6 @@ class RenderTabs {
 	}
 
 	public function render($infos, $T) {
-		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$ThemeDataObj = $CurrentSetObj->ThemeDataObj;
 		
@@ -78,7 +77,6 @@ class RenderTabs {
 // 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => "ContentCfg = " . $bts->StringFormatObj->arrayToString($contentCfg) ));
 		
 		
-		$pv= array();
 		$widthA = $ThemeDataObj->getThemeBlockEntry($infos['blockT'], 'tab_a_width');
 		$widthC = $ThemeDataObj->getThemeBlockEntry($infos['blockT'], 'tab_c_width');
 		$widthB = floor(($tab_infos['Width']-(($widthA+$widthC)*$tab_infos['NbrOfTabs'])) / $tab_infos['NbrOfTabs']);
@@ -95,9 +93,9 @@ class RenderTabs {
 		$tab['1'] = "visible";	$tab['2'] = "hidden";
 		$tab['3'] = $tab['4'] = $tab['5'] = $tab['6'] = $tab['7'] = $tab['8'] = $tab['9'] = $tab['10'] = &$tab['2'];
 		
-		// $class = $ThemeDataObj->getThemeName().$infos['block']."_t2 ";//.theme_princ_B01_t1
-		// $Content = "<div id='table_".$tab_infos['GroupName']."' class='".$class."' style='height:".($HeightABCD)."px'>\r";
-		$Content = "<div id='table_".$tab_infos['GroupName']."' style='height:".($HeightABCD)."px'>\r";
+		$Content = "<div id='table_" . $tab_infos['GroupName'] . "' "
+			. "style='display:grid; grid-auto-flow: column; grid-auto-columns: auto' "
+			. ">\r";
 		
 		$TabPosDim = array();
 		for ( $i = 1 ; $i <= $tab_infos['NbrOfTabs'] ; $i++ ) {
@@ -122,33 +120,36 @@ class RenderTabs {
 			$TabFullName = "TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'];
 			
 			if ( $tab_infos['TabBehavior'] == 1 ) {
-				$onMouseOverOut = "
-			onmouseover=\"javascript:tm.TabStyleManagement ( 0 , 0 , ".$TabFullName." , '".$tab_infos['GroupName']."' , '".$tab_infos['DocumentName']."', ".$i." );\"
-			 onmouseout=\"javascript:tm.TabStyleManagement ( 0 , 1 , ".$TabFullName." , '".$tab_infos['GroupName']."' , '".$tab_infos['DocumentName']."', ".$i." );\"
-			";
+				$onMouseOverOut = "" 
+				. "onmouseover=\"javascript:tm.TabStyleManagement ( 0 , 0 , ".$TabFullName." , '".$tab_infos['GroupName']."' , '".$tab_infos['DocumentName']."', ".$i." );\" "
+				. "onmouseout=\"javascript:tm.TabStyleManagement ( 0 , 1 , ".$TabFullName." , '".$tab_infos['GroupName']."' , '".$tab_infos['DocumentName']."', ".$i." );\"	";
 			}
 			
 			$Block = $ThemeDataObj->getThemeName().$infos['block'];
-			// TODO 20261220 - Check if position relative is necessary (seems not) position:relative; 
-			$Content .= "
-			<div style='display:table-cell'>\r
-			<div id='".$c_id_a.$i."' class='".$Block."_tab_".$type."_a' style='position:absolute;	left: ".$TabPosDim[$i]['pa']."px; width: ".$TabPosDim[$i]['da']."px; height: ".$HeightABCD."px;'></div>\r
-			<div id='".$c_id_b.$i."' class='".$Block."_tab_".$type."_b' style='position:absolute;	left: ".$TabPosDim[$i]['pb']."px; width: ".$TabPosDim[$i]['db']."px; height: ".$HeightABCD."px;'>
-			<span style='text-align: center; line-height: ".$HeightABCD."px;'>".
-			$tab_infos["tabTxt".$i] . "</span></div>\r
-			<div id='".$c_id_c.$i."' class='".$Block."_tab_".$type."_c' style='position:absolute;	left: ".$TabPosDim[$i]['pc']."px; width: ".$TabPosDim[$i]['dc']."px; height: ".$HeightABCD."px;'></div>\r
-					
-			<div id='".$c_id_d.$i."' style='position: absolute;	left: ".$TabPosDim[$i]['pa']."px; width: ".$TabPosDim[$i]['dd']."px; height: ".$HeightABCD."px;'
-			onClick=\"javascript:tm.TabStyleManagement ( 1 , 0 , ".$TabFullName.", '".$tab_infos['GroupName']."','".$tab_infos['DocumentName']."', ".$i." );" . ((strlen($contentCfg[$i]['onClickExec'] ?? '') > 0) ? $contentCfg[$i]['onClickExec'] : '' ) ."\"
-			".$onMouseOverOut."
-			></div>\r
-			</div>\r
-			";
+
+			$Content .= 
+			"<div id='tabgroup_" . $tab_infos['GroupName'] . "_" . $i . "' "
+				. "style='"
+					. "display:grid; "
+					. "grid-template-columns:" . $TabPosDim[$i]['da'] . "px minmax(0, auto) " . $TabPosDim[$i]['dc'] . "px; "
+					. "grid-template-rows:" . $HeightABCD . "px; "
+					. "grid-row:1; grid-column:" . $i . "; "
+				. "' "
+			. ">\r"  
+				. "<div id='" . $c_id_a . $i . "' class='" . $Block . "_tab_" . $type . "_a' style='table_AdmGr:" . $TabPosDim[$i]['da'] . "px; height:" . $HeightABCD . "px;'>\r</div>\r" 
+				. "<div id='" . $c_id_b . $i . "' class='" . $Block . "_tab_" . $type . "_b' style='height:" . $HeightABCD . "px;'>\r"
+					. "<span style='text-align:center; line-height:" . $HeightABCD . "px;'>" . $tab_infos["tabTxt" . $i] . "</span>\r"
+				. "</div>\r"
+				. "<div id='" . $c_id_c . $i . "' class='" . $Block . "_tab_" . $type . "_c' style='width:" . $TabPosDim[$i]['dc'] . "px; height:" . $HeightABCD . "px;'>\r</div>\r"
+			. "</div>\r"	// Closing group
+			. "<div id='" . $c_id_d . $i . "' style='height: " . $HeightABCD . "px; grid-row:1; grid-column:" . $i . ";' "
+				. "onClick=\"javascript:tm.TabStyleManagement ( 1 , 0 , " . $TabFullName . ", '" . $tab_infos['GroupName'] . "','" . $tab_infos['DocumentName'] . "', " . $i . " );" . ((strlen($contentCfg[$i]['onClickExec'] ?? '') > 0) ? $contentCfg[$i]['onClickExec'] : '') . "\" "
+				. $onMouseOverOut
+			. ">\r</div>\r"	// Closing overlay
+			;
 		}
 		
-		$Content .= "
-	</div>\r
-	";
+		$Content .= "</div>\r";	// Closing tabbar
 		
 		$JavaScriptTable = "\rvar TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName']." = {\r
 		'hostDiv' : 'table_".$tab_infos['GroupName']."',
@@ -183,8 +184,6 @@ class RenderTabs {
 		$GeneratedScriptObj = $CurrentSetObj->GeneratedScriptObj;
 		$GeneratedScriptObj->insertString('JavaScript-Init', "var tm = new TabsManagement();");
 		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\ttm.InitTabs (TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'].");");
-		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\ttm.TabsResize (TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'].");");
-		$GeneratedScriptObj->insertString('JavaScript-OnResize', "\ttm.TabsResize (TabsData_".$tab_infos['GroupName'].$tab_infos['CellName'].$tab_infos['DocumentName'].");");
 		$GeneratedScriptObj->insertString('JavaScript-Data', $JavaScriptTable);
 
 		switch ( $tab_infos['RenderMode'] ) {

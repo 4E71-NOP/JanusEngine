@@ -78,7 +78,6 @@ class InteractiveElements {
 			"mode"				=> $mode,
 			"size" 				=> $size,
 			"disabled"			=> $disabled,
-//			"lastSize"			=> 0,
 		);
 		return ($tab);
 	}
@@ -108,13 +107,12 @@ class InteractiveElements {
 			$animation = " onmouseover=\"elm.ButtonHover('".$infos['id']."', '".$infos['hoverStyle']."');\" onmouseout=\"elm.ButtonHover('".$infos['id']."', '".$infos['initialStyle']."');\" ";
 		}
 		$bareTableClass = $ThemeDataObj->getThemeName()."bareTable";
-		$Content = "
-		<div id='interactiveElements_" . $infos['id'] . "' style='display:block'>
-		<table class='".$bareTableClass."' style='margin-left:auto; margin-right:auto;'>\r 
-		<tr>\r
-		<td			id='".$infos['id']."01' class='".$infos['initialStyle']."01' ".$animation."></td>\r
-		<td><input	id='".$infos['id']."02' class='".$infos['initialStyle']."02' ".$animation." 
-		type='".$infos['type']."' value=\"".$infos['message']."\" ";
+		$Content = "<div id='interactiveElements_" . $infos['id'] . "' style='display:block'>\r"
+		. "<table class='".$bareTableClass."' style='margin-left:auto; margin-right:auto;'>\r" 
+		. "<tr>\r"
+		. "<td			id='".$infos['id']."01' class='".$infos['initialStyle']."01' ".$animation."></td>\r"
+		. "<td><input	id='".$infos['id']."02' class='".$infos['initialStyle']."02' ".$animation." "
+		. "type='".$infos['type']."' value=\"".$infos['message']."\" ";
 		if ( strlen($infos['onclick']) > 0 ) { $Content .= " onclick=\"".$infos['onclick']."\" "; }
 		$Content .= " style='";
 		switch ($infos['mode'] == 1) {
@@ -133,12 +131,12 @@ class InteractiveElements {
 		$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : '".$infos['message']."' , infos['disabled']=".$infos['disabled']));
 		// $bts->LMObj->restoreVectorSystemLogLevel();
 
-		$Content .= "border:0px; padding:0px; margin:0px'"
+		$Content .= "border:0px; padding:0px; margin:0px' "
 		.(($infos['disabled'] == true) ? " disabled='disabled'" : " ")
-		."></td>\r
-		<td id='".$infos['id']."03' class='".$infos['initialStyle']."03' ".$animation."></td>\r
-		</tr>\r
-		</table>\r"
+		. "></td>\r"
+		. "<td id='".$infos['id']."03' class='".$infos['initialStyle']."03' ".$animation."></td>\r"
+		. "</tr>\r"
+		. "</table>\r"
 		. "</div>\r"		// interactiveElements 
 		;
 		unset ( $ThemeDataObj);
@@ -209,7 +207,6 @@ class InteractiveElements {
 		$X = $ThemeDataObj->getThemeBlockEntry($infos['blockT'], 'icon_width');
 		$Y = $ThemeDataObj->getThemeBlockEntry($infos['blockT'], 'icon_height');
 		
-		// 			<span class='".$Block."_lien ".$Block."_t3' Onclick=\"SDFTabRepCourant ( ".$i['table']." , ".$i['table']." , 'selecteur_de_fichier_dynamique' ); elm.FillScreenDiv('selecteur_de_fichier_FondNoir', 1 ); elm.SwitchDisplayCenter('selecteur_de_fichier_cadre')\">\r
 		if ( !isset($i['update']) ) { $i['update'] = 0;} //default
 		
 		$content_A = "
