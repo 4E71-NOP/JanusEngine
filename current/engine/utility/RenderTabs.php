@@ -94,8 +94,12 @@ class RenderTabs {
 		$tab['3'] = $tab['4'] = $tab['5'] = $tab['6'] = $tab['7'] = $tab['8'] = $tab['9'] = $tab['10'] = &$tab['2'];
 		
 		$Content = "<div id='table_" . $tab_infos['GroupName'] . "' "
-			. "style='display:grid; grid-auto-flow: column; grid-auto-columns: auto' "
-			. ">\r";
+			. "style='display:grid; "
+				. "grid-auto-flow:column; "
+				. "grid-auto-columns:auto; "
+				. "position:sticky; "
+				. "top:0; "
+			. "'>\r";
 		
 		$TabPosDim = array();
 		for ( $i = 1 ; $i <= $tab_infos['NbrOfTabs'] ; $i++ ) {
@@ -134,8 +138,7 @@ class RenderTabs {
 					. "grid-template-columns:" . $TabPosDim[$i]['da'] . "px minmax(0, auto) " . $TabPosDim[$i]['dc'] . "px; "
 					. "grid-template-rows:" . $HeightABCD . "px; "
 					. "grid-row:1; grid-column:" . $i . "; "
-				. "' "
-			. ">\r"  
+					. "'>\r"  
 				. "<div id='" . $c_id_a . $i . "' class='" . $Block . "_tab_" . $type . "_a' style='table_AdmGr:" . $TabPosDim[$i]['da'] . "px; height:" . $HeightABCD . "px;'>\r</div>\r" 
 				. "<div id='" . $c_id_b . $i . "' class='" . $Block . "_tab_" . $type . "_b' style='height:" . $HeightABCD . "px;'>\r"
 					. "<span style='text-align:center; line-height:" . $HeightABCD . "px;'>" . $tab_infos["tabTxt" . $i] . "</span>\r"
