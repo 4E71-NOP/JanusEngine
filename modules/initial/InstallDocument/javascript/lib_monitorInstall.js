@@ -158,7 +158,6 @@ class LibMonitorInstall {
 		l.Log[this.dbgMonitorFonction]('monitorToggleDisplay has been called');
 		elm.Gebi('layout_monitor').style.display = 'block';
 		elm.Gebi('layout_monitor').style.visibility = 'visible';
-		dm.UpdateAllDecoModule(TabInfoModule);
 	}
 
 

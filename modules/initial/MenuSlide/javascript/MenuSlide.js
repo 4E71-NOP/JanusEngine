@@ -47,22 +47,17 @@ class MenuSlide {
 		l.Log[dbgMenu]("MenuSlide.initialization / currentMenu:'" + this.currentMenu + "', menu_id:'" + this.menu_id + "', themeName:'" + this.themeName + "', block:'" + this.block + "'");
 
 		for (let n = 1; n <= this.maxMenuLevel; n++) { this.md[n] = elm.Gebi(menuDivName + n); }
-		elm.Gebi('menuSlide').parentNode.style.overflow = 'hidden';
+		//elm.Gebi('menuSlide').parentNode.style.overflow = 'hidden';
 
 		// Sets the menu level/branch on the article at hand
 		if (this.locateMenuId(this.EntryPoint) == true) {
 			if (this.level > 1) {
-				this.md[1].classList.toggle('moveIn'); // The first one has a moveIn by default
 				this.level--;		// We know level will get +1;
 				this.slideDeeper(this.currentMenu);
 			}
 			l.Log[dbgMenu]("MenuSlide.initialization / currentMenu:'" + this.currentMenu + "', menu_id:'" + this.menu_id + "', tmpLevel:'" + this.tmpLevel + "'");
 		}
-		for (let n = 1; n <= this.maxMenuLevel; n++) {
-			if (n < this.level - 1) { this.md[n].classList.toggle('slideLeftExit'); }
-		}
-		for (let n = 1; n <= this.maxMenuLevel; n++) { this.md[n].style.visibility = "visible"; }
-	}
+}
 
 	/**
 	 * Locate the menu_id in the menu tree 
@@ -157,9 +152,13 @@ class MenuSlide {
 	}
 
 	/**
-	 * Finds the first children of a menu
+	 * ** Seems not used ** Finds the first children of a menu
+	 * 
+	 * @Deprecated
+	 * 
 	 * @param {*} id 
 	 * @returns [string|boolean]
+	 * 
 	 */
 	findChildren(id) {
 		let d = this.data;
@@ -180,12 +179,9 @@ class MenuSlide {
 			l.Log[dbgMenu]("MenuSlide.slideBack level:'" + this.level + "'");
 			this.makeMenu();
 
-			this.md[this.level].classList.remove('slideLeftExit');
-			this.md[this.level].classList.toggle('moveIn');
+			this.setMenuGridLevel(this.level);
 
-			this.md[(this.level + 1)].classList.remove('moveIn');
-			this.md[(this.level + 1)].classList.toggle('slideRightExit');
-		}
+			}
 	}
 
 	/**
@@ -196,10 +192,16 @@ class MenuSlide {
 		this.level++;
 		this.currentMenu = id;
 		this.makeMenu();
-		this.md[(this.level - 1)].classList.remove('moveIn');
-		this.md[(this.level - 1)].classList.toggle('slideLeftExit');
-		this.md[(this.level)].classList.remove('slideRightExit');
-		this.md[(this.level)].classList.toggle('moveIn');
+		this.setMenuGridLevel(this.level);
 	}
+
+	/**
+	 * Sets the CSS --menuLevel variable on the div named menuGrid 
+	 * */
+	setMenuGridLevel(lvl){
+		let menuObj = elm.Gebi('menuGrid');
+		menuObj.style.setProperty('--menuLevel', lvl);
+	}
+
 }
 

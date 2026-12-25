@@ -1,26 +1,22 @@
 .menuSlideTitle {
-	display :block;
+	display: block;
 	font-weight: bold;
 }
+
 .menuSlideHost {
-	width: 100%;
-	height: 100%;
-	display :block;
-	overflow-x: hidden;
-	overflow-y: hidden;
+	overflow: hidden;
+	display: block;
+}
+
+.menuGrid {
+	display: grid;
+	grid-template-columns: repeat(10, 100%);
+	transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);	/* Animation fluide sur le GPU */
+	/* /!\ - KEEP the space between var and number like so : "menuLevel) - 1)" */
+	transform: translateX(calc(( var(--menuLevel) - 1)* -100%));	/* Décalage vers la gauche proportionnel au niveau actuel */
 }
 
 .menuSlide {
-	position:absolute;
-	top: 0px;
-	width:100%;
-	height:100%;
-	margin-left:100%;
-	margin-right:0%; 
-	transition: all 0.25s ease-in-out;
-	visibility: hidden;
+	width: 100%;
+	box-sizing: border-box;
 }
-
-.menuSlide.moveIn {	margin-left:0%; }
-.menuSlide.slideLeftExit { margin-left:-100%; }
-.menuSlide.slideRightExit {	margin-left:100%; }

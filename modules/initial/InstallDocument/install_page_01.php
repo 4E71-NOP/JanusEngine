@@ -147,27 +147,14 @@ class InstallPage01
 		$Content .= $bts->RenderTablesObj->render($infos, $this->T);
 
 		// --------------------------------------------------------------------------------------------
-		$pv['checkFieldList']['0']['id'] = 'form[host]';
-		$pv['checkFieldList']['0']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls0');
-		$pv['checkFieldList']['0']['err'] = 0;
-		$pv['checkFieldList']['1']['id'] = 'form[dataBaseAdminUser]';
-		$pv['checkFieldList']['1']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls1');
-		$pv['checkFieldList']['1']['err'] = 0;
-		$pv['checkFieldList']['2']['id'] = 'form[dataBaseAdminPassword]';
-		$pv['checkFieldList']['2']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls2');
-		$pv['checkFieldList']['2']['err'] = 0;
-		$pv['checkFieldList']['3']['id'] = 'form[dbprefix]';
-		$pv['checkFieldList']['3']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls3');
-		$pv['checkFieldList']['3']['err'] = 0;
-		$pv['checkFieldList']['4']['id'] = 'form[dataBaseUserLogin]';
-		$pv['checkFieldList']['4']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls4');
-		$pv['checkFieldList']['4']['err'] = 0;
-		$pv['checkFieldList']['5']['id'] = 'form[dataBaseUserPassword]';
-		$pv['checkFieldList']['5']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls5');
-		$pv['checkFieldList']['5']['err'] = 0;
-		$pv['checkFieldList']['6']['id'] = 'form[websiteUserPassword]';
-		$pv['checkFieldList']['6']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls6');
-		$pv['checkFieldList']['6']['err'] = 0;
+		$pv = array();
+		$pv['checkFieldList']['0']['id'] = 'form[host]';					$pv['checkFieldList']['0']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls0');		$pv['checkFieldList']['0']['err'] = 0;
+		$pv['checkFieldList']['1']['id'] = 'form[dataBaseAdminUser]';		$pv['checkFieldList']['1']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls1');		$pv['checkFieldList']['1']['err'] = 0;
+		$pv['checkFieldList']['2']['id'] = 'form[dataBaseAdminPassword]';	$pv['checkFieldList']['2']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls2');		$pv['checkFieldList']['2']['err'] = 0;
+		$pv['checkFieldList']['3']['id'] = 'form[dbprefix]';				$pv['checkFieldList']['3']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls3');		$pv['checkFieldList']['3']['err'] = 0;
+		$pv['checkFieldList']['4']['id'] = 'form[dataBaseUserLogin]';		$pv['checkFieldList']['4']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls4');		$pv['checkFieldList']['4']['err'] = 0;
+		$pv['checkFieldList']['5']['id'] = 'form[dataBaseUserPassword]';	$pv['checkFieldList']['5']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls5');		$pv['checkFieldList']['5']['err'] = 0;
+		$pv['checkFieldList']['6']['id'] = 'form[websiteUserPassword]';		$pv['checkFieldList']['6']['name'] = $bts->I18nTransObj->getI18nTransEntry('ls6');		$pv['checkFieldList']['6']['err'] = 0;
 
 		$pv['JSONcheckFieldList'] = "var checkFieldList = { \r";
 		$i = 0;
@@ -196,7 +183,7 @@ class InstallPage01
 
 		$Content .= "
 		<p>\r
-		<div style='position: absolute; text-align: center; width: 100%;'>\r
+		<div style='text-align: center; width: 100%;'>\r
 		<table cellpadding='0' cellspacing='0' style='margin-left: auto; margin-right: auto;'>
 		<tr>\r
 		<td>\r

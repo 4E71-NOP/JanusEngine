@@ -3,6 +3,9 @@ name 'aqua_block_002'
 type 'exquisite'
 directory 'Aqua'
 
+grid_template_columns	'16px 16px 1fr 16px 16px'
+grid_template_rows		'24px 16px 1fr 16px 16px'
+
 ex11 'aqua_B02_ex11.png' ex11_x '16' ex11_y '24'
 ex12 'aqua_B02_ex12.png' ex12_x '16' ex12_y '24'
 ex13 'aqua_B02_ex13.png' ex13_x '448' ex13_y '24'

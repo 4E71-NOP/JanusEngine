@@ -28,7 +28,7 @@
 class JnsEngGlobalConfig {
 	constructor() {
 		this.GeneralDebug = 0;
-		this.CoreDbg = 1;
+		this.CoreDbg = 0;
 		this.MouseDbg = 0;
 	}
 }

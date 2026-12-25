@@ -61,15 +61,16 @@ class ModuleMenuSlide {
 			$JavaScriptData .= "}\r}\r";
 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-Data', $JavaScriptData);
 			
-			$Content .= "
-			<div id='menuTitle' class='menuSlideTitle' >\r</div>\r
-			<div id='menuSlide' class='menuSlideHost'>\r
-			";
+			$Content .= " "
+			. "<div id='menuTitle' class='menuSlideTitle' >\r</div>\r"
+			. "<div id='menuSlide' class='menuSlideHost'>\r"
+			. "<div id='menuGrid' class='menuGrid' style='--menuLevel: 1;'>\r"
+					;
 
 			$maxMenuLevel=10;
 			$first=" moveIn";
 			for ( $i=1; $i<=$maxMenuLevel; $i++) {
-				$Content .= "<div id='menuBlock".$i."'	class='menuSlide".$first."'></div>\r";
+				$Content .= "<div id='menuBlock".$i."'	class='menuSlide".$first."' data-level='" . $i . "'></div>\r";
 				$first="";
 			}
 			$Content .= "</div>\r";

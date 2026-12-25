@@ -21,7 +21,7 @@
 class LibTestDB {
 
 	constructor() {
-		this.dbgTstDb = 1;
+		this.dbgTstDb = 0;
 		this.resultTest = {
 			'cnxToService': false,
 			'cnxToDB': false,

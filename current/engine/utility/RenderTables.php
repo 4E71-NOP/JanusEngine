@@ -71,7 +71,9 @@ class  RenderTables
 			. "<div "
 			. "style='"
 				. "display:grid; "
-				. "grid-template-rows: minmax(32px, auto) auto; "
+				. "grid-template-rows: minmax(32px, auto) 1fr; "
+// 				. "height: 100vh; "
+// 				. "overflow: hidden; "
 			."'>\r";
 		if ($T['ContentInfos']['NbrOfTabs'] == 0) {
 			$T['ContentInfos']['NbrOfTabs'] = 1;
@@ -126,7 +128,13 @@ class  RenderTables
 		if ($CI['EnableTabs'] != 0) {
 			$Content .= "<div id='AD_" . $CI['GroupName'] . "_" . $CI['DocumentName'] 
 			. "' class='" . $Block . "_tabFrame' "
-				."style='padding:0px; margin:0px;' >\r";
+			. "style='"
+			. "padding:0px; "
+			. "margin:0px; "
+// 			. "min-height:0px; "
+// 			. "overflow-y:auto; "
+			. "'>\r"
+			;
 		}
 
 		// --------------------------------------------------------------------------------------------
@@ -453,7 +461,7 @@ class  RenderTables
 	public function renderDivGrid($infos) {
 		// infos nCols, nRows, Contents
 		
-		$Content = "<div style:'display:grid; grid-template-columns:". $infos['colSizeDistribution'] . ";";
+		$Content = "<div style='display:grid; grid-template-columns:". $infos['colSizeDistribution'] . ";";
 
 		foreach ($infos['contents'] as $A) {
 			$Content .= "<div ";

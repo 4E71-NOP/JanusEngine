@@ -28,7 +28,7 @@ class GlobalReport {
 			divBG.style.display = 'block';
 			divGR.style.display = 'block';
 
-			dm.UpdateAllDecoModule(TabInfoModule);
+			//dm.UpdateAllDecoModule(TabInfoModule);
 			
 			divGR.style.left = Math.floor((window.innerWidth - divGR.clientWidth) / 2) + "px";
 			divGR.style.top = Math.floor(((window.innerHeight - divGR.clientHeight) / 2) + window.scrollY) + "px";

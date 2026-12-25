@@ -132,12 +132,12 @@ class ModuleDocumentDisplay
 			$Content .= "<div id='grid_content' "
 			. "style='"
 			. "display:grid; "
-			. "grid-template-rows: max-content auto max-content;"
+			. "grid-template-rows: max-content 1fr max-content;"
 			. "grid-template-columns: minmax(0, 1fr);"
-			. "height:inherit;"
+			. "height:100%;"
 			."'>\r"
 
-			. "<div id='title_segement'>\r"
+			. "<div id='title_segment'>\r"
 			. "<table class='" . $Block . "_ft'>\r"
 			. "<tr>\r"
 			. "<td class='" . $Block . "_ft1'></td>\r"
@@ -532,28 +532,25 @@ class ModuleDocumentDisplay
 		$Mode = "NORMAL";
 		$Content = "";
 
-		while ($SearchAction == "ON") {																		// This is ON we loop
+		while ($SearchAction == "ON") {																			// This is ON we loop
 			$SearchAction = "OFF";																				// Allow to exit the loop if no ['WM'] is found
 			if ($Mode == "NORMAL") {																			// The normal mode is looking for the first ['WM']
 				$StartPos = strpos(
 					$DocumentDataObj->getDocumentDataEntry('docu_cont'),
 					"['WM']",
 					$StartPos
-				);																	// Gives the first ['WM'] position
+				);																								// Gives the first ['WM'] position
 				if ($StartPos == false) {																		// Checks if a markup is found... or not
 					if ($EndPos == 0) { 																		// Finds code presence in the whole document
-						// $this->documentConvertion( $inputContent , $infos );									// If there is no code to execute, we display the document directly
 						$pv['wm_fini'] = 1;
 					}
 					if ($pv['wm_fini'] != 1) {
 						$pv['docu_len'] = strlen($inputContent);												// This is the document end, it gives the length
-						$pv['docu_tmp_cont'] = substr($inputContent, $EndPos, $pv['docu_len'] - $EndPos);	// There is another wm_end as a start offset;
-						// $Content = $this->documentConvertion ( $pv['docu_tmp_cont'] , $infos );
+						$pv['docu_tmp_cont'] = substr($inputContent, $EndPos, $pv['docu_len'] - $EndPos);		// There is another wm_end as a start offset;
 						$SearchAction = "OFF";																	// We get out
 					}
 				} else {
-					$pv['docu_tmp_cont'] = substr($inputContent, $EndPos, $StartPos - $EndPos);				// Display all that is before the code.
-					// $this->documentConvertion ( $pv['docu_tmp_cont'] , $infos );
+					$pv['docu_tmp_cont'] = substr($inputContent, $EndPos, $StartPos - $EndPos);					// Display all that is before the code.
 					$Content .= $pv['docu_tmp_cont'];
 					$Mode = "CODE";																				// Switch for execution
 					$SearchAction = "ON";																		// We found a ['WM'] markup, we stay!!!
@@ -569,6 +566,7 @@ class ModuleDocumentDisplay
 				$pv['wm_code'] = substr($inputContent, $StartPos + 4, $EndPos - $StartPos - 4);				// Copy the code
 
 
+				// Kept for debug
 				// set_error_handler(function ($_errno, $errstr) {
 				// 	// Convert notice, warning, etc. to error.
 				// 	throw new ErrorException($errstr);
@@ -578,7 +576,7 @@ class ModuleDocumentDisplay
 				// } catch (Throwable $e) {
 				// 	error_log($e);
 				// }
-				$Content .= eval ($pv['wm_code']);																				// Execute the code segment
+				$Content .= eval ($pv['wm_code']);																// Execute the code segment
 				$EndPos = $EndPos + 5;																			// Put the 'end' after the ['/WM'] markup
 				$StartPos = $EndPos;																			// Put the 'start' after the ['/WM'] markup
 				$Mode = "NORMAL";																				// Switch to NORMAL

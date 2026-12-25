@@ -3,6 +3,9 @@ name 'aqua_block_001'
 type 'elegance'		
 directory 'Aqua'		
 		
+grid_template_columns	'8px 1fr 8px'
+grid_template_rows		'8px 1fr 16px'
+		
 ex11 'aqua_B01_ex11.png'	ex11_x '8'	ex11_y '8'
 ex12 'aqua_B01_ex12.png'	ex12_x '496'	ex12_y '8'
 ex13 'aqua_B01_ex13.png'	ex13_x '8'	ex13_y '8'

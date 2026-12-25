@@ -281,9 +281,10 @@ class JnsEngInstall
 						case "render_module":
 							// Module it is.
 							if ($insertJavascriptDecorationMgmt === false) {
-								$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-								$GeneratedScriptObj->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-								$GeneratedScriptObj->insertString("JavaScript-Data", "var TabInfoModule = new Array();\r");
+								// TODO 2026 12 25 - Clean up
+// 								$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
+// 								$GeneratedScriptObj->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
+// 								$GeneratedScriptObj->insertString("JavaScript-Data", "var TabInfoModule = new Array();\r");
 								$insertJavascriptDecorationMgmt = true;
 							}
 							$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : `" . $A['type'] . "`; for `" . $A['module_name'] . "` and data " . $A['data']));
@@ -300,7 +301,7 @@ class JnsEngInstall
 		}
 
 
-		$GeneratedScriptObj->AddObjectEntry('TooltipConfig', "'install' : { 'State':1, 'X':'320', 'Y':'256' }");
+		$GeneratedScriptObj->AddObjectEntry('TooltipConfig', "'install' : { 'State':1, 'X':320, 'Y':256 }");
 
 		// --------------------------------------------------------------------------------------------
 		// Javascript files
@@ -317,7 +318,7 @@ class JnsEngInstall
 
 		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\telm.Gebi( 'JnsEngBody' ).style.visibility = 'visible';");
 
-		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "console.log ( TabInfoModule );");
+// 		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "console.log ( TabInfoModule );");
 
 		$JavaScriptContent = "<!-- JavaScript -->\r\r";
 		$JavaScriptContent .= $GeneratedScriptObj->renderScriptFileWithBaseURL("JavaScript-File", "<script type='text/javascript' src='", "'></script>\r");

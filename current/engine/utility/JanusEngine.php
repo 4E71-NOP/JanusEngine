@@ -303,34 +303,59 @@ class JanusEngine
 			//
 			// --------------------------------------------------------------------------------------------
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : About to render javascript"));
-			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tconsole.log ( TabInfoModule );");
+// 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tconsole.log ( TabInfoModule );");
 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\telm.Gebi('JnsEngBody').style.visibility = 'visible';");
 			$this->GeneratedScript->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
 			$this->GeneratedScript->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
 
+			$this->GeneratedScript->AddObjectEntry('TooltipConfig', "'default' : { 'State':1, 'X':320, 'Y':160 }");
+			
 			$JavaScriptContent = "<!-- JavaScript -->\r\r";
 			$JavaScriptContent .= $this->GeneratedScript->renderScriptFileWithBaseURL('JavaScript-File', "<script type='text/javascript' src='", "'></script>\r");
 			$JavaScriptContent .= $this->GeneratedScript->renderExternalRessourceScript('JavaScript-ExternalRessource', "<script type='text/javascript' src='", "'></script>\r");
 			$JavaScriptContent .= "<script type='text/javascript'>\r";
 
-			$JavaScriptContent .= "// ----------------------------------------\r//\r// Data segment\r//\r//\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Data');
-			$JavaScriptContent .= "// ----------------------------------------\r//\r// Data (Flexible) \r//\r//\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderJavaScriptObjects();
-			$JavaScriptContent .= "// ----------------------------------------\r//\r// Init segment\r//\r//\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Init');
-			$JavaScriptContent .= "// ----------------------------------------\r//\r// Command segment\r//\r//\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Command');
-			$JavaScriptContent .= "// ----------------------------------------\r//\r// OnLoad segment\r//\r//\r";
-			$JavaScriptContent .= "function WindowOnResize (){\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderScriptCrudeMode('JavaScript-OnResize');
-			$JavaScriptContent .= "}\r";
-			$JavaScriptContent .= "function WindowOnLoad () {\r";
-			$JavaScriptContent .= $this->GeneratedScript->renderScriptCrudeMode('JavaScript-OnLoad');
-			$JavaScriptContent .= "}\r
-									window.onresize = WindowOnResize;\r
-									window.onload = WindowOnLoad;\r
-									</script>\r";
+			
+			if ($this->GeneratedScript->getArrayCount('JavaScript-Data') > 0 ) {
+				$JavaScriptContent .= "// ----------------------------------------\r//\r// Data segment\r//\r//\r"
+					. $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Data');
+			}
+
+			if ($this->GeneratedScript->getArrayCount('Flexible') > 0 ) {
+				$JavaScriptContent .= "// ----------------------------------------\r//\r// Data (Flexible) \r//\r//\r"
+					. $this->GeneratedScript->renderJavaScriptObjects();
+			}
+			
+			if ($this->GeneratedScript->getArrayCount('JavaScript-Init') > 0 ) {
+				$JavaScriptContent .= "// ----------------------------------------\r//\r// Init segment\r//\r//\r"
+					. $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Init');				
+			}
+			
+			if ($this->GeneratedScript->getArrayCount('JavaScript-Command') > 0 ) {
+				$JavaScriptContent .= "// ----------------------------------------\r//\r// Command segment\r//\r//\r"
+					. $this->GeneratedScript->renderScriptCrudeMode('JavaScript-Command');				
+			}
+			
+			if ($this->GeneratedScript->getArrayCount('JavaScript-OnResize') > 0 ) {
+				$JavaScriptContent .= "// ----------------------------------------\r//\r// OnLoad segment\r//\r//\r"
+					. "function WindowOnResize (){\r"
+					. $this->GeneratedScript->renderScriptCrudeMode('JavaScript-OnResize')
+					. "}\r";				
+			}
+			
+			if ($this->GeneratedScript->getArrayCount('JavaScript-OnLoad') > 0 ) {
+				$JavaScriptContent .= "function WindowOnLoad () {\r"
+					. $this->GeneratedScript->renderScriptCrudeMode('JavaScript-OnLoad')
+					. "}\r";
+			}
+
+			if ($this->GeneratedScript->getArrayCount('JavaScript-OnResize') > 0 ) {
+				$JavaScriptContent .= "window.onresize = WindowOnResize;\r";
+			}
+			if ($this->GeneratedScript->getArrayCount('JavaScript-OnLoad') > 0 ) {
+				$JavaScriptContent .= "window.onload = WindowOnLoad;\r";
+			}
+			$JavaScriptContent .= "</script>\r";
 
 			$licence = "
 				<!--
@@ -847,9 +872,10 @@ class JanusEngine
 						case "render_module":
 							// Module it is.
 							if ($insertJavascriptDecorationMgmt == false) {
-								$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-								$this->GeneratedScript->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-								$this->GeneratedScript->insertString('JavaScript-Data', "var TabInfoModule = new Array();\r");
+								// TODO 2026 12 25 - Clean up
+								// 								$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
+// 								$this->GeneratedScript->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
+// 								$this->GeneratedScript->insertString('JavaScript-Data', "var TabInfoModule = new Array();\r");
 								$insertJavascriptDecorationMgmt = true;
 							}
 							$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : `" . $A['type'] . "`; for `" . $A['module_name'] . "` and data " . $A['data']));

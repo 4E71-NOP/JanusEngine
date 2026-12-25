@@ -19,7 +19,7 @@
 class LibInstall {
 
 	constructor() {
-		this.dbgInstFonction = 1;
+		this.dbgInstFonction = 0;
 
 		this.installFieldList = [
 			"form[consoleLogWarning]",

@@ -47,13 +47,14 @@ switch ($application) {
 
 // 		$llvsl = LOGLEVEL_INFORMATION;
 // 		$llvil = LOGLEVEL_INFORMATION;
+
 // 		$llvsl = LOGLEVEL_BREAKPOINT;
 // 		$llvil = LOGLEVEL_BREAKPOINT;
 		break;
 	case 'monitor':
 		$llvsl = LOGLEVEL_ERROR;
 		$llvil = LOGLEVEL_ERROR;
-
+		
 		// $llvsl = LOGLEVEL_WARNING;
 		// $llvil = LOGLEVEL_WARNING;
 

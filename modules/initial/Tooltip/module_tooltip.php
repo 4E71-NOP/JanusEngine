@@ -33,21 +33,15 @@ class ModuleTooltip {
 			$bts->mapSegmentLocation(__METHOD__, "ModuleTooltip");
 			
 			$GeneratedScriptObj = $CurrentSetObj->GeneratedScriptObj;
-			$cdx = $cdy = 0;
-			if ($cdx == 0) { $cdx = 192;}
-			if ($cdy == 0) { $cdy = 96;}
 	
 			$GeneratedScriptObj->insertString('JavaScript-File', $infos['module']['module_directory'].'javascript/lib_Tooltip.js');
 			$GeneratedScriptObj->insertString('JavaScript-Init', 'var t = new ToolTip();');
 			$GeneratedScriptObj->insertString('JavaScript-Init', 'm.mouseFunctionList.ToolTip = { "obj": t, "method":"MouseEvent"};');
-			$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\tt.InitToolTip('".$infos['module']['module_container_name']."' , '".$infos['module']['module_name']."_ex22' , '".$cdx."' , '".$cdy."' );");
+			$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\tt.InitToolTip('tooltipMain' , '".$infos['module']['module_name']."_ex22');");
 			$GeneratedScriptObj->AddObjectEntry ('TooltipConfig', "'default' : { 'State':1, 'X':'".$cdx."', 'Y':'".$cdy."' }");
 
 			$bts->segmentEnding(__METHOD__);
-			}
-
-		// Cleaning up
-	
+		}
 	}
 }
 ?>

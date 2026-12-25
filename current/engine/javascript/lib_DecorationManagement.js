@@ -112,6 +112,9 @@ class DecorationManagement {
 //		console.log ('id=' + elm.id + '; clientHeight:' + elm.clientHeight + '; paddingTop:' + cs.paddingTop + '; paddingBottom:' + cs.paddingBottom);
 	}
 
+	/**
+	 * 20261224 - Deprecated 
+	 */
 	UpdateDeco30(d) {
 		l.Log[this.dbgCalcDeco]('UpdateDeco30 processing ' + d.main.container + ' for module ' + d.main.module_name);
 		d.one_div.DimX = d.main.ContainerSizeX;
@@ -132,6 +135,9 @@ class DecorationManagement {
 		this.setSizeAndPos(d, dl);
 	}
 
+	/**
+	* 20261224 - Deprecated 
+	*/
 	UpdateDeco40(d) {
 		l.Log[this.dbgCalcDeco]('UpdateDeco40 processing ' + d.main.container + ' for module ' + d.main.module_name);
 		let Col1XMax = Math.max(Number(d.ex11.DimX), Number(d.ex21.DimX), Number(d.ex31.DimX));
