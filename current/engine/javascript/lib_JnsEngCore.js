@@ -580,15 +580,20 @@ class MouseManagement {
 // --------------------------------------------------------------------------------------------
 
 // In affiche_module.php : var TabInfoModule = new Array();
+/**
+ * @deprecated
+ * 20261226 - Sanitized. Set for removal. Max date 20270601
+ * 
+ * 
+ */
 class ModuleManagement {
 	constructor() { }
 
 	/**
-	 * @deprecated
 	 * Add a generic table into the TabInfoModule array
 	 */
 	AddModule(ModuleName, DecoType, Container, object) {
-		switch (DecoType) {
+/*		switch (DecoType) {
 			case 30:
 				var DivList = ['one_div'];
 				break;
@@ -630,7 +635,7 @@ class ModuleManagement {
 			}
 		}
 		TabInfoModule[ModuleName]['main'] = { 'module_name': ModuleName, 'deco_type': DecoType, 'container': Container, isInitialized: false, 'ContainerSizeX': '', 'ContainerSizeY': '' };
-
+*/
 	}
 }
 
@@ -645,7 +650,7 @@ var de = new DetectionEnvironment();
 var elm = new ElementHandling();
 var k = new KeyboardManagement();
 var m = new MouseManagement();
-var mod = new ModuleManagement();
+//var mod = new ModuleManagement();
 var sf = new StringFormat();
 
 if (!window.onresize) {
