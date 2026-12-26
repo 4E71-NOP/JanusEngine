@@ -135,12 +135,6 @@ class RenderAdmDashboard
 
 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnLoad', "\telm.SetAdminSwitchLocation ( 'AdminControlSwitch', " . $numPos . ", " . $ThemeDataObj->getDefinitionValue('admctrl_width') . ", " . $ThemeDataObj->getDefinitionValue('admctrl_height') . ");");
 
-			// TODO 20261220 - Cleanup
-// 			$cellList = array(
-// 				1 => array('width' => '25%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '2cm',	'minHeight' => '10cm'),
-// 				2 => array('width' => '75%', 'height' => '100%', 'forcedWidth' => '100%',	'forcedHeight' => '100%',	'minWidth' => '6cm',	'minHeight' => '10cm'),
-// 			);
-
 			$n = 1;
 			$Content .= "<div id='AdminControlPanel' "
 				. "style='"					
