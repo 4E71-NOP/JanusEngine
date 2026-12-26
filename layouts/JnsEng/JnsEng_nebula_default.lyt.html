@@ -1,25 +1,22 @@
+<!--Default layout for the theme -->
 <table style="width:100%; height:100%; 
 		border:0px; padding:0px; margin:0px; border-collapse: collapse;
 		margin-left: auto; margin-right: auto;
-		max-width: 1024px; max-height: 100%;">
+		max-width: 1280px; max-height: 100%;">
 	<tr style="vertical-align: top;">
-		<td colspan="3" style="width:97%; min-width:4cm; padding:0.1cm;">
+		<td style="width:20%; min-width:5cm; height:95%; padding:0.1cm;">
 			<div id="layout_logo" style="
 				display:block; 
-				width: 256px;
-				min-height:1cm; height: 64px; 
+				min-height:1cm; 
 				margin:0px auto 10px auto;
 				">
 				{{ render_module( 'logo' ) }}
 			</div>
-		</td>
-	</tr>
-	<tr style="vertical-align: top;">
-		<td style="width:20%; min-width:5cm; height:100%; padding:0.1cm;">
 			<div id="layout_authentification" style="
 				display:block; 
-				min-height:4.5cm; 
-				overflow:auto;
+				min-height:6.5cm; 
+				max-height: 20cm;
+				/* overflow:visible; */
 				margin:0px auto 10px auto;
 				">
 				{{ render_module( 'authentification' ) }}
@@ -34,7 +31,7 @@
 			</div>
 			<div id="layout_calendar" style="
 				display:block; 
-				min-height:3cm; 
+				min-height:3.5cm; 
 				overflow:auto;
 				margin:0px auto 10px auto;
 				">
@@ -49,8 +46,8 @@
 				">
 				{{ render_module( 'selectLanguage' ) }}
 			</div>
-			</td>
-		<td style="width:57%; min-width:10cm; height: 100%; padding:0.1cm;">
+		</td>
+		<td style="width:77%; min-width:10cm; height: 95%; padding:0.1cm;">
 			<div id="layout_document" style="
 				display:block; 
 				min-height: 10cm; 
@@ -58,29 +55,8 @@
 				padding-bottom: 0px;
 				margin:0px 0px 10px auto;
 			">
-			{{ render_module( 'document' ) }}
+				{{ render_module( 'document' ) }}
 			</div>
-		</td>
-		<td style="width:20%; min-width:5cm; height: 100%; padding:0.1cm;">
-			<div id="layout_quickskin" style="
-			display:block; 
-			min-height: 5cm; 
-			height:5cm;
-			overflow:auto;
-			margin:0px auto 10px auto;
-			">
-			{{ render_module( 'quickskin' ) }}
-			</div>
-
-			<div id="layout_search" style="
-			display:block; 
-			min-height: 5cm; 
-			height:5cm;
-			overflow:auto;
-			margin:0px auto 10px auto;
-			">
-			{{ render_module( 'search' ) }}
-			</div>			
 		</td>
 	</tr>
 	<tr>

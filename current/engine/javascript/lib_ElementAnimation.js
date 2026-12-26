@@ -18,6 +18,8 @@
 
 var dbgAnimDoc = 0;
 
+// TODO 20261226 : Verify if it can be useful anymore. Maybe for menu accordeon type ... 
+
 function ADDA_div_init ( Objnom , Bouton , iconep0 , iconep1 , position, frequence , duree , hauteurdiv ) {
 	var Obj = elm.Gebi( Objnom );
 	var Btn = elm.Gebi( Bouton );

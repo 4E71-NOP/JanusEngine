@@ -16,6 +16,8 @@
 // --------------------------------------------------------------------------------------------
 // @JanusEngine:license-end
 
+
+// TODO 20261226 : Find out if this is stil usefull.
 var TabProcessusRegExpRep = {
 	"rn":			{	"n":"1",	"s":"\r\n",	"d":""		},
 	"n"	:			{	"n":"1",	"s":"\n",	"d":""		},

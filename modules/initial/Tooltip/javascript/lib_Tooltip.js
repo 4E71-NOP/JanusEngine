@@ -124,19 +124,18 @@ class ToolTip {
 		let windowX = window.innerWidth + window.scrollX;
 		let windowY = window.innerHeight + window.scrollY;
 
-		if (c.DivState == 1) {
-			c.PosX = m.mouseData.PosX + c.mouseOffsetX + c.maxWidth;
-			c.PosY = m.mouseData.PosY + c.mouseOffsetY + c.maxHeight;
+		c.PosX = m.mouseData.PosX + c.mouseOffsetX + c.maxWidth;
+		c.PosY = m.mouseData.PosY + c.mouseOffsetY + c.maxHeight;
 
 
-			if (c.PosX > windowX) { c.PosX = m.mouseData.PosX - c.maxWidth - c.mouseOffsetX; }
-			else { c.PosX = m.mouseData.PosX + c.mouseOffsetX; }
-			if (c.PosY > windowY) { c.PosY = m.mouseData.PosY - c.maxHeight - c.mouseOffsetY; }
-			else { c.PosY = m.mouseData.PosY + c.mouseOffsetY; }
+		if (c.PosX > windowX) { c.PosX = m.mouseData.PosX - c.maxWidth - c.mouseOffsetX; }
+		else { c.PosX = m.mouseData.PosX + c.mouseOffsetX; }
+		if (c.PosY > windowY) { c.PosY = m.mouseData.PosY - c.maxHeight - c.mouseOffsetY; }
+		else { c.PosY = m.mouseData.PosY + c.mouseOffsetY; }
 
-			c.DivExt.style.left = c.PosX + 'px';
-			c.DivExt.style.top = c.PosY + 'px';
-		}
+		c.DivExt.style.left = c.PosX + 'px';
+		c.DivExt.style.top = c.PosY + 'px';
+
 		l.Log[this.dbgToolTip](
 			+ "MouseEvent : " 
 			+ "; windowX=" + windowX + "=>"  

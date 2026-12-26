@@ -26,6 +26,7 @@
 class FileSelector {
 	constructor(target) {
 		this.dbgFS = 1;
+		
 		if (window.XMLHttpRequest) {
 			this.xmlHttp = new XMLHttpRequest();		// IE7+, Firefox, Chrome, Opera, Safari
 			l.Log[this.dbgFS]("FileSelector : DOM");
@@ -36,7 +37,7 @@ class FileSelector {
 		}
 
 		this.xmlHttp.onreadystatechange = function () {
-			//			console.log ("FileSelector : this.readyState="+this.readyState+" ; this.status="+this.status+"; this.targetDivId="+this.targetDivId);
+			l.Log[this.dbgFS]("FileSelector : this.readyState="+this.readyState+" ; this.status="+this.status+"; this.targetDivId="+this.targetDivId);
 			if (this.readyState == 4 && this.status == 200) {
 				let targetDiv = elm.Gebi(this.targetDivId);
 				targetDiv.innerHTML = this.responseText;
@@ -48,7 +49,6 @@ class FileSelector {
 		l.Log[this.dbgFS]("FileSelector : targetDivId=" + this.xmlHttp.targetDivId);
 	}
 
-	//	getDirectoryContent (buttonId, data, path, update) {
 	getDirectoryContent(data, path, update) {
 		let d = data;
 		if (update == 1) { d.lastPath = path; }
@@ -58,7 +58,7 @@ class FileSelector {
 		elm.Gebi('FileSelectorCaption').style.visibility = (d.displayType == 'fileList') ? 'visible' : 'hidden';
 		elm.Gebi('FileSelectorCaption').style.display = (d.displayType == 'fileList') ? 'block' : 'none';
 
-		//		l.Log[this.dbgFS](data);
+		l.Log[this.dbgFS](data);
 		let URLvar = "http://" + location.hostname
 			+ "/fs.php?idx=" + d.idx
 			+ "&mode=" + d.selectionMode
@@ -75,6 +75,5 @@ class FileSelector {
 		this.xmlHttp.open("GET", URLvar, true);
 		this.xmlHttp.send();
 	}
-
 
 }

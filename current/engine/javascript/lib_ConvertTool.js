@@ -300,6 +300,7 @@ function ConversionType ( Form , src , dst , MStypeSrc, MStypeDst ) {
 		ChaineDst = String(ChaineSource);
 	break;
 	case 2:
+		// TODO 20261226 : Identify what case is it and if it is still relevant
 	/*
 		for ( var ptr in ChaineSource ) {
 			if ( TabConv[ChaineSource[ptr]] ) { ChaineDst += TabConv[ChaineSource[ptr]]; }
@@ -311,6 +312,3 @@ function ConversionType ( Form , src , dst , MStypeSrc, MStypeDst ) {
 	}
 	document.forms[Form].elements[dst].value = 	ChaineDst;
 }
-/*
-La petite fraülein dans la forêt de l'enchantée.<br>&amp&lt&gt
-*/

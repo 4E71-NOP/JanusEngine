@@ -293,9 +293,6 @@ class ElementHandling {
 				}
 				break;
 		}
-		// var str = 'UpdateWindowSize : x=' + x + '; y=' + y +"; Client: width=" +
-		// de.cliEnv.document.width + ", height=" + de.cliEnv.document.height;
-		// l.Log[cfg.CoreDbg](str);
 	}
 
 	/**
@@ -557,7 +554,6 @@ class MouseManagement {
 		var now = MTime - this.mouseData.lastExec;
 		if (now > this.mouseData.Frequency) {
 			for (var i in this.mouseFunctionList) {
-				// l.Log[cfg.MouseDbg]("LocateMouse : " + this.mouseFunctionList[i].obj+"; method:"+this.mouseFunctionList[i].method);
 				var obj = this.mouseFunctionList[i].obj;
 				obj.MouseEvent();
 			}
@@ -579,6 +575,7 @@ class MouseManagement {
 //
 // --------------------------------------------------------------------------------------------
 
+// TODO 20261226 - Clean up
 // In affiche_module.php : var TabInfoModule = new Array();
 /**
  * @deprecated
@@ -650,7 +647,6 @@ var de = new DetectionEnvironment();
 var elm = new ElementHandling();
 var k = new KeyboardManagement();
 var m = new MouseManagement();
-//var mod = new ModuleManagement();
 var sf = new StringFormat();
 
 if (!window.onresize) {

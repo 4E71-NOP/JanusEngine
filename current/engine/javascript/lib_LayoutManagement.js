@@ -16,8 +16,8 @@
 // --------------------------------------------------------------------------------------------
 // @JanusEngine:license-end
 
+// TODO 20261226 : Find out if this is stil usefull.
 // Decorations management
-
 function ManiPresTypCal ( MenuSelect , Ligne ) {
 	var MsObj = elm.Gebi( MenuSelect );
 	if ( MsObj.options[MsObj.selectedIndex].value == 'STATIC' ) {

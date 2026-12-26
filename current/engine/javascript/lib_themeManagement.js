@@ -18,6 +18,7 @@
 
 // Theme managment
 
+// TODO 20261226 : Find out if this is stil usefull.
 function gradientUpdate(Groupe, ColDeb, ColMil, ColFin, NbrCellules) {
 	var tab = {}
 
@@ -60,6 +61,7 @@ function gradientUpdate(Groupe, ColDeb, ColMil, ColFin, NbrCellules) {
 		Dividx++;
 	}
 }
+// TODO 20261226 : Translate variable names in english 
 
 function ThemeGradientMgmt() {
 	var Deb = document.themeForm.TM_gradient_color_start.value.replace('#', '');
