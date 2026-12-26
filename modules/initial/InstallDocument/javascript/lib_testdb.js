@@ -42,9 +42,11 @@ class LibTestDB {
 			"form[selectedDataBaseType]",
 			"form[tabprefix]",
 		];
+		// this.xmlhttp;
+		l.Log[this.dbgTstDb]("LibTestDB : Modern browser! => window.XMLHttpRequest");
+		this.xmlhttp = new XMLHttpRequest(); // IE7+, Firefox, Chrome, Opera, Safari
 
-		this.xmlhttp;
-		if (window.XMLHttpRequest) {
+/*		if (window.XMLHttpRequest) {
 			// IE7+, Firefox, Chrome, Opera, Safari
 			l.Log[this.dbgTstDb]("LibTestDB : Modern browser! => window.XMLHttpRequest");
 			this.xmlhttp = new XMLHttpRequest();
@@ -54,7 +56,7 @@ class LibTestDB {
 			l.Log[this.dbgTstDb]("LibTestDB : Crappy browser! => window.XMLHttpRequest");
 			this.xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
 		}
-
+*/
 		// This will trigger on a state change of xmlhttp
 		// The anonymous function scope will **NOT** be from this class. It's a standalone.
 		this.xmlhttp.onreadystatechange = function () {

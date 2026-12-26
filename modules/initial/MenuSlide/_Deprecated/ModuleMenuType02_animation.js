@@ -247,6 +247,11 @@ function CustomEventMouseOver ( e ) {
 	if ( !e ) { e = window.event; }
 	switch ( TypeAction ) {
 	case 1:
+		e.stopPropagation();	
+		e.preventDefault();
+		if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
+		else { var CibleFinale = e.target.parentNode.parentNode; }	
+/*
 		switch ( de.cliEnv.browser.support ) {
 		case 'MSIE7':	
 			e.cancelBubble = true;	
@@ -260,7 +265,7 @@ function CustomEventMouseOver ( e ) {
 			if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
 			else { var CibleFinale = e.target.parentNode.parentNode; }	
 		break;
-		}
+		}*/
 		l.Log[dbgPopMenu]("CustomEventMouseOver IN on " + e.srcElement.id + ", CibleFinale=" + CibleFinale.id + "; Type:" + CibleFinale.JnsEng_Type);
 		GestionMenu ( CibleFinale , 1 );
 	break;
@@ -269,7 +274,12 @@ function CustomEventMouseOver ( e ) {
 
 function CustomEventMouseOut ( e ) {
 	if ( !e ) { e = window.event; }
-	switch ( de.cliEnv.browser.support ) {
+	e.stopPropagation();	
+	e.preventDefault();
+	if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
+	else { var CibleFinale = e.target.parentNode.parentNode; }	
+	
+/*	switch ( de.cliEnv.browser.support ) {
 	case 'MSIE7':
 		e.cancelBubble = true;	
 		e.returnValue = false;	
@@ -282,7 +292,8 @@ function CustomEventMouseOut ( e ) {
 		if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
 		else { var CibleFinale = e.target.parentNode.parentNode; }	
 	break;
-	}
+	}*/
+	
 	l.Log[dbgPopMenu]("CustomEventMouseOut OUT on " + e.srcElement.id + ", CibleFinale=" + CibleFinale.id + "; Type:" + CibleFinale.JnsEng_Type);
 	GestionMenu ( CibleFinale , 0 );
 }
@@ -293,7 +304,14 @@ function CustomEventMouseClick ( e ) {
 	case 2:
 		var CibleEvennement , CibleFinale , ElementActuel , Origine;
 		if ( !e ) { e = window.event; }
-		switch ( de.cliEnv.browser.support ) {
+		e.stopPropagation();	
+		e.preventDefault();
+		if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
+		else { var CibleFinale = e.target.parentNode.parentNode; }	
+
+		
+		
+/*		switch ( de.cliEnv.browser.support ) {
 		case 'MSIE7':
 			e.cancelBubble = true;	
 			e.returnValue = false;	
@@ -306,7 +324,7 @@ function CustomEventMouseClick ( e ) {
 			if ( e.target.JnsEng_StopPropagation ) { var CibleFinale = e.target; }
 			else { var CibleFinale = e.target.parentNode.parentNode; }	
 		break;
-		}
+		}*/
 		l.Log[dbgPopMenu]("CustomEventMouseClick CLICK on " + e.srcElement.id + ", CibleFinale=" + CibleFinale.id + "; Type:" + CibleFinale.JnsEng_Type);
 		GestionMenu ( CibleFinale , 1 );
 	break;
@@ -502,7 +520,8 @@ function SimpleCommutation ( Obj ) {
 function FonduTransparent ( Obj ) {
 	var ProgressionSin = Math.sin(Math.PI * Obj.JnsEng_Progression / 2);
 	var a = ( Obj.JnsEng_Direction * 2 );
-	if ( de.cliEnv.browser.support == 'MSIE7' ) { a = a + 1 }
+	// TODO 20261226 - clean up		
+	//if ( de.cliEnv.browser.support == 'MSIE7' ) { a = a + 1 }
 	switch ( a ) {
 	case 0 :	Obj.style.opacity =  Obj.style.MozOpacity = 1 - ProgressionSin;					break;
 	case 1 :	Obj.style.filter = 'alpha(opacity=' + (100 - (ProgressionSin * 100)) + ')';		break;

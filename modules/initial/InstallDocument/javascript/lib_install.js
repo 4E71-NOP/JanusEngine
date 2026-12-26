@@ -49,7 +49,11 @@ class LibInstall {
 		];
 		this.saveConfig = {};
 
-		if (window.XMLHttpRequest) {
+		l.Log[this.dbgInstFonction]("LibInstall : Modern browser! => window.XMLHttpRequest");
+			this.xmlhttp = new XMLHttpRequest();		// IE7+, Firefox, Chrome, Opera, Safari
+
+			// TODO 20261226 - clean up		
+/*		if (window.XMLHttpRequest) {
 			l.Log[this.dbgInstFonction]("LibInstall : Modern browser! => window.XMLHttpRequest");
 			this.xmlhttp = new XMLHttpRequest();
 		}		// IE7+, Firefox, Chrome, Opera, Safari
@@ -57,7 +61,7 @@ class LibInstall {
 			l.Log[this.dbgInstFonction]("LibInstall : Crappy browser! => window.XMLHttpRequest");
 			this.xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
 		}		// IE6, IE5
-
+*/
 		// The anonymous function scope will **NOT** be from this class. It's a standalone.
 		// this.xmlhttp.onreadystatechange = function () {
 		// 	if ( tdb.xmlhttp.readyState == 4 && tdb.xmlhttp.status == 200 ) {
@@ -205,6 +209,7 @@ class LibInstall {
 				mi.setUrl(this.monitorURL);
 				mi.startInterval();
 
+				// TODO 20261226 - clean up		
 				// let mainInstallRequest = new XMLHttpRequest(); 
 				// mainInstallRequest.open( "POST" , InstallURL , true );
 				// mainInstallRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");

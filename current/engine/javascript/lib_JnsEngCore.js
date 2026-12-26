@@ -98,25 +98,25 @@ class DetectionEnvironment {
 			'inconnu': {}
 		};
 
-		var browserSection = this.BrowserSupportList.Chrome;
+		let browserSection = this.BrowserSupportList.Chrome;
 		for (let i = 1; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
 		browserSection = this.BrowserSupportList.Explorer;
 		for (let i = 5; i <= 15; i++) { browserSection[i] = "MSIE" + i; }
 
-		var browserSection = this.BrowserSupportList.Firefox;
+		browserSection = this.BrowserSupportList.Firefox;
 		for (let i = 1; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
-		var browserSection = this.BrowserSupportList.Konqueror;
+		browserSection = this.BrowserSupportList.Konqueror;
 		for (let i = 3; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
-		var browserSection = this.BrowserSupportList.Opera;
+		browserSection = this.BrowserSupportList.Opera;
 		for (let i = 5; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
-		var browserSection = this.BrowserSupportList.Safari;
+		browserSection = this.BrowserSupportList.Safari;
 		for (let i = 3; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
-		var browserSection = this.BrowserSupportList.inconnu;
+		browserSection = this.BrowserSupportList.inconnu;
 		for (let i = 1; i <= 1000; i++) { browserSection[i] = "DOM"; }
 
 
@@ -211,20 +211,23 @@ class ElementHandling {
 					document.body.style.overflow = '';
 					document.body.scrollTop = '';
 				},
-				'MSIE7': function () {
+				
+				// TODO 20261226 - clean up		
+/*				'MSIE7': function () {
 					document.body.scroll = 'yes';
 					document.body.style.overflow = 'scroll';
 				}
-			},
+*/			},
 			'1': {
 				'DOM': function () {
 					document.body.style.overflow = 'hidden';
 				},
-				'MSIE7': function () {
+				// TODO 20261226 - clean up		
+/*				'MSIE7': function () {
 					document.body.scroll = 'no';
 					document.body.style.overflow = 'hidden';
 				}
-			}
+*/			}
 		};
 
 		// 0 8 4
@@ -272,7 +275,12 @@ class ElementHandling {
 	 */
 	UpdateWindowSize(mode) {
 		var x, y;
-		switch (de.cliEnv.browser.support) {
+		
+		x = window.innerWidth;
+		y = window.innerHeight;
+		
+		// TODO 20261226 - clean up		
+/*		switch (de.cliEnv.browser.support) {
 			case 'MSIE7':
 				x = document.body.offsetWidth;
 				y = document.body.offsetHeight;
@@ -282,7 +290,7 @@ class ElementHandling {
 				y = window.innerHeight;
 				break;
 		}
-
+*/
 		switch (mode) {
 			case 'x': return x; break;
 			case 'y': return y; break;
@@ -339,11 +347,13 @@ class ElementHandling {
 			obj.style.display = 'none';
 		}
 		if (obj.style.visibility == 'hidden') {
-			switch (de.cliEnv.browser.support) {
+			let ScrollY = window.pageYOffset;
+			// TODO 20261226 - clean up		
+/*			switch (de.cliEnv.browser.support) {
 				case 'DOM': var ScrollY = window.pageYOffset; break;
 				case 'MSIE7': var ScrollY = document.body.scrollTop; break;
 			}
-			// It must be visible in order for offsetWidth to be processed
+*/			// It must be visible in order for offsetWidth to be processed
 			// properly (!=0). Keep the commands order!
 			obj.style.visibility = 'visible';
 			obj.style.display = displayType;
@@ -403,11 +413,14 @@ class ElementHandling {
 				break;
 			case 1:
 				this.wpsa[1][de.cliEnv.browser.support]();
-				switch (de.cliEnv.browser.support) {
+				let ScrollY = window.pageYOffset;
+				
+				// TODO 20261226 - clean up		
+/*				switch (de.cliEnv.browser.support) {
 					case 'DOM': var ScrollY = window.pageYOffset; break;
 					case 'MSIE7': var ScrollY = document.body.scrollTop; break;
 				}
-				var Obj = this.Gebi(Div);
+*/				let Obj = this.Gebi(Div);
 				Obj.style.top = ScrollY + 'px';
 				Obj.style.left = 0 + 'px';
 
@@ -539,7 +552,11 @@ class MouseManagement {
 	 * called 'MouseEvent()'.
 	 */
 	LocateMouse(e) {
-		switch (de.cliEnv.browser.support) {
+			this.mouseData.PosX = e.pageX;
+			this.mouseData.PosY = e.pageY;
+			
+			// TODO 20261226 - clean up		
+/*		switch (de.cliEnv.browser.support) {
 			case 'DOM':
 				this.mouseData.PosX = e.pageX;
 				this.mouseData.PosY = e.pageY;
@@ -549,9 +566,9 @@ class MouseManagement {
 				this.mouseData.PosY = window.event.y + document.body.scrollTop;
 				break;
 		}
-
-		var MTime = (new Date()).getTime()
-		var now = MTime - this.mouseData.lastExec;
+*/
+		let MTime = (new Date()).getTime()
+		let now = MTime - this.mouseData.lastExec;
 		if (now > this.mouseData.Frequency) {
 			for (var i in this.mouseFunctionList) {
 				var obj = this.mouseFunctionList[i].obj;

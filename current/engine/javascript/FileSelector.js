@@ -26,8 +26,12 @@
 class FileSelector {
 	constructor(target) {
 		this.dbgFS = 1;
-		
-		if (window.XMLHttpRequest) {
+
+		this.xmlHttp = new XMLHttpRequest();		// IE7/9+, Firefox, Chrome, Opera, Safari
+		l.Log[this.dbgFS]("FileSelector : DOM");
+
+		// TODO 20261226 - clean up		
+/*		if (window.XMLHttpRequest) {
 			this.xmlHttp = new XMLHttpRequest();		// IE7+, Firefox, Chrome, Opera, Safari
 			l.Log[this.dbgFS]("FileSelector : DOM");
 		}
@@ -35,7 +39,7 @@ class FileSelector {
 			this.xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");				// IE6, IE5
 			JSJournal[this.dbgFS]("FileSelector : Shity browser");
 		}
-
+*/
 		this.xmlHttp.onreadystatechange = function () {
 			l.Log[this.dbgFS]("FileSelector : this.readyState="+this.readyState+" ; this.status="+this.status+"; this.targetDivId="+this.targetDivId);
 			if (this.readyState == 4 && this.status == 200) {

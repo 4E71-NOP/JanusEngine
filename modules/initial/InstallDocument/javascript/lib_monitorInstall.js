@@ -24,8 +24,12 @@ class LibMonitorInstall {
 		this.monitorXmlhttp = null;
 		this.monitorXmlhttpBusyState = false;
 		this.intervalDelay = 500
-
-		if (window.XMLHttpRequest) {
+		l.Log[this.dbgMonitorFonction]("LibInstall : Modern browser! => window.XMLHttpRequest");
+		this.monitorXmlhttp = new XMLHttpRequest();		// IE7+, Firefox, Chrome, Opera, Safari
+		
+		
+		// TODO 20261226 - clean up		
+/*		if (window.XMLHttpRequest) {
 			l.Log[this.dbgMonitorFonction]("LibInstall : Modern browser! => window.XMLHttpRequest");
 			this.monitorXmlhttp = new XMLHttpRequest();
 		}		// IE7+, Firefox, Chrome, Opera, Safari
@@ -33,17 +37,19 @@ class LibMonitorInstall {
 			l.Log[this.dbgMonitorFonction]("LibInstall : Crappy browser! => window.XMLHttpRequest");
 			this.monitorXmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
 		}		// IE6, IE5
-
+*/
 		// The anonymous function scope will **NOT** be from this class. It's a standalone. So no log faiclity, etc.
 		this.monitorXmlhttp.onreadystatechange = function () {
 			if (mi.monitorXmlhttp.readyState == 4 && mi.monitorXmlhttp.status == 200) {
 				var res = JSON.parse(mi.monitorXmlhttp.response);
 
+				// TODO 20261226 - clean up		
 				// console.log("Installation answered... parsing answer:");
 				// console.table(res);
 
 				mi.monitorUpdateReport(res);
 			} else {
+				// TODO 20261226 - clean up		
 				// console.log("monitorXmlhttp.onreadystatechange triggered but it's not there yet."
 				// 	+ " mi.monitorXmlhttp.readyState = '" + mi.monitorXmlhttp.readyState + "'."
 				// 	+ " mi.monitorXmlhttp.status = '" + mi.monitorXmlhttp.status + "' "
