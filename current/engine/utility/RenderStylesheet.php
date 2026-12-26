@@ -17,7 +17,6 @@
 // --------------------------------------------------------------------------------------------
 // @JanusEngine:license-end
 
-
 class RenderStylesheet {
 	private static $Instance = null;
 	private $ThemeDataObj = null;
@@ -55,20 +54,19 @@ class RenderStylesheet {
 		$themeArray['tableName'] = $tableName;
 		
 		$baseUrl  = $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl');
-		$Content = "
-<style type='text/css'>
-<!--
-/*
-//----------------------------------------------------------------------------
-// Janus Engine - Generated stylesheet
-//----------------------------------------------------------------------------
-// Theme : ".$themeArray['theme_name']."
-// Date : ".$bts->TimeObj->timestampToDate(time())."
-// fileName : ".$themeArray['theme_name'].".css
-//----------------------------------------------------------------------------
-*/
-html { width:100%; height:100%;}\r\r
-";
+		$Content = "<style type='text/css'>"
+			. "<!--\r"
+			. "/*"
+			. "//----------------------------------------------------------------------------\r"
+			. "// Janus Engine - Generated stylesheet\r"
+			. "//----------------------------------------------------------------------------\r"
+			. "// Theme : ".$themeArray['theme_name'] . "\r"
+			. "// Date : ".$bts->TimeObj->timestampToDate(time())."\r"
+			. "// fileName : ".$themeArray['theme_name'].".css\r"
+			. "//----------------------------------------------------------------------------\r"
+			. "*/\r"
+			. "html { width:100%; height:100%;}\r\r"
+			;
 		$blockIdList = &$themeArray['blockTFirstInLineId'];
 		for ( $i = 1 ; $i <= $themeArray['blockTCount'] ; $i++ ) {
 			$themeArray['currentBlock']	= $bts->StringFormatObj->getDecorationBlockName( "B", $blockIdList[$i] , "");
@@ -162,8 +160,6 @@ html { width:100%; height:100%;}\r\r
 		}
 
 	// --------------------------------------------------------------------------------
-	// top: ". floor( $themeArray['theme_admctrl_width']/ 2 )."px; 
-	// left: ".floor( $themeArray['theme_admctrl_height']/ 2 )."px; 
 	$Content .= "
 	.centered { text-align: center; }\r"
 	
@@ -254,8 +250,8 @@ html { width:100%; height:100%;}\r\r
 	 * @return string
 	 */
 	private function renderStylesheetDeco20 (&$infos) {
-		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
+// 		$bts = BaseToolSet::getInstance();
+ 		$CurrentSetObj = CurrentSet::getInstance();
 		$ServerInfosObj = $CurrentSetObj->ServerInfosObj;
 		$p = &$infos[$infos['currentBlock']."T"];
 		$dir = $this->ThemeDataObj->getDefinitionValue("directory");
@@ -309,32 +305,26 @@ html { width:100%; height:100%;}\r\r
 		if ( strlen($p['tab_c'] ?? '')>0)	{ $Content .= $this->makeCssIdString ($infos, ".",		$infos['currentBlock'], "T", "_tab_hover_c",	" { background-image: url(".$baseUrl."media/theme/".$dir."/".$p['tab_c'].");	padding-top: 0px;	padding-left: 0px;	vertical-align: bottom;	width: ".$p['tab_c_width']."px;	height: ".$p['tab_height']."px;	background-position: ".($p['tab_offset_x']*2)."px -".($p['tab_offset_y']*2)."px;	background-repeat : no-repeat;	overflow:hidden;	text-align: center;	color: ".$p['tab_hover_txt_col'].";																											".((strlen($p['tab_hover_txt_bg_col']  ?? '')>0) ? "background-color:".$p['tab_hover_txt_bg_col']	: ""	)."; }\r");										}
 
 		$Content .= $this->makeCssIdString ($infos, ".",		$infos['currentBlock'], "T", "_tabFrame",			" { padding: 5px ; vertical-align: top; ".((strlen($p['tab_frame_bg_img'] ?? '')>0) ? "background-image: url(".$baseUrl."media/theme/".$dir."/".$p['tab_frame_bg_img'].");" : "")."  ".((strlen($p['tab_frame_bg_col'] ?? '')>0) ? "background-color: ".$p['tab_frame_bg_col'].";":"")." }\r\r");
-
 		$protocol = ( $ServerInfosObj->getServerInfosEntry('sslState') == 1) ? "https://" : "http://" ;
-			
-		$rootPath = $CurrentSetObj->ServerInfosObj->getServerInfosEntry('DOCUMENT_ROOT')."/media/theme/".$dir."/";
 
 		if ( 
 			isset($p['txt_font_name_normal']) 
-			&& isset($p['txt_font_filename_normal']) 
-			// && file_exists($rootPath.$p['txt_font_filename_normal'])
-			) {
+				&& isset($p['txt_font_filename_normal']) 
+				) {
 				$Content .= "@font-face {	font-family: '".$p['txt_font_name_normal']."'; src: url('".$protocol.$ServerInfosObj->getServerInfosEntry('srvHost')."/media/theme/".$dir."/".$p['txt_font_filename_normal']."');}\r";
 		}
 
 		if ( 
 			isset($p['txt_font_name_bold']) 
-			&& isset($p['txt_font_filename_bold'])
-			// && file_exists($rootPath.$p['txt_font_filename_bold'])
-			) {
+				&& isset($p['txt_font_filename_bold'])
+				) {
 				$Content .= "@font-face {	font-family: '".$p['txt_font_name_bold']."'; font-weight:bold; src: url('".$protocol.$ServerInfosObj->getServerInfosEntry('srvHost')."/media/theme/".$dir."/".$p['txt_font_filename_bold']."');}\r";
 		}
 
 		if ( 
 			isset($p['txt_font_name_italic'])  
-			&& isset($p['txt_font_filename_italic'])
-			// && file_exists($rootPath.$p['txt_font_filename_bold'])
-			) {
+				&& isset($p['txt_font_filename_italic'])
+				) {
 				$Content .= "@font-face {	font-family: '".$p['txt_font_name_italic']."'; font-style:italic; src: url('".$protocol.$ServerInfosObj->getServerInfosEntry('srvHost')."/media/theme/".$dir."/".$p['txt_font_filename_italic']."');}\r";
 		}
 		
@@ -493,7 +483,6 @@ html { width:100%; height:100%;}\r\r
 	}
 	
 	private function renderStylesheetDeco40 (&$infos) {
-		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$type = $infos['currentBlockType'];
 		$p = &$infos[$infos['currentBlock'].$type];
@@ -517,7 +506,6 @@ html { width:100%; height:100%;}\r\r
 	}
 	
 	private function renderStylesheetDeco50 (&$infos) {
-		$bts = BaseToolSet::getInstance();
 		$CurrentSetObj = CurrentSet::getInstance();
 		$type = $infos['currentBlockType'];
 		$p = &$infos[$infos['currentBlock'].$type];
@@ -545,63 +533,6 @@ html { width:100%; height:100%;}\r\r
 		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex54", " { background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex54'].");	" . (strlen($p['ex54_bgp'] ?? '') > 0 ? "background-position:".str_replace('-', ' ', $p['ex54_bgp']) : "").";	grid-column:4;		grid-row:5;		justify-self:left;	align-self:flex-start;	width:".$p['ex54_x']."px;	height: ".$p['ex54_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
 		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex55", " { background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex55'].");	" . (strlen($p['ex55_bgp'] ?? '') > 0 ? "background-position:".str_replace('-', ' ', $p['ex55_bgp']) : "").";	grid-column:5;		grid-row:5;		justify-self:left;	align-self:flex-start;	width:".$p['ex55_x']."px;	height: ".$p['ex55_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
 		
-		return "\r".$Content;
-	}
-	
-	/**
-	 * 
-	 * DEPRECATED<br>
-	 * <br>
-	 * Will not be used because of the many CSS problems lying there and the fact that the INXX divs will get in the way of sliders.<br>
-	 * 
-	 * @deprecated
-	 * @param array $infos
-	 * @return string
-	 */
-	private function renderStylesheetDeco60 (&$infos) {
-		$bts = BaseToolSet::getInstance();
-		$CurrentSetObj = CurrentSet::getInstance();
-		$type = $infos['currentBlockType'];
-		$p = &$infos[$infos['currentBlock'].$type];
-		$baseUrl  = $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl');
-
-		$Content = "";
-		$dir = $this->ThemeDataObj->getDefinitionValue("directory");
-		if ( $p['a_line_height'] > 0 ) { $supLH = "; line-height: ". $p['a_line_height']."px;"; }
-		
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex11", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex11'].");	background-position:".str_replace('-', ' ', ( $p['ex11_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex11_x']."px;	height: ".$p['ex11_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex12", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex12'].");	background-position:".str_replace('-', ' ', ( $p['ex12_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex12_x']."px;	height: ".$p['ex12_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex13", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex13'].");	background-position:".str_replace('-', ' ', ( $p['ex13_bgp'] ?? '' )).";	vertical-align: bottom;								height: ".$p['ex13_y']."px;		background-repeat : repeat-x;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex14", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex14'].");	background-position:".str_replace('-', ' ', ( $p['ex14_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex14_x']."px;	height: ".$p['ex14_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex15", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex15'].");	background-position:".str_replace('-', ' ', ( $p['ex15_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex15_x']."px;	height: ".$p['ex15_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex21", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex21'].");	background-position:".str_replace('-', ' ', ( $p['ex21_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex21_x']."px;	height: ".$p['ex21_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex22", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex22'].");	background-position:".str_replace('-', ' ', ( $p['ex22_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex22_x']."px;									background-repeat : repeat;		overflow:hidden".$supLH."}\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex25", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex25'].");	background-position:".str_replace('-', ' ', ( $p['ex25_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex25_x']."px;	height: ".$p['ex25_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex31", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex31'].");	background-position:".str_replace('-', ' ', ( $p['ex31_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex31_x']."px;	height: ".$p['ex31_y']."px;		background-repeat : repeat-y;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex35", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex35'].");	background-position:".str_replace('-', ' ', ( $p['ex35_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex35_x']."px;	height: ".$p['ex35_y']."px;		background-repeat : repeat-y;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex41", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex41'].");	background-position:".str_replace('-', ' ', ( $p['ex41_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex41_x']."px;	height: ".$p['ex41_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex45", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex45'].");	background-position:".str_replace('-', ' ', ( $p['ex45_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex45_x']."px;	height: ".$p['ex45_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex51", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex51'].");	background-position:".str_replace('-', ' ', ( $p['ex51_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex51_x']."px;	height: ".$p['ex51_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex52", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex52'].");	background-position:".str_replace('-', ' ', ( $p['ex52_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex52_x']."px;	height: ".$p['ex52_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex53", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex53'].");	background-position:".str_replace('-', ' ', ( $p['ex53_bgp'] ?? '' )).";	vertical-align: bottom;								height: ".$p['ex53_y']."px;		background-repeat : repeat-x;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex54", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex54'].");	background-position:".str_replace('-', ' ', ( $p['ex54_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex54_x']."px;	height: ".$p['ex54_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_ex55", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['ex55'].");	background-position:".str_replace('-', ' ', ( $p['ex55_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['ex55_x']."px;	height: ".$p['ex55_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in11", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in11'].");	background-position:".str_replace('-', ' ', ( $p['in11_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in11_x']."px;	height: ".$p['in11_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in12", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in12'].");	background-position:".str_replace('-', ' ', ( $p['in12_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in12_x']."px;	height: ".$p['in12_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in13", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in13'].");	background-position:".str_replace('-', ' ', ( $p['in13_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in13_x']."px;	height: ".$p['in13_y']."px;		background-repeat : repeat-x;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in14", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in14'].");	background-position:".str_replace('-', ' ', ( $p['in14_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in14_x']."px;	height: ".$p['in14_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in15", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in15'].");	background-position:".str_replace('-', ' ', ( $p['in15_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in15_x']."px;	height: ".$p['in15_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in21", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in21'].");	background-position:".str_replace('-', ' ', ( $p['in21_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in21_x']."px;	height: ".$p['in21_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in25", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in25'].");	background-position:".str_replace('-', ' ', ( $p['in25_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in25_x']."px;	height: ".$p['in25_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in31", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in31'].");	background-position:".str_replace('-', ' ', ( $p['in31_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in31_x']."px;	height: ".$p['in31_y']."px;		background-repeat : repeat-y;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in35", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in35'].");	background-position:".str_replace('-', ' ', ( $p['in35_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in35_x']."px;	height: ".$p['in35_y']."px;		background-repeat : repeat-y;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in41", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in41'].");	background-position:".str_replace('-', ' ', ( $p['in41_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in41_x']."px;	height: ".$p['in41_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in45", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in45'].");	background-position:".str_replace('-', ' ', ( $p['in45_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in45_x']."px;	height: ".$p['in45_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in51", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in51'].");	background-position:".str_replace('-', ' ', ( $p['in51_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in51_x']."px;	height: ".$p['in51_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in52", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in52'].");	background-position:".str_replace('-', ' ', ( $p['in52_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in52_x']."px;	height: ".$p['in52_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in53", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in53'].");	background-position:".str_replace('-', ' ', ( $p['in53_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in53_x']."px;	height: ".$p['in53_y']."px;		background-repeat : repeat-x;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in54", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in54'].");	background-position:".str_replace('-', ' ', ( $p['in54_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in54_x']."px;	height: ".$p['in54_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
-		$Content .= $this->makeCssIdString ($infos, ".", $infos['currentBlock'], $type, "_in55", " { position: absolute; background-image: url(".$baseUrl."media/theme/".$dir."/".$p['in55'].");	background-position:".str_replace('-', ' ', ( $p['in55_bgp'] ?? '' )).";	vertical-align: bottom;	width: ".$p['in55_x']."px;	height: ".$p['in55_y']."px;		background-repeat : no-repeat;	overflow:hidden }\r");
 		return "\r".$Content;
 	}
 	
