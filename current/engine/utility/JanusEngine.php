@@ -305,8 +305,8 @@ class JanusEngine
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : About to render javascript"));
 // 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tconsole.log ( TabInfoModule );");
 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\telm.Gebi('JnsEngBody').style.visibility = 'visible';");
-			$this->GeneratedScript->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
-			$this->GeneratedScript->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
+// 			$this->GeneratedScript->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
+// 			$this->GeneratedScript->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
 
 			$this->GeneratedScript->AddObjectEntry('TooltipConfig', "'default' : { 'State':1, 'X':320, 'Y':160 }");
 			

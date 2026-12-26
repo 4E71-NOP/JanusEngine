@@ -311,10 +311,10 @@ class JnsEngInstall
 		$GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_JnsEngCore.js');
 		// $GeneratedScriptObj->insertString('JavaScript-File', 'current/install/install_routines/install_test_db.js' );
 		// $GeneratedScriptObj->insertString('JavaScript-File', 'current/install/install_routines/install_fonctions.js' );
-		$GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
+// 		$GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
 		$GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_ElementAnimation.js');
 
-		$GeneratedScriptObj->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
+// 		$GeneratedScriptObj->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
 
 		$GeneratedScriptObj->insertString('JavaScript-OnLoad', "\telm.Gebi( 'JnsEngBody' ).style.visibility = 'visible';");
 
