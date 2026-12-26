@@ -28,7 +28,6 @@ self::$ActionTable['add']['decoration']			= function (&$a) {
 		case _DECO_1DIV_:		$targetTable = "deco_30_1_div";			$idv = "30_id";			break;
 		case _DECO_ELEGANCE_:	$targetTable = "deco_40_elegance";		$idv = "40_id";			break;
 		case _DECO_EXQUISITE_:	$targetTable = "deco_50_exquisite";		$idv = "50_id";			break;
-		case _DECO_ELYSION_:	$targetTable = "deco_60_elysion";		$idv = "60_id";			break;
 		//@formatter:on
 	}
 
@@ -88,7 +87,6 @@ self::$ActionTable['show']['decoration']	= function (&$a) {
 			. "WHEN 30 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_30_1_div d2 WHERE d2.fk_deco_id = d.deco_id) "
 			. "WHEN 40 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_40_elegance d2 WHERE d2.fk_deco_id = d.deco_id) "
 			. "WHEN 50 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_50_exquisite d2 WHERE d2.fk_deco_id = d.deco_id) "
-			. "WHEN 60 THEN (SELECT GROUP_CONCAT(d2.deco_variable_name, '=', d2.deco_value) FROM Jet_deco_60_elysion d2 WHERE d2.fk_deco_id = d.deco_id) "
 			. "END AS 'Content' "
 			. "FROM "
 			. $a['sqlTables']['decoration'] . " d "

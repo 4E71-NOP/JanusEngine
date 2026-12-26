@@ -146,7 +146,6 @@ define("_DECO_CALIGRAPH_", 20);
 define("_DECO_1DIV_", 30);
 define("_DECO_ELEGANCE_", 40);
 define("_DECO_EXQUISITE_", 50);
-define("_DECO_ELYSION_", 60);
 
 
 // --------------------------------------------------------------------------------------------

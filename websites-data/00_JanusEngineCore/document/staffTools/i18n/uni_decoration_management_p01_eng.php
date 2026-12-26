@@ -32,7 +32,6 @@ $bts->I18nTransObj->apply(
 				30	=>	"1_DIV",
 				40	=>	"Elegance",
 				50	=>	"Exquisite",
-				60	=>	"Elysion",
 			),
 			"state"			=> array(
 				0	=> "Offline",

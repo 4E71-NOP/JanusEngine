@@ -122,14 +122,6 @@ class ThemeData
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;
-						case _DECO_ELYSION_:
-						case "elysion":
-							$DecoTmpObj = new Deco60_Elysion();
-							$DecoTmpObj->getDeco60_ElysionDataFromDB($CurrentBlock['deco_id']);
-							$this->ThemeData[$BlockG] = $DecoTmpObj->getDeco60_Elysion();
-							$addBlockFlag = 1;
-							unset($DecoTmpObj);
-							break;
 					}
 					$this->ThemeData[$BlockG]['deco_type'] = $CurrentBlock['deco_type'];
 				} else {
@@ -272,14 +264,6 @@ class ThemeData
 							$DecoTmpObj = new Deco50_Exquisite();
 							$DecoTmpObj->getDeco50_ExquisiteDataFromDB($CurrentBlock['deco_id']);
 							$this->ThemeData[$BlockM] = array_merge($this->ThemeData[$BlockM], $DecoTmpObj->getDeco50_Exquisite());
-							$addBlockFlag = 1;
-							unset($DecoTmpObj);
-							break;
-						case _DECO_ELYSION_:
-						case "elysion":
-							$DecoTmpObj = new Deco60_Elysion();
-							$DecoTmpObj->getDeco60_ElysionDataFromDB($CurrentBlock['deco_id']);
-							$this->ThemeData[$BlockM] = array_merge($this->ThemeData[$BlockM], $DecoTmpObj->getDeco60_Elysion());
 							$addBlockFlag = 1;
 							unset($DecoTmpObj);
 							break;

@@ -29,7 +29,6 @@ $bts->I18nTransObj->apply(
 			'1_div'			=> '1 stylised DIV',
 			'elegance'		=> 'Elegance',
 			'exquisite'		=> 'Exquisite',
-			'elysion'		=> 'Elysion',
 	
 			"t1l1c1"		=>	"ID",
 			"t1l2c1"		=>	"Nom",

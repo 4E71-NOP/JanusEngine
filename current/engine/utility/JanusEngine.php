@@ -808,7 +808,6 @@ class JanusEngine
 		$ClassLoaderObj->provisionClass('Deco30_1Div');
 		$ClassLoaderObj->provisionClass('Deco40_Elegance');
 		$ClassLoaderObj->provisionClass('Deco50_Exquisite');
-		$ClassLoaderObj->provisionClass('Deco60_Elysion');
 		$ClassLoaderObj->provisionClass('ThemeDescriptor');
 
 		$CurrentSetObj->setThemeDescriptorObj(new ThemeDescriptor());

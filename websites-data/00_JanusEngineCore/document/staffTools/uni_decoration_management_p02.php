@@ -250,13 +250,6 @@ switch ($currentDecorationObj->getDecorationEntry('deco_type')) {
 		$ClassLoaderObj->provisionClass('RenderDeco50Exquisite');
 		$DecoRenderer = RenderDeco50Exquisite::getInstance();
 		break;
-	case _DECO_ELYSION_:
-		$ClassLoaderObj->provisionClass('Deco60_Elysion');
-		$TmpDeco = new Deco60_Elysion();
-		$TmpDeco->getDeco60_ElysionDataFromDB($currentDecorationObj->getDecorationEntry('deco_id'));
-		$ClassLoaderObj->provisionClass('RenderDeco60Elysion');
-		$DecoRenderer = RenderDeco60Elysion::getInstance();
-		break;
 }
 
 // Preparing for RenderDeco

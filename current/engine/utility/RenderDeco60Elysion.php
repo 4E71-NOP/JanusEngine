@@ -18,7 +18,16 @@
 // @JanusEngine:license-end
 
 
-
+/**
+ * @deprecated
+ * No longer viable option.
+ * - CSS has changed
+ * - The INxx are getting in the way (sliders and such clicable)
+ * - Not used so far. 
+ * 
+ * @author tex
+ *
+ */
 class RenderDeco60Elysion implements RenderDeco {
 	private static $Instance = null;
 	

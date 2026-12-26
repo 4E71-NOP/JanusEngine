@@ -194,7 +194,6 @@ if ($bts->CMObj->getConfigurationSubEntry('functions', 'commandLineEngine') == '
 			30  => "Div", 
 			40  => "Elegance", 
 			50  => "Equisite", 
-			60  => "Elysion", 
 		);
 		$tabDocType = array(
 			0 => "HTML",

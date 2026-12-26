@@ -101,7 +101,6 @@ class StringFormat
 		self::$ConvertTable['decoration']['1_div']				= 30;
 		self::$ConvertTable['decoration']['elegance']			= 40;
 		self::$ConvertTable['decoration']['exquisite']			= 50;
-		self::$ConvertTable['decoration']['elysion']			= 60;
 
 		self::$ConvertTable['article_config']['no']				= &self::$ConvertTable['universal']['no'];
 		self::$ConvertTable['article_config']['yes']			= &self::$ConvertTable['universal']['yes'];

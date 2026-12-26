@@ -86,7 +86,6 @@ html { width:100%; height:100%;}\r\r
 					case 30:	case "1_div":		$Content .= $this->renderStylesheetDeco30($themeArray);	break;
 					case 40:	case "elegance":	$Content .= $this->renderStylesheetDeco40($themeArray);	break;
 					case 50:	case "exquise":		$Content .= $this->renderStylesheetDeco50($themeArray);	break;
-					case 60:	case "elysion":		$Content .= $this->renderStylesheetDeco60($themeArray);	break;
 				}
 			}
 		}
@@ -157,7 +156,6 @@ html { width:100%; height:100%;}\r\r
 					case 30:	case "1_div":		$Content .= $this->renderStylesheetDeco30($themeArray);	break;
 					case 40:	case "elegance":	$Content .= $this->renderStylesheetDeco40($themeArray);	break;
 					case 50:	case "exquise":		$Content .= $this->renderStylesheetDeco50($themeArray);	break;
-					case 60:	case "elysion":		$Content .= $this->renderStylesheetDeco60($themeArray);	break;
 				}
 				$Content .= "\r\r";
 			}

@@ -126,7 +126,6 @@ self::$PreRequisiteTable['add']['decoration'] = array(
 		array("table" => "deco_30_1_div",		"column" => "deco_line_number",		"target" => "30_id"),
 		array("table" => "deco_40_elegance",	"column" => "deco_line_number",		"target" => "40_id"),
 		array("table" => "deco_50_exquisite",	"column" => "deco_line_number",		"target" => "50_id"),
-		array("table" => "deco_60_elysion",		"column" => "deco_line_number",		"target" => "60_id"),
 	),
 	"columns" => array(
 		array("v" => "id",				"t" => "deco_id"),

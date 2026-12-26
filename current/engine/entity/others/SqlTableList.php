@@ -36,7 +36,6 @@ class SqlTableList
 		'deco_30_1_div',
 		'deco_40_elegance',
 		'deco_50_exquisite',
-		'deco_60_elysion',
 		'definition',
 		'document',
 		'document_share',

@@ -170,11 +170,6 @@ class RenderModule {
 				$ClassLoaderObj->provisionClass("RenderDeco50Exquisite");
 				$RenderDeco = RenderDeco50Exquisite::getInstance();
 				break;
-			case 60:	
-			case "elysion":
-				$ClassLoaderObj->provisionClass("RenderDeco60Elysion");
-				$RenderDeco = RenderDeco60Elysion::getInstance();
-				break;
 			default:
 				$mn = $infos['module_name'];
 				$bts->LMObj->msgLog( array( 'level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Decoration number:'".$infos['deco_type']."' (if == 10000 then it's ok)"));

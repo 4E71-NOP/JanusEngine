@@ -525,7 +525,6 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		$ClassLoaderObj->provisionClass('RenderDeco301Div');
 		$ClassLoaderObj->provisionClass('RenderDeco40Elegance');
 		$ClassLoaderObj->provisionClass('RenderDeco50Exquisite');
-		$ClassLoaderObj->provisionClass('RenderDeco60Elysion');
 
 		$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " DécoType : " . $infosTmp['blockG']));
 
@@ -543,11 +542,6 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 			case 50:
 			case "exquise":
 				$PmRenderDeco = RenderDeco50Exquisite::getInstance();
-				$decoTmp = $PmRenderDeco->render($infosTmp);
-				break;
-			case 60:
-			case "elysion":
-				$PmRenderDeco = RenderDeco60Elysion::getInstance();
 				$decoTmp = $PmRenderDeco->render($infosTmp);
 				break;
 			default:

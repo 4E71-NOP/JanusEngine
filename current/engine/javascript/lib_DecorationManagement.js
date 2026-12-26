@@ -17,6 +17,10 @@
 // @JanusEngine:license-end
 
 //Decoration management functions
+
+/**
+ * @deprecated
+ */
 class DecorationManagement {
 	constructor() {
 		this.dbgCalcDeco = 0;
@@ -94,11 +98,11 @@ class DecorationManagement {
 			case 50:
 				this.UpdateDeco50(d);
 				break;
-			case 'elysion':
+/*			case 'elysion':
 			case 60:
 				this.UpdateDeco60(d);
 				break;
-		}
+*/		}
 	}
 
 	getContentWidth(elm) {
