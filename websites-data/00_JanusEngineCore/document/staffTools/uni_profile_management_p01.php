@@ -732,7 +732,6 @@ if ($UserObj->getUserEntry('user_login') == "anonymous") {
 		$T['ContentCfg']['tabs'][$curTab]['NbrOfLines'] = $l;
 		$T['ContentCfg']['tabs'][$curTab]['NbrOfCells'] = 1;
 		$T['ContentCfg']['tabs'][$curTab]['TableCaptionPos'] = 0;
-		$T['ContentCfg']['tabs'][$curTab]['onClickExec'] = "dm.UpdateAllDecoModule(TabInfoModule);";
 
 		$curTab++;
 	}

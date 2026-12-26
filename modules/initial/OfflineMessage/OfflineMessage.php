@@ -148,14 +148,7 @@ class ModuleOffLineMessage
 				</div>\r";
 
 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_JnsEngCore.js');
-// 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnLoad', "\telm.Gebi('JnsEngBody').style.visibility = 'visible';");
-// 			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
-
-			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-			$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-			$CurrentSetObj->GeneratedScriptObj->insertString("JavaScript-Data", "var TabInfoModule = new Array();\r");
-
 
 			$JavaScriptContent = "<!-- JavaScript -->\r\r";
 			$JavaScriptContent .= $CurrentSetObj->GeneratedScriptObj->renderScriptFileWithBaseURL("JavaScript-File", "<script type='text/javascript' src='", "'></script>\r");

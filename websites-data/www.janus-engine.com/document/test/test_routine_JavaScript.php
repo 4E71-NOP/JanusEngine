@@ -19,7 +19,7 @@
 
 
 
-$JavaScriptInitCommandes[] = "JavaScriptTabInfoModule ( 'moduleffff' , 60 );";
+$JavaScriptInitCommandes[] = "console.log('Command passed and put in the right place');";
 
 
 ?>

@@ -58,7 +58,6 @@ class JanusEngine
 	private static $Instance = null;
 	private $authentificationMode;
 	private $authentificationAction;
-	// private $SqlTableListObj;
 	private $GeneratedScript;
 	private $ThemeDataObj;
 	private $WebSiteObj;
@@ -255,13 +254,6 @@ class JanusEngine
 			// Article
 			$this->initializeArticle();
 
-			// --------------------------------------------------------------------------------------------
-			// TODO 20261220 - Clean up
-// 			$urlUsrPass = "";
-// 			if ($bts->SMObj->getSessionEntry('sessionMode') != 1) {
-// 				$urlUsrPass = "&amp;user_login=" . $bts->SMObj->getSessionEntry('user_login');
-// 			}
-
 			// JavaScript Object
 			$this->initializeJavascript();
 
@@ -303,10 +295,7 @@ class JanusEngine
 			//
 			// --------------------------------------------------------------------------------------------
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : About to render javascript"));
-// 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tconsole.log ( TabInfoModule );");
 			$this->GeneratedScript->insertString('JavaScript-OnLoad', "\telm.Gebi('JnsEngBody').style.visibility = 'visible';");
-// 			$this->GeneratedScript->insertString('JavaScript-File', 'current/engine/javascript/lib_DecorationManagement.js');
-// 			$this->GeneratedScript->insertString('JavaScript-Init', 'var dm = new DecorationManagement();');
 
 			$this->GeneratedScript->AddObjectEntry('TooltipConfig', "'default' : { 'State':1, 'X':320, 'Y':160 }");
 			
@@ -366,11 +355,11 @@ class JanusEngine
 
 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_DEBUG_LVL0, 'msg' => __METHOD__ . " : \$_SESSION :" . $bts->StringFormatObj->arrayToString($_SESSION)));
 
-			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,	'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
+			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT,		'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
 			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT,	'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
 			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_INFORMATION,	'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
 			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_WARNING,		'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
-			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR,		'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
+			// $bts->LMObj->msgLog(array('level' => LOGLEVEL_ERROR,			'msg' => __METHOD__ . " : Test logging with levels (Between parenthesis) `Citation` array( \$PhpVariable ) \$Php_Variable array([module_id]=`5387701299386917658`, [index]=`1`, [index]=`1`) ."));
 
 			// --------------------------------------------------------------------------------------------
 			$bts->SDDMObj->disconnect_sql();
@@ -440,7 +429,6 @@ class JanusEngine
 				break;
 			case 2:
 			case 3:
-				// $bts->SMObj->setSessionEntry('ws', $bts->RequestDataObj->getRequestDataEntry('ws'));
 				$bts->SMObj->setSessionSubEntry($bts->RequestDataObj->getRequestDataEntry('ws'), 'ws', $bts->RequestDataObj->getRequestDataEntry('ws'));
 				$bts->SMObj->CheckSession();
 				break;
@@ -546,7 +534,6 @@ class JanusEngine
 		$CurrentSetObj->setWebSiteObj(new WebSite());
 		$this->WebSiteObj = $CurrentSetObj->WebSiteObj;
 		$this->WebSiteObj->getDataFromDBUsingShort();
-		// $this->WebSiteObj->getDataFromDBUsingHome();
 
 		switch ($this->WebSiteObj->getWebSiteEntry('ws_state')) {
 			case 0: // Offline
@@ -871,10 +858,6 @@ class JanusEngine
 						case "render_module":
 							// Module it is.
 							if ($insertJavascriptDecorationMgmt == false) {
-								// TODO 2026 12 25 - Clean up
-								// 								$this->GeneratedScript->insertString('JavaScript-OnLoad', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-// 								$this->GeneratedScript->insertString('JavaScript-OnResize', "\tdm.UpdateAllDecoModule(TabInfoModule);");
-// 								$this->GeneratedScript->insertString('JavaScript-Data', "var TabInfoModule = new Array();\r");
 								$insertJavascriptDecorationMgmt = true;
 							}
 							$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : `" . $A['type'] . "`; for `" . $A['module_name'] . "` and data " . $A['data']));

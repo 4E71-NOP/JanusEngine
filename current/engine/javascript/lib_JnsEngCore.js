@@ -584,6 +584,7 @@ class ModuleManagement {
 	constructor() { }
 
 	/**
+	 * @deprecated
 	 * Add a generic table into the TabInfoModule array
 	 */
 	AddModule(ModuleName, DecoType, Container, object) {
