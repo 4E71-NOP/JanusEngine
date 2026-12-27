@@ -1,6 +1,8 @@
 .metadata
 .phpdoc
+.settings
 .vscode
 .project
 DeveloperDocs/*
 .phpdoc/*
+.buildpath

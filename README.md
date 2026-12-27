@@ -3,6 +3,11 @@ This project is ment to help people to implement websites with more graphics and
 
 The jumpstart (see archives) packkage contains documentation. So by installing this package on a local machine you'll have the docs and examples. 
 
+# License & AI Opt-Out Notice
+* Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). 
+* Pursuant to Article 4(3) of EU Directive 2019/790 and Article 53(1)(c) of the EU AI Act, Text and Data Mining (TDM) and AI training on this repository are strictly prohibited (`/.well-known/tdmrep.json`).
+
+
 # Downloads
 
 ## Source
@@ -33,8 +38,3 @@ Shortcut:
 ```sh
 root@box:/mnt/web/directory/JanusEngine$ docker run --rm -v $(pwd):/data phpdoc/phpdoc:3 -d . -t ./DeveloperDocs
 ```
-
-# License
-Licence : Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) 
-https://creativecommons.org/licenses/by-nc-sa/4.0/
-

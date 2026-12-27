@@ -1,9 +1,25 @@
 Janus Engine 
+
+Copyright (c) 2005 - Faust MARIA DE AREVALO.
+
+1. PRIMARY LICENSE (HUMAN USE)
+This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+2. EXPRESS RESERVATION OF RIGHTS (EU AI ACT & TDM OPT-OUT)
+Pursuant to Article 4(3) of Directive (EU) 2019/790 and Article 53(1)(c) of Regulation (EU) 2024/1689 (EU AI Act), the copyright holder expressly reserves all rights regarding Text and Data Mining (TDM).
+
+Any automated extraction, scraping, crawling, or use of this repository for training, fine-tuning, or validating artificial intelligence (AI) or machine learning (ML) models is strictly prohibited without prior written permission. A machine-readable declaration is provided in `/.well-known/tdmrep.json`.
+
+-------------------------------------------------------------------------------
+
 This file file is part of the Janus-Engine project.
 @see       : https://github.com/4E71-NOP/JanusEngine
-@license   : Creative Commons licence CC-by-nc-sa (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+@license   : Creative Commons licence CC-by-nc-sa (https://creativecommons.org/licenses/by-nc-sa/4.0/) + No AI
 @author    : Faust MARIA DE AREVALO (original founder) <faust@rootwave.com>
 @copyright : 2005 - ∞ Faust MARIA DE AREVALO
 @note      : This program is distributed in the hope that it will be useful - WITHOUT ANY WARRANTY; 
              without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
 Check README.md for more details
+
