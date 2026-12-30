@@ -976,19 +976,25 @@ class JanusEngine
 
 		// Background divs 1 to 5
 		// Div[x]Bg are DIVs that will live as background images atop body and atop each other from 1 to 5.
+		$divFound = false;
 		for ($divNbr = 1; $divNbr <= 5; $divNbr++) {
 			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg') ?? '') > 0) {
+				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : div" . $divNbr . "Bg was found."));
 				$Content .= "<div id='div" . $divNbr . "bg' style='background-image: url("
 					. $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')
 					. 'media/theme/' . $this->ThemeDataObj->getDefinitionValue('directory') . '/' . $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg') . '); ';
 
+				$divFound = true;
 				if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_style') ?? '') > 0) {
 					$Content .= $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_style');
 				}
 				$Content .= "z-index: -" . $divNbr . ";'>\r</div>\r";
 			}
 		}
-
+		if ($divFound == false) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : No div[x]Bg were found."));
+		}
+		
 		foreach ($this->ContentFragments as &$A) {
 			$Content .= $A['content'];
 		}

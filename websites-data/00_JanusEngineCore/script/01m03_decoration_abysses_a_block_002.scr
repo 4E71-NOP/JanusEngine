@@ -2,6 +2,8 @@ add decoration
 name 'abysses_block_002'		
 type 'elegance'		
 directory 'Abysses'		
+grid_template_columns '32 1fr 32'		
+grid_template_rows '32 1fr 32'		
 		
 ex11 'abysses_B01_ex11.png'	ex11_x '32'	ex11_y '32'
 ex12 'abysses_B01_ex12.png'	ex12_x '448'	ex12_y '32'

@@ -1,7 +1,7 @@
 add	decoration
-name	'JnsEng_abysses_menu_002'
-graphique	'JnsEng_abysses_block_001'
-texte	'JnsEng_abysses_txt_menu'
+name	'hydr_abysses_menu_002'
+graphique	'hydr_abysses_block_001'
+texte	'hydr_abysses_txt_menu'
 type	'menu'
 directory	'Abysses'
 	
