@@ -20,7 +20,7 @@
 
 // TODO 20261226 : Find out if this is stil usefull.
 function gradientUpdate(Groupe, ColDeb, ColMil, ColFin, NbrCellules) {
-	var tab = {}
+	let tab = {}
 
 	tab.RedStart = sf.H2d(ColDeb[0] + ColDeb[1]);
 	tab.GreenStart = sf.H2d(ColDeb[2] + ColDeb[3]);
@@ -46,17 +46,17 @@ function gradientUpdate(Groupe, ColDeb, ColMil, ColFin, NbrCellules) {
 
 	var Dividx = 1;
 	for (var x = 1; x <= Math.floor(NbrCellules / 2); x++) {
-		var RedX = tab.RedStart + (RedCoefA * x);
-		var GreenX = tab.GreenStart + (GreenCoefA * x);
-		var BlueX = tab.BlueStart + (BlueCoefA * x);
+		let RedX = tab.RedStart + (RedCoefA * x);
+		let GreenX = tab.GreenStart + (GreenCoefA * x);
+		let BlueX = tab.BlueStart + (BlueCoefA * x);
 		elm.Gebi(Groupe + Dividx).style.backgroundColor = '#' + sf.D2h(parseInt(RedX)) + sf.D2h(parseInt(GreenX)) + sf.D2h(parseInt(BlueX));
 		Dividx++;
 	}
 
 	for (var x = 1; x <= Math.floor(NbrCellules / 2); x++) {
-		var RedX = tab.RedMiddle + (RedCoefB * x);
-		var GreenX = tab.GreenMiddle + (GreenCoefB * x);
-		var BlueX = tab.BlueMiddle + (BlueCoefB * x);
+		let RedX = tab.RedMiddle + (RedCoefB * x);
+		let GreenX = tab.GreenMiddle + (GreenCoefB * x);
+		let BlueX = tab.BlueMiddle + (BlueCoefB * x);
 		elm.Gebi(Groupe + Dividx).style.backgroundColor = '#' + sf.D2h(parseInt(RedX)) + sf.D2h(parseInt(GreenX)) + sf.D2h(parseInt(BlueX));
 		Dividx++;
 	}
@@ -64,9 +64,21 @@ function gradientUpdate(Groupe, ColDeb, ColMil, ColFin, NbrCellules) {
 // TODO 20261226 : Translate variable names in english 
 
 function ThemeGradientMgmt() {
-	var Deb = document.themeForm.TM_gradient_color_start.value.replace('#', '');
-	var Mil = document.themeForm.TM_gradient_color_middle.value.replace('#', '');
-	var Fin = document.themeForm.TM_gradient_color_end.value.replace('#', '');
+	let Deb = '000000';
+	let Mil = '000000';
+	let Fin = '000000';
+
+	if (document.themeForm.TM_gradient_color_start) {
+		Deb = document.themeForm.TM_gradient_color_start.value.replace('#', '');
+	}
+	if (document.themeForm.TM_gradient_color_middle) {
+		Mil = document.themeForm.TM_gradient_color_middle.value.replace('#', '');
+	}
+
+	if (document.themeForm.TM_gradient_color_end) {
+		Fin = document.themeForm.TM_gradient_color_end.value.replace('#', '');
+	}
+	
 	gradientUpdate('gfx_gradient_', Deb, Mil, Fin, 30);
 }
 

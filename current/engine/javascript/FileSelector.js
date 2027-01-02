@@ -25,10 +25,10 @@
 // 
 class FileSelector {
 	constructor(target) {
-		this.dbgFS = 1;
+		this.dbgFS = 0;
 
 		this.xmlHttp = new XMLHttpRequest();		// IE7/9+, Firefox, Chrome, Opera, Safari
-		l.Log[this.dbgFS]("FileSelector : DOM");
+//		l.Log[this.dbgFS]("FileSelector : DOM");
 
 		// TODO 20261226 - clean up		
 /*		if (window.XMLHttpRequest) {
@@ -41,7 +41,7 @@ class FileSelector {
 		}
 */
 		this.xmlHttp.onreadystatechange = function () {
-			l.Log[this.dbgFS]("FileSelector : this.readyState="+this.readyState+" ; this.status="+this.status+"; this.targetDivId="+this.targetDivId);
+//			l.Log[this.dbgFS]("FileSelector : this.readyState="+this.readyState+" ; this.status="+this.status+"; this.targetDivId="+this.targetDivId);
 			if (this.readyState == 4 && this.status == 200) {
 				let targetDiv = elm.Gebi(this.targetDivId);
 				targetDiv.innerHTML = this.responseText;
@@ -49,8 +49,8 @@ class FileSelector {
 		}
 
 		this.xmlHttp.targetDivId = target;
-		l.Log[this.dbgFS](this.xmlHttp);
-		l.Log[this.dbgFS]("FileSelector : targetDivId=" + this.xmlHttp.targetDivId);
+//		l.Log[this.dbgFS](this.xmlHttp);
+//		l.Log[this.dbgFS]("FileSelector : targetDivId=" + this.xmlHttp.targetDivId);
 	}
 
 	getDirectoryContent(data, path, update) {
@@ -62,7 +62,7 @@ class FileSelector {
 		elm.Gebi('FileSelectorCaption').style.visibility = (d.displayType == 'fileList') ? 'visible' : 'hidden';
 		elm.Gebi('FileSelectorCaption').style.display = (d.displayType == 'fileList') ? 'block' : 'none';
 
-		l.Log[this.dbgFS](data);
+//		l.Log[this.dbgFS](data);
 		let URLvar = "http://" + location.hostname
 			+ "/fs.php?idx=" + d.idx
 			+ "&mode=" + d.selectionMode

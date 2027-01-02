@@ -56,7 +56,7 @@ class Template {
 		$SB = $bts->InteractiveElementsObj->getDefaultSubmitButtonConfig(
 			$infos, 
 			'submit', 
-			$btnTxtTab[$bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode')], 
+			$btnTxtTab[($bts->RequestDataObj->getRequestDataSubEntry('formGenericData', 'mode') ?? $bts->I18nTransObj->getI18nTransEntry('btnUpdate'))], 
 			192, 
 			'updateButton', 
 			2, 

@@ -21,6 +21,13 @@
 // 
 // Just visit -> http://en.wikipedia.org/wiki/HSL_and_HSV
 // --------------------------------------------------------------------------------------------
+
+
+
+// TODO 20270102 - Remove file
+// DEPRECATED 
+// Coloris is doing the job.
+
 var dbgColorPicker = 1;
 
 

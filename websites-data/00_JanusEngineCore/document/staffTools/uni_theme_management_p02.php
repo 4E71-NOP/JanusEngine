@@ -52,7 +52,7 @@
 $bts->RequestDataObj->setRequestData(
 	'themeForm',
 	array(
-		'selectionId'	=>	2263923652761773144,
+		'selectionId'	=>	4059376564101051829,
 	)
 );
 $bts->RequestDataObj->setRequestData(
@@ -252,7 +252,6 @@ for ($i = 2; $i <= 6; $i++) {
 	$CurrentSetObj->setDataEntry('fsIdx', $CurrentSetObj->getDataEntry('fsIdx') + 1);
 	$T['Content'][$curTab][$i]['2']['cont']		= $bts->InteractiveElementsObj->renderIconSelectFile($infos);
 	$j++;
-
 }
 
 // --------------------------------------------------------------------------------------------
@@ -302,7 +301,7 @@ $ThemeDefinitionNameList[$n] = "divinitial_bg";	$n++;
 $infos['IconSelectFile'] = $FileSelectorConfig;
 $CurrentSetObj->setDataSubEntry('fs', $CurrentSetObj->getDataEntry('fsIdx'), $FileSelectorConfig);
 $CurrentSetObj->setDataEntry('fsIdx', $CurrentSetObj->getDataEntry('fsIdx') + 1);
-$T['Content'][$curTab]['12']['2']['cont']		= $bts->InteractiveElementsObj->renderIconSelectFile($infos);
+$T['Content'][$curTab]['12']['2']['cont']	= $bts->InteractiveElementsObj->renderIconSelectFile($infos);
 
 
 $T['Content'][$curTab]['13']['2']['cont']	= $bts->RenderFormObj->renderInputText("formParams" . $n . "[theme_divinitial_repeat_string]", $targetThemeData->getThemeDataEntry('theme_divinitial_repeat'), "", 25);
@@ -400,8 +399,6 @@ $CurrentSetObj->setDataEntry('fsIdx', $CurrentSetObj->getDataEntry('fsIdx') + 1)
 $T['Content'][$curTab]['1']['2']['cont'] = $bts->InteractiveElementsObj->renderIconSelectFile($infos);
 $ThemeDefinitionNameList[$n] = "admctrl_panel_bg";	$n++;
 
-
-
 $FileSelectorConfig = array_merge(
 	$bts->InteractiveElementsObj->getDefaultIconSelectFileConfig(
 		"themeForm",
@@ -430,8 +427,20 @@ $ThemeDefinitionNameList[$n] = "admctrl_size_y"; $n++;
 
 
 $T['Content'][$curTab]['4']['2']['cont'] = "<select name ='formParams" . $n . "['admctrl_position_string']' class='" . $Block . "_t3 " . $Block . "_form_1'>\r";
-$admctrl_position = array();
-$admctrl_position[$targetThemeData->getThemeDefinitionSubEntry('admctrl_position', 'def_string')] = " selected ";
+$admctrl_position = array(
+	1 => "", // "top-left"		
+	2 => "", // "top-center"	
+	3 => "", // "top-right"		
+	4 => "", // "center-right"	
+	5 => "", // "bottom-right"	
+	6 => "", // "bottom-center"	
+	7 => "", // "bottom-left"	
+	8 => "", // "center-left"	
+);
+
+$tmpPosition = (strlen( $targetThemeData->getThemeDefinitionSubEntry('admctrl_position', 'def_string') ?? '') > 0) ? $targetThemeData->getThemeDefinitionSubEntry('admctrl_position', 'def_string') : 1;
+
+$admctrl_position[$tmpPosition] = " selected ";
 $T['Content'][$curTab]['4']['2']['cont'] .= "
 <option value='1' " . $admctrl_position['1'] . "> " . $bts->I18nTransObj->getI18nTransEntry('acpUp') . " - " .		$bts->I18nTransObj->getI18nTransEntry('acpLeft')	. " </option>\r
 <option value='2' " . $admctrl_position['2'] . "> " . $bts->I18nTransObj->getI18nTransEntry('acpUp') . " - " .		$bts->I18nTransObj->getI18nTransEntry('acpMiddle')	. " </option>\r
@@ -447,10 +456,9 @@ $ThemeDefinitionNameList[$n] = "admctrl_position"; $n++;
 $arrInputText1 = array(
 	"id" => "TM_gradient_color_start",
 	"name" => "formParams" . $n . "[gradient_color_start_string]",
-	"size" => 8,
+	"size" => 12,
 	"maxlength" => 6,
-	"value" =>
-	$targetThemeData->getThemeDefinitionSubEntry('gradient_color_start', 'def_string'),
+	"value" => '#' . ($targetThemeData->getThemeDefinitionSubEntry('gradient_color_start', 'def_string') ?? '00FF00'),
 );
 $ThemeDefinitionNameList[$n] = "gradient_color_start"; $n++;
 
@@ -458,44 +466,27 @@ $arrInputText3 = $arrInputText2 = $arrInputText1;
 
 $arrInputText2['id'] = "TM_gradient_color_middle";
 $arrInputText2['name'] = "formParams" . $n . "[gradient_color_middle_string]";
-$arrInputText2['value'] = $targetThemeData->getThemeDefinitionSubEntry('gradient_color_middle', 'def_string');
+$arrInputText2['value'] = '#' . ($targetThemeData->getThemeDefinitionSubEntry('gradient_color_middle', 'def_string') ?? 'FFFF00');
 $ThemeDefinitionNameList[$n] = "gradient_color_middle"; $n++;
 
 $arrInputText3['id'] = "TM_gradient_color_end";
 $arrInputText3['name'] = "formParams" . $n . "[gradient_color_end_string]";
-$arrInputText3['value'] = $targetThemeData->getThemeDefinitionSubEntry('gradient_color_end', 'def_string');
+$arrInputText3['value'] = '#' . ($targetThemeData->getThemeDefinitionSubEntry('gradient_color_end', 'def_string') ?? 'FF0000');
 $ThemeDefinitionNameList[$n] = "gradient_color_end"; $n++;
-
-
-switch ($bts->CMObj->getConfigurationEntry('colorSelector')) {
-	case "JnsEng":
-		// $T['Content'][$curTab]['5']['2']['cont'] = "
-		// #<input type='text' id='TM_gradient_start_color'	name='formParams2[gradient_start_color]'		size='8' maxlength='6' value=\"".$targetThemeData->getThemeDataEntry('theme_gradient_start_color')."\"	>\r /
-		// #<input type='text' id='TM_gradient_middle_color'	name='formParams2[gradient_middle_color]'	size='8' maxlength='6' value=\"".$targetThemeData->getThemeDataEntry('theme_gradient_middle_color')."\"	>\r /
-		// #<input type='text' id='TM_gradient_end_color'		name='formParams2[gradient_end_color]'		size='8' maxlength='6' value=\"".$targetThemeData->getThemeDataEntry('theme_gradient_end_color')."\"		>\r
-		// ";
-		break;
-	case "system":
-	default:
-		$arrInputText3['oninput'] = $arrInputText2['oninput'] = $arrInputText1['oninput'] = "ThemeGradientMgmt()";
-		// $T['Content'][$curTab]['5']['2']['cont'] = "
-		// <input type='color' id='TM_gradient_start_color'	name='formParams2[gradient_start_color]'		value='#".$targetThemeData->getThemeDataEntry('theme_gradient_start_color')."'	oninput='ThemeGradientMgmt()'>\r /
-		// <input type='color' id='TM_gradient_middle_color'	name='formParams2[gradient_middle_color]'	value='#".$targetThemeData->getThemeDataEntry('theme_gradient_middle_color')."'	oninput='ThemeGradientMgmt()'>\r /
-		// <input type='color' id='TM_gradient_end_color'		name='formParams2[gradient_end_color]'		value='#".$targetThemeData->getThemeDataEntry('theme_gradient_end_color')."'		oninput='ThemeGradientMgmt()'>\r
-		// ";
-		break;
-}
 
 $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : ThemeDefinition = `" . $bts->StringFormatObj->arrayToString($arrInputText1) . "`"));
 $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : ThemeDefinition = `" . $bts->StringFormatObj->arrayToString($arrInputText2) . "`"));
 $bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : ThemeDefinition = `" . $bts->StringFormatObj->arrayToString($arrInputText3) . "`"));
 
-$T['Content'][$curTab]['5']['2']['cont'] =
-	"# " . $bts->RenderFormObj->renderInputTextEnhanced($arrInputText1) . " / \r"
-	. "# " . $bts->RenderFormObj->renderInputTextEnhanced($arrInputText2) . " / \r"
-	. "# " . $bts->RenderFormObj->renderInputTextEnhanced($arrInputText3) . "\r";
+// Implementation of Coloris
+$strInput01 = str_replace(">", " data-coloris>", $bts->RenderFormObj->renderInputTextEnhanced($arrInputText1));
+$strInput02 = str_replace(">", " data-coloris>", $bts->RenderFormObj->renderInputTextEnhanced($arrInputText2));
+$strInput03 = str_replace(">", " data-coloris>", $bts->RenderFormObj->renderInputTextEnhanced($arrInputText3));
 
-
+$T['Content'][$curTab]['5']['2']['cont'] = 
+	$strInput01 . " / \r"
+	. $strInput02 . " / \r"
+	. $strInput03 . "\r";
 
 $T['Content'][$curTab]['5']['2']['cont'] .= "
 <br>\r
@@ -541,8 +532,36 @@ $Content .= $bts->RenderTablesObj->render($infos, $T);
 
 // --------------------------------------------------------------------------------------------
 
+$JavaScriptContent = "Coloris({\r"
+	."\ttheme: 'polaroid',\r"
+	."\tthemeMode: 'auto',\r"
+	."\tformatToggle: true,\r"
+	."\talpha: true,\r"
+	."\tswatches: [\r"
+	."\t\t'DarkSlateGray',\r"
+	."\t\t'#2a9d8f',\r"
+	."\t\t'#e9c46a',\r"
+	."\t\t'coral',\r"
+	."\t\t'rgb(231, 111, 81)',\r"
+	."\t\t'Crimson',\r"
+	."\t\t'#023e8a',\r"
+	."\t\t'#0077b6',\r"
+	."\t\t'hsl(194, 100%, 39%)',\r"
+	."\t\t'#00b4d8',\r"
+	."\t\t'#48cae4'\r"
+	."\t],\r"
+	."\t\tonChange: (color, inputEl) => {\r"
+//	."\t\tconsole.log(`The new color is \${color}`);\r"
+	."\t}\r"
+	."});\r"
+	;
+$CurrentSetObj->GeneratedScriptObj->insertString('Css-File', 'current/engine/extlib/Coloris-main/src/coloris.css');
+$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-File', 'current/engine/extlib/Coloris-main/src/coloris.js');
+$CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-Init', $JavaScriptContent);
+
 $CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-File', "current/engine/javascript/lib_themeManagement.js");
 $CurrentSetObj->GeneratedScriptObj->insertString('JavaScript-OnLoad', 'ThemeGradientMgmt();');
+
 // --------------------------------------------------------------------------------------------
 $ClassLoaderObj->provisionClass('Template');
 $TemplateObj = Template::getInstance();
