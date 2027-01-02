@@ -931,37 +931,47 @@ class JanusEngine
 		$Content .= "style='";
 
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyWidth') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyWidth = '" . $this->ThemeDataObj->getDefinitionValue('bodyWidth') . "'"));
 			$Content .= "width:" . $this->ThemeDataObj->getDefinitionValue('bodyWidth') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyHeight') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyHeight = '" . $this->ThemeDataObj->getDefinitionValue('bodyHeight') . "'"));
 			$Content .= "height:" . $this->ThemeDataObj->getDefinitionValue('bodyHeight') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('min_width') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found min_width = '" . $this->ThemeDataObj->getDefinitionValue('min_width') . "'"));
 			$Content .= "min-width:" . $this->ThemeDataObj->getDefinitionValue('min_width') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('min_height') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found min_height = '" . $this->ThemeDataObj->getDefinitionValue('min_height') . "'"));
 			$Content .= "min-height:" . $this->ThemeDataObj->getDefinitionValue('min_height') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('max_width') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found max_width = '" . $this->ThemeDataObj->getDefinitionValue('max_width') . "'"));
 			$Content .= "max-width:" . $this->ThemeDataObj->getDefinitionValue('max_width') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('max_height') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found max_height = '" . $this->ThemeDataObj->getDefinitionValue('max_height') . "'"));
 			$Content .= "max-height:" . $this->ThemeDataObj->getDefinitionValue('max_height') . "; ";
 		}
 
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyBg') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyBg = '" . $this->ThemeDataObj->getDefinitionValue('bodyBg') . "'"));
 			$Content .= "background-image: url("
 				. $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')
-				. 'media/theme/' . $this->ThemeDataObj->getDefinitionValue('directory') . '/' . $this->ThemeDataObj->getDefinitionValue('bodyBg') . '); ';
+				. "media/theme/" . $this->ThemeDataObj->getDefinitionValue('directory') . '/' . $this->ThemeDataObj->getDefinitionValue('bodyBg') . "); ";
 		}
 
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyBg_position') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyBg_position = '" . $this->ThemeDataObj->getDefinitionValue('bodyBg_position') . "'"));
 			$Content .= "background-position:" . $this->ThemeDataObj->getDefinitionValue('bodyBg_position') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyBg_repeat') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyBg_repeat = '" . $this->ThemeDataObj->getDefinitionValue('bodyBg_repeat') . "'"));
 			$Content .= "background-repeat:" . $this->ThemeDataObj->getDefinitionValue('bodyBg_repeat') . "; ";
 		}
 		if (strlen($this->ThemeDataObj->getDefinitionValue('bodyBg_color') ?? '') > 0) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " : Found bodyBg_color = '" . $this->ThemeDataObj->getDefinitionValue('bodyBg_color') . "'"));
 			$Content .= "background-color:#" . $this->ThemeDataObj->getDefinitionValue('bodyBg_color') . "; ";
 		}
 		$Content .= "margin:0px;'\r";

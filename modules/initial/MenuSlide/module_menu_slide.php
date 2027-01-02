@@ -73,8 +73,9 @@ class ModuleMenuSlide {
 				$Content .= "<div id='menuBlock".$i."'	class='menuSlide".$first."' data-level='" . $i . "'></div>\r";
 				$first="";
 			}
-			$Content .= "</div>\r";
-
+			$Content .= "</div>\r"
+				. "</div>\r"
+				;
 
 			$JavaScriptContent = "var menuSlideI18n = {\r
 			\t'back' : '" . $bts->I18nTransObj->getI18nTransEntry('back') . "',\r
