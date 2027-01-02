@@ -63,9 +63,6 @@ class RenderDeco301Div implements RenderDeco {
 				break;
 		}
 		
-		$ThemeDataObj->setThemeDataEntry('module_internal_width', $L['dim_x_ex22'] - 16);
-		$ThemeDataObj->setThemeDataEntry('module_internal_height', $L['dim_y_ex22'] - 16);
-		
 		$DivIdList['one_div'] = "id='" . $mn . "_one_div' ";
 		
 		$Content = "

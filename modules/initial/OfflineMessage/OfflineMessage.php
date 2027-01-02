@@ -59,13 +59,6 @@ class ModuleOffLineMessage
 		// echo ("Path : " . getcwd() . " / " . get_include_path());
 		include("stylesheets/css_admin_install.php");
 		if (is_array($mt_)) {
-			$mt_ = array_merge(
-				$mt_,
-				array(
-					'module_internal_width' => 896,
-					'module_width' => 896,
-				)
-			);
 
 			$CurrentSetObj->setThemeDataObj(new ThemeData());
 			$ThemeDataObj = $CurrentSetObj->ThemeDataObj;

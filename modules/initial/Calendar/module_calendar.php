@@ -68,13 +68,6 @@ class ModuleCalendar {
 					'month' => date('n', $CurrentDate)
 			);
 			
-			$pv = array(
-				'table_height' => 64 ,
-				'table_width' => 72,
-			);
-			$pv['table_margintop'] = floor (( $ThemeDataObj->getThemeDataEntry('module_internal_height') - $pv['table_height'] ) /2);
-			$pv['table_marginright'] = floor (( $ThemeDataObj->getThemeDataEntry('module_internal_width') - $pv['table_width'] ) /2);
-			
 			$Content .= "
 			<table class='".$Block._CLASS_TABLE_STD_."' style='margin:auto;'>
 							
