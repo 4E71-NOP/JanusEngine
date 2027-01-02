@@ -91,7 +91,7 @@ class ModuleSelectLanguage
 							}
 							if ($fileFound == false) {
 								$bts->LMObj->msgLog(array('level' => LOGLEVEL_STATEMENT, 'msg' => __METHOD__ . " Nothing found for lang='" . $language_website_[$A]['lang_639_3'] . "'. Reverting to universal directory."));
-								$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'] . "." . $ext;
+								$pv['img_src'] = $baseUrl . "media/img/universal/" . $language_website_[$A]['lang_image'] . ".png"; // We know it's a png file
 							}
 
 							$Content .= "
