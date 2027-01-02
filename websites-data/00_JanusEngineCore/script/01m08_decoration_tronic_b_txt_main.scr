@@ -5,8 +5,8 @@ type	'caligraph'
 main_unit	'mm'	txt_font_unit	'px'				
 txt_font_family	'EliteDanger'	txt_font_size	'18'				
 txt_font_name_normal	'EliteDanger'	txt_font_filename_normal	'elitedanger.ttf'				
-txt_font_name_bold	'EliteDanger'	txt_font_filename_bold	'elitedanger.ttf'				
-txt_font_name_italic	'EliteDanger'	txt_font_filename_italic	'elitedanger.ttf'				
+txt_font_name_bold	'EliteDanger'	txt_font_filename_bold	'elitedanger_bold.ttf'				
+txt_font_name_italic	'EliteDanger'	txt_font_filename_italic	'elitedanger_italic.ttf'				
 							
 p_txt_indent	'0'	p_txt_align	'justify'				
 							

@@ -974,33 +974,77 @@ class JanusEngine
 		}
 		$Content .= ">\r ";
 
-		// Background divs 1 to 5
+		// Creating a DIV if required by the theme. This DIV is usually here to create a limited in size backgound image. The opposite of the HTML/body.
+		// Processing 1 to 5
 		// Div[x]Bg are DIVs that will live as background images atop body and atop each other from 1 to 5.
-		$divFound = false;
+		$divBgFound = false;
+		$divBgCount = 0;
+		$bgData = array(
+			"ImgUrl" => array(),
+			"Repeat" => array(),
+			"Position" => array(),
+			"Attachement" => array(),
+		);
+		$bgActiveNumber = array();
+		
 		for ($divNbr = 1; $divNbr <= 5; $divNbr++) {
-			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg') ?? '') > 0) {
-				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : div" . $divNbr . "Bg was found."));
-				$Content .= "<div id='div" . $divNbr . "bg' style='background-image: url("
+			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_ImgUrl') ?? '') > 0) {
+				$divBgFound = true;
+				$bgActiveNumber[] = $divNbr;
+				$divBgCount++;
+				$bgData['ImgUrl'][$divNbr] = "url('"
 					. $CurrentSetObj->ServerInfosObj->getServerInfosEntry('baseUrl')
-					. 'media/theme/' . $this->ThemeDataObj->getDefinitionValue('directory') . '/' . $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg') . '); ';
-
-				$divFound = true;
-				if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_style') ?? '') > 0) {
-					$Content .= $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_style');
-				}
-				$Content .= "z-index: -" . $divNbr . ";'>\r</div>\r";
+					. 'media/theme/' . $this->ThemeDataObj->getDefinitionValue('directory') . "/" 
+					. $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_ImgUrl') . "'),";
 			}
-		}
-		if ($divFound == false) {
-			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : No div[x]Bg were found."));
+			
+			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Repeat') ?? '') > 0) {
+				$bgData['Repeat'][$divNbr] = $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Repeat') . ",";
+			}
+			
+			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Position') ?? '') > 0) {
+				$bgData['Position'][$divNbr] = $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Position') . ",";
+			}
+			
+			if (strlen($this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Attachement') ?? '') > 0) {
+				$bgData['Attachement'][$divNbr] = $this->ThemeDataObj->getDefinitionValue('div' . $divNbr . 'Bg_Attachement') . ",";
+			}
+			
+		}		
+		
+		if ($divBgFound == true) {
+			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : " . $divBgCount . " set(s) of background data has been found."));
+// 			$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : " . $bts->StringFormatObj->arrayToString($bgData) ));
+			
+			$strImgUrl = "background-image: ";
+			$strRepeat = "background-repeat: ";
+			$strPosition = "background-position: ";
+			$strAttachement = "background-attachement: ";
+			
+			for ($i = 0; $i < $divBgCount; $i++) {
+				$idx = $bgActiveNumber[$i];
+				$bts->LMObj->msgLog(array('level' => LOGLEVEL_BREAKPOINT, 'msg' => __METHOD__ . " : Proceding with Dibbg N=" . $i . " at position " . $idx ));
+				$strImgUrl .= $bgData['ImgUrl'][$idx]; 
+				$strRepeat .= $bgData['Repeat'][$idx];
+				$strPosition .= $bgData['Position'][$idx];
+				$strAttachement .= $bgData['Attachement'][$idx];
+			}
+			
+			$Content .= "<div id='divForBackGround' style=\"" 
+				. substr($strImgUrl, 0, -1) . ";"
+				. substr($strRepeat, 0, -1) . ";"
+				. substr($strPosition, 0, -1) . ";"
+				. substr($strAttachement, 0, -1) . ";"
+				. "\">\r"
+				;	
 		}
 		
-		foreach ($this->ContentFragments as &$A) {
-			$Content .= $A['content'];
-		}
-
+		foreach ($this->ContentFragments as &$A) { $Content .= $A['content']; }
+		if ($divBgFound == true) { $Content .= "</div>\r"; }
+		
 		$bts->segmentEnding(__METHOD__);
 		return ($Content);
+		
 	}
 
 	/**
